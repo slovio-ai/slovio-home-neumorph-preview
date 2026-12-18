@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Slovio Soft UI — Home · Inbox · Leads · Calls · More</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-<meta name="version" content="2026-12-18-leads-vertical" />
+<meta name="version" content="2026-12-18-leads-stack" />
 <style>
   :root {
     --bg: #eef2f8; --card: #ffffff; --text: #1a2240; --muted: #8b95a8;
@@ -291,15 +291,12 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
     background: #ffffff; border-radius: 20px; box-shadow: var(--neu);
   }
-  .lead-slider {
-    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
-    padding: 4px 2px 10px; margin: 0 -2px; -webkit-overflow-scrolling: touch;
-    scrollbar-width: none; flex-direction: row !important; height: auto; max-height: none;
+  #leads-list {
+    display: flex; flex-direction: column; gap: 12px; width: 100%;
+    overflow: visible; flex-direction: column !important;
   }
-  .lead-slider::-webkit-scrollbar { display: none; }
-  .lead-slider .row {
-    flex: 0 0 92%; width: 92%; min-width: 92%; scroll-snap-align: start; scroll-snap-stop: always;
-    margin: 0;
+  #leads-list .row {
+    width: 100%; min-width: 0; flex: 0 0 auto; margin: 0;
   }
   .av { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--purple); font-size: 13px; font-weight: 800; flex-shrink: 0; position: relative; box-shadow: var(--neu-sm); }
   .av.missed { background: #ffe4e9; color: var(--missed); }
