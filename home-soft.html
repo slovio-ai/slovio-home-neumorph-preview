@@ -119,12 +119,32 @@
   .ask { width: 100%; border: none; background: var(--card); box-shadow: var(--neu); border-radius: 999px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; color: inherit; font: inherit; text-align: left; }
   .ask span { flex: 1; color: var(--muted); font-size: 14px; font-weight: 600; }
   .ask .go { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--purple-2)); color: #fff; display: grid; place-items: center; font-weight: 800; box-shadow: 0 8px 16px rgba(108, 92, 231, 0.35); }
-  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .action { border: none; border-radius: 22px; padding: 18px 14px; text-align: left; cursor: pointer; font: inherit; color: var(--text); box-shadow: var(--neu-sm); min-height: 92px; transition: transform 0.12s ease; }
+  .actions {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 6px 2px 12px; margin: 0 -4px; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .actions::-webkit-scrollbar { display: none; }
+  .action {
+    flex: 0 0 calc(50% - 6px); scroll-snap-align: start; scroll-snap-stop: always;
+    border: none; border-radius: 22px; padding: 18px 14px; text-align: left; cursor: pointer;
+    font: inherit; color: #1a2240; box-shadow: var(--neu-sm); min-height: 108px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: transform 0.12s ease;
+  }
   .action:active { transform: scale(0.98); box-shadow: var(--neu-in); }
-  .action.blue { background: var(--blue-soft); } .action.purple { background: var(--purple-soft); } .action.teal { background: var(--teal-soft); } .action.pink { background: var(--pink-soft); }
-  .action .ai { width: 34px; height: 34px; border-radius: 14px; background: rgba(255,255,255,0.85); display: grid; place-items: center; margin-bottom: 12px; font-size: 14px; font-weight: 800; box-shadow: var(--neu-sm); }
-  .action strong { display: block; font-size: 13px; font-weight: 800; }
+  .action.blue { background: linear-gradient(160deg, #dce9ff, #cfe0ff); }
+  .action.purple { background: linear-gradient(160deg, #e8e2ff, #ddd4ff); }
+  .action.teal { background: linear-gradient(160deg, #d8f5ef, #c8efe6); }
+  .action.pink { background: linear-gradient(160deg, #fde4ea, #f9d5df); }
+  .action.amber { background: linear-gradient(160deg, #fff0d6, #ffe4b8); }
+  .action.lilac { background: linear-gradient(160deg, #ebe4ff, #e0d6ff); }
+  .action .ai {
+    width: 36px; height: 36px; border-radius: 50%; background: #fff;
+    display: grid; place-items: center; font-size: 15px; font-weight: 800;
+    box-shadow: 6px 6px 12px rgba(163,177,198,0.35), -4px -4px 10px rgba(255,255,255,0.9);
+  }
+  .action strong { display: block; font-size: 14px; font-weight: 800; margin-top: 18px; }
   .continue { background: var(--card); border-radius: 24px; box-shadow: var(--neu); padding: 12px; display: flex; align-items: center; gap: 12px; border: none; width: 100%; text-align: left; cursor: pointer; color: inherit; font: inherit; }
   .thumb { width: 56px; height: 56px; border-radius: 16px; flex-shrink: 0; background: linear-gradient(160deg, rgba(108,92,231,0.45), rgba(79,124,255,0.25)), linear-gradient(180deg, #93c5fd, #6366f1); display: grid; place-items: center; color: #fff; font-size: 18px; font-weight: 800; box-shadow: var(--neu-sm); }
   .continue .meta { flex: 1; min-width: 0; }
@@ -304,11 +324,18 @@
         <button type="button" class="ask" data-toast="Ask Zisa"><span>Ask Zisa…</span><div class="go">→</div></button>
         <section>
           <div class="sec-head"><h3>Quick actions</h3></div>
-          <div class="actions" style="margin-top:10px">
+          <div class="actions" id="qa-slider" style="margin-top:10px" aria-label="Quick actions slider">
             <button type="button" class="action blue" data-toast="New chat"><div class="ai">💬</div><strong>New chat</strong></button>
             <button type="button" class="action purple" data-toast="Add lead"><div class="ai">＋</div><strong>Add lead</strong></button>
             <button type="button" class="action teal" data-toast="Broadcast"><div class="ai">📢</div><strong>Broadcast</strong></button>
             <button type="button" class="action pink" data-toast="Tasks"><div class="ai">✓</div><strong>Tasks</strong></button>
+            <button type="button" class="action amber" data-toast="Start call"><div class="ai">☎</div><strong>Start call</strong></button>
+            <button type="button" class="action lilac" data-toast="Templates"><div class="ai">✎</div><strong>Templates</strong></button>
+          </div>
+          <div class="slider-dots" id="qa-dots" aria-label="Quick actions pages">
+            <button type="button" class="on" data-qa-slide="0" aria-label="Page 1"></button>
+            <button type="button" data-qa-slide="1" aria-label="Page 2"></button>
+            <button type="button" data-qa-slide="2" aria-label="Page 3"></button>
           </div>
         </section>
         <section>
@@ -762,23 +789,26 @@
     });
   });
 
-  var kpiSlider = document.getElementById("kpi-slider");
-  var kpiDots = document.getElementById("kpi-dots");
-  if (kpiSlider && kpiDots) {
+  function bindSnapSlider(sliderId, dotsId, slideAttr) {
+    var slider = document.getElementById(sliderId);
+    var dots = document.getElementById(dotsId);
+    if (!slider || !dots) return;
     function syncDots() {
-      var i = Math.round(kpiSlider.scrollLeft / Math.max(kpiSlider.clientWidth, 1));
-      kpiDots.querySelectorAll("button").forEach(function (b, idx) {
+      var i = Math.round(slider.scrollLeft / Math.max(slider.clientWidth, 1));
+      dots.querySelectorAll("button").forEach(function (b, idx) {
         b.classList.toggle("on", idx === i);
       });
     }
-    kpiSlider.addEventListener("scroll", syncDots, { passive: true });
-    kpiDots.querySelectorAll("button").forEach(function (b) {
+    slider.addEventListener("scroll", syncDots, { passive: true });
+    dots.querySelectorAll("button").forEach(function (b) {
       b.addEventListener("click", function () {
-        var i = Number(b.getAttribute("data-slide") || 0);
-        kpiSlider.scrollTo({ left: i * kpiSlider.clientWidth, behavior: "smooth" });
+        var i = Number(b.getAttribute(slideAttr) || 0);
+        slider.scrollTo({ left: i * slider.clientWidth, behavior: "smooth" });
       });
     });
   }
+  bindSnapSlider("kpi-slider", "kpi-dots", "data-slide");
+  bindSnapSlider("qa-slider", "qa-dots", "data-qa-slide");
 
   document.querySelectorAll("[data-inbox-view]").forEach(function (btn) {
     btn.addEventListener("click", function () {
