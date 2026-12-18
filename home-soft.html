@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Slovio Soft UI — Home · Inbox · Leads · Calls · More</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-<meta name="version" content="2026-12-18-chips-fix" />
+<meta name="version" content="2026-12-18-leads-no-chips" />
 <style>
   :root {
     --bg: #eef2f8; --card: #ffffff; --text: #1a2240; --muted: #8b95a8;
@@ -580,19 +580,6 @@
       </div>
       <div class="scroll">
         <div class="search"><span>⌕</span><input type="search" placeholder="Search name, phone or email" id="leads-search" /></div>
-        <div class="chips h-scroll">
-          <button type="button" class="chip">All stages</button>
-          <button type="button" class="chip on">Lead</button>
-          <button type="button" class="chip">Prospect</button>
-          <button type="button" class="chip">Customer</button>
-          <button type="button" class="chip">Lost</button>
-        </div>
-        <div class="chips h-scroll">
-          <button type="button" class="chip on">All</button>
-          <button type="button" class="chip">Unassigned</button>
-          <button type="button" class="chip">Overdue follow-up</button>
-          <button type="button" class="chip">No activity 7d</button>
-        </div>
         <div class="stat-slider" id="leads-stat-slider" aria-label="Leads stats">
           <button type="button" class="fig warn" data-toast="Unassigned leads"><span class="v">7</span><span class="l">Unassigned</span></button>
           <button type="button" class="fig" data-toast="New today"><span class="v">4</span><span class="l">New today</span></button>
