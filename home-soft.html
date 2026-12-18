@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Slovio Soft UI — Home · Inbox · Leads · Calls · More</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-<meta name="version" content="2026-12-18-needs-light" />
+<meta name="version" content="2026-12-18-call-ico" />
 <style>
   :root {
     --bg: #eef2f8; --card: #ffffff; --text: #1a2240; --muted: #8b95a8;
@@ -253,8 +253,14 @@
   .view-tab { border: none; border-radius: 16px; padding: 10px 12px; font-size: 12px; font-weight: 700; color: var(--muted); background: var(--bg); box-shadow: var(--neu-sm); cursor: pointer; white-space: nowrap; }
   .view-tab.on { color: #fff; background: linear-gradient(135deg, var(--purple), var(--purple-2)); box-shadow: 0 8px 16px rgba(108, 92, 231, 0.3); }
   .day { margin: 4px 0 0; font-size: 12px; font-weight: 800; color: var(--muted); }
-  .row { display: flex; gap: 12px; align-items: flex-start; padding: 12px; width: 100%; border: none; background: var(--card); box-shadow: var(--neu); border-radius: 22px; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .row { display: flex; gap: 12px; align-items: center; padding: 12px; width: 100%; border: none; background: var(--card); box-shadow: var(--neu); border-radius: 22px; color: inherit; font: inherit; text-align: left; cursor: pointer; }
   .row + .row { margin-top: 0; }
+  .row .call-ico {
+    flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%; border: none;
+    background: var(--bg); color: #16a34a; font-size: 15px; cursor: pointer;
+    display: grid; place-items: center; box-shadow: var(--neu-sm); margin-left: auto;
+  }
+  .row .call-ico:active { box-shadow: var(--neu-in); }
   .av { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--purple); font-size: 13px; font-weight: 800; flex-shrink: 0; position: relative; box-shadow: var(--neu-sm); }
   .av.missed { background: #ffe4e9; color: var(--missed); }
   .av .ch { position: absolute; right: -2px; bottom: -2px; width: 16px; height: 16px; border-radius: 50%; background: #25D366; color: #fff; font-size: 8px; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--bg); }
@@ -627,31 +633,31 @@
           </div>
           <div class="list-group" style="margin-top:10px">
             <p class="day">Today</p>
-            <button type="button" class="row" data-toast="Open call · Priya Sharma">
+            <div class="row" role="button" tabindex="0" data-toast="Open call · Priya Sharma">
               <div class="av missed">↙</div>
               <div class="row-body">
                 <div class="row-top"><strong style="color:var(--missed)">Priya Sharma</strong><span class="time">10:18</span></div>
                 <div class="row-mid">Missed · line busy</div>
               </div>
-              <button type="button" class="icon-btn" style="color:var(--ok)" data-toast="Call back Priya">☎</button>
-            </button>
-            <button type="button" class="row" data-toast="Open call · Rahul Mehta">
+              <button type="button" class="call-ico" data-toast="Call back Priya" aria-label="Call back Priya">☎</button>
+            </div>
+            <div class="row" role="button" tabindex="0" data-toast="Open call · Rahul Mehta">
               <div class="av">↗</div>
               <div class="row-body">
                 <div class="row-top"><strong>Rahul Mehta (2)</strong><span class="time">9:40</span></div>
                 <div class="row-mid">Outgoing · 3m 12s · Interested</div>
               </div>
-              <button type="button" class="icon-btn" style="color:var(--ok)" data-toast="Call Rahul">☎</button>
-            </button>
+              <button type="button" class="call-ico" data-toast="Call Rahul" aria-label="Call Rahul">☎</button>
+            </div>
             <p class="day">Yesterday</p>
-            <button type="button" class="row" data-toast="Open call · +91 98765 43210">
+            <div class="row" role="button" tabindex="0" data-toast="Open call · +91 98765 43210">
               <div class="av">↙</div>
               <div class="row-body">
                 <div class="row-top"><strong>+91 98765 43210</strong><span class="time">Yesterday</span></div>
                 <div class="row-mid">Incoming · 1m 04s · recording</div>
               </div>
-              <button type="button" class="icon-btn" style="color:var(--ok)" data-toast="Call number">☎</button>
-            </button>
+              <button type="button" class="call-ico" data-toast="Call number" aria-label="Call number">☎</button>
+            </div>
           </div>
         </div>
 
