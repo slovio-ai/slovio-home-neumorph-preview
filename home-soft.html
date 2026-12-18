@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Slovio Home — Soft / Learning-style visual template</title>
+<title>Slovio Home — Soft design · matched to mobile Home</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-<meta name="version" content="2026-12-18-soft-home" />
+<meta name="version" content="2026-12-18-soft-slovio-home" />
 <style>
   :root {
     --bg: #f4f7fc;
@@ -14,14 +14,15 @@
     --muted: #8b95a8;
     --purple: #6c5ce7;
     --purple-2: #4f7cff;
-    --pink: #ff6b8a;
-    --teal: #2ec4b6;
+    --warn: #d97706;
+    --ok: #059669;
+    --err: #dc2626;
     --blue-soft: #e8f0ff;
     --purple-soft: #efeaff;
     --teal-soft: #e6faf7;
     --pink-soft: #ffe8ef;
+    --amber-soft: #fff4e5;
     --shadow: 0 10px 28px rgba(80, 100, 140, 0.10);
-    --radius: 22px;
   }
   * { box-sizing: border-box; }
   body {
@@ -33,522 +34,247 @@
     color: var(--text);
   }
   .wrap { max-width: 420px; margin: 0 auto; }
-  .note {
-    font-size: 13px;
-    color: #5c6578;
-    line-height: 1.45;
-    margin: 0 0 12px;
-  }
+  .note { font-size: 13px; color: #5c6578; line-height: 1.45; margin: 0 0 12px; }
   .note strong { color: var(--text); }
-  .toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .pill {
-    border: none;
-    border-radius: 999px;
-    padding: 8px 14px;
-    font-size: 12px;
-    font-weight: 700;
-    background: #fff;
-    color: #5c6578;
-    box-shadow: var(--shadow);
-    cursor: pointer;
-    text-decoration: none;
+    border: none; border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 700;
+    background: #fff; color: #5c6578; box-shadow: var(--shadow); cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center;
   }
   .pill.on { color: #fff; background: linear-gradient(135deg, var(--purple), var(--purple-2)); }
   .toast {
-    display: none;
-    margin-bottom: 10px;
-    padding: 10px 14px;
-    border-radius: 14px;
-    background: #fff;
-    box-shadow: var(--shadow);
-    font-size: 13px;
-    font-weight: 600;
+    display: none; margin-bottom: 10px; padding: 10px 14px; border-radius: 14px;
+    background: #fff; box-shadow: var(--shadow); font-size: 13px; font-weight: 600;
   }
   .toast.show { display: block; }
   .phone {
-    background: var(--bg);
-    border-radius: 36px;
-    overflow: hidden;
-    box-shadow: 0 24px 50px rgba(40, 55, 90, 0.22);
-    position: relative;
+    background: var(--bg); border-radius: 36px; overflow: hidden;
+    box-shadow: 0 24px 50px rgba(40, 55, 90, 0.22); position: relative;
   }
   .status {
-    display: flex;
-    justify-content: space-between;
-    padding: 12px 20px 0;
-    font-size: 12px;
-    font-weight: 700;
+    display: flex; justify-content: space-between; padding: 12px 20px 0;
+    font-size: 12px; font-weight: 700;
   }
   .status span:last-child { color: var(--muted); font-weight: 600; }
-  .header {
-    padding: 10px 18px 0;
-    position: relative;
-  }
-  .header-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  .header { padding: 10px 18px 0; position: relative; }
+  .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
   .logo {
-    width: 40px;
-    height: 40px;
-    border-radius: 14px;
-    background: linear-gradient(145deg, #7a6ff0, #4f7cff);
-    color: #fff;
-    display: grid;
-    place-items: center;
-    font-weight: 800;
-    font-size: 18px;
+    width: 40px; height: 40px; border-radius: 14px;
+    background: linear-gradient(145deg, #7a6ff0, #4f7cff); color: #fff;
+    display: grid; place-items: center; font-weight: 800; font-size: 18px;
     box-shadow: 0 8px 18px rgba(108, 92, 231, 0.35);
   }
-  .brand h1 {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
-  .brand p {
-    margin: 0;
-    font-size: 11px;
-    color: var(--muted);
-    font-weight: 600;
-  }
-  .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .streak {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    background: #ffe8ee;
-    color: #e5486a;
-    border-radius: 999px;
-    padding: 6px 10px;
-    font-size: 12px;
-    font-weight: 800;
+  .brand h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .brand p { margin: 0; font-size: 11px; color: var(--muted); font-weight: 600; }
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+  .badge-pill {
+    display: inline-flex; align-items: center; gap: 4px; background: #ffe8ee; color: #e5486a;
+    border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800;
   }
   .icon-btn {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: none;
-    background: #fff;
-    box-shadow: var(--shadow);
-    position: relative;
-    cursor: pointer;
-    font-size: 14px;
+    width: 36px; height: 36px; border-radius: 50%; border: none; background: #fff;
+    box-shadow: var(--shadow); position: relative; cursor: pointer; font-size: 14px;
   }
   .icon-btn .dot {
-    position: absolute;
-    top: 7px;
-    right: 8px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #ff3b5c;
-    border: 2px solid #fff;
+    position: absolute; top: 7px; right: 8px; width: 8px; height: 8px; border-radius: 50%;
+    background: #ff3b5c; border: 2px solid #fff;
   }
   .avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 2px solid #fff;
-    box-shadow: var(--shadow);
-    background: linear-gradient(145deg, #c7d2fe, #a5b4fc);
-    display: grid;
-    place-items: center;
-    font-size: 12px;
-    font-weight: 800;
-    color: #4338ca;
+    width: 36px; height: 36px; border-radius: 50%; border: 2px solid #fff; box-shadow: var(--shadow);
+    background: linear-gradient(145deg, #c7d2fe, #a5b4fc); display: grid; place-items: center;
+    font-size: 12px; font-weight: 800; color: #4338ca;
   }
-  .greet-block {
-    margin-top: 18px;
-    position: relative;
-    z-index: 1;
-  }
-  .greet-block h2 {
-    margin: 0 0 6px;
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-  }
-  .greet-block p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.45;
-    max-width: 260px;
-  }
+  .greet-block { margin-top: 18px; position: relative; z-index: 1; }
+  .greet-block h2 { margin: 0 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.03em; }
+  .greet-block p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; max-width: 280px; }
   .skyline {
-    position: absolute;
-    right: 8px;
-    top: 58px;
-    width: 140px;
-    height: 90px;
-    opacity: 0.18;
+    position: absolute; right: 8px; top: 58px; width: 140px; height: 90px; opacity: 0.14; pointer-events: none;
     background:
       linear-gradient(180deg, transparent 40%, #9db7ff 40%) 10px 30px / 18px 50px no-repeat,
       linear-gradient(180deg, transparent 20%, #9db7ff 20%) 36px 18px / 22px 62px no-repeat,
       linear-gradient(180deg, transparent 55%, #9db7ff 55%) 66px 40px / 16px 40px no-repeat,
-      linear-gradient(180deg, transparent 10%, #9db7ff 10%) 90px 10px / 28px 70px no-repeat,
-      radial-gradient(circle at 50% 100%, #9db7ff 0 8px, transparent 9px) 48px 8px / 16px 16px no-repeat;
-    pointer-events: none;
+      linear-gradient(180deg, transparent 10%, #9db7ff 10%) 90px 10px / 28px 70px no-repeat;
   }
   .scroll {
-    padding: 18px 18px 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-    max-height: 680px;
-    overflow: auto;
+    padding: 18px 18px 28px; display: flex; flex-direction: column; gap: 20px;
+    max-height: 680px; overflow: auto;
+  }
+  .alert-card {
+    width: 100%; border: none; text-align: left; cursor: pointer; color: inherit; font: inherit;
+    background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 14px 14px;
+    display: flex; gap: 12px; align-items: center;
+  }
+  .alert-card .ico {
+    width: 40px; height: 40px; border-radius: 14px; background: var(--amber-soft); color: var(--warn);
+    display: grid; place-items: center; font-weight: 800; flex-shrink: 0;
+  }
+  .alert-card h3 { margin: 0 0 2px; font-size: 14px; font-weight: 800; }
+  .alert-card p { margin: 0; font-size: 12px; color: var(--muted); }
+  .alert-card .tag {
+    margin-left: auto; background: var(--amber-soft); color: var(--warn);
+    font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 999px; flex-shrink: 0;
   }
   .hero {
-    border: none;
-    width: 100%;
-    text-align: left;
-    border-radius: 26px;
-    padding: 18px 16px 16px;
-    color: #fff;
-    cursor: pointer;
+    border: none; width: 100%; text-align: left; border-radius: 26px; padding: 18px 16px 16px;
+    color: #fff; cursor: pointer;
     background: linear-gradient(135deg, #7b6cf0 0%, #5b7dff 55%, #4aa3ff 100%);
-    box-shadow: 0 16px 32px rgba(91, 125, 255, 0.35);
-    position: relative;
-    overflow: hidden;
-    min-height: 168px;
+    box-shadow: 0 16px 32px rgba(91, 125, 255, 0.35); position: relative; overflow: hidden; min-height: 168px;
   }
   .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    background: rgba(255,255,255,0.2);
-    border-radius: 999px;
-    padding: 5px 10px;
-    font-size: 11px;
-    font-weight: 700;
+    display: inline-flex; align-items: center; gap: 4px; background: rgba(255,255,255,0.2);
+    border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 700;
   }
-  .hero h3 {
-    margin: 12px 0 6px;
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    max-width: 58%;
-  }
-  .hero p {
-    margin: 0;
-    font-size: 12px;
-    opacity: 0.92;
-    max-width: 55%;
-    line-height: 1.4;
-  }
+  .hero h3 { margin: 12px 0 4px; font-size: 15px; font-weight: 700; opacity: 0.95; }
+  .hero .balance { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; }
+  .hero .sub { margin: 8px 0 0; font-size: 12px; opacity: 0.9; max-width: 62%; line-height: 1.4; }
   .hero-cta {
-    margin-top: 14px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: #fff;
-    color: var(--purple);
-    border-radius: 999px;
-    padding: 9px 14px;
-    font-size: 12px;
-    font-weight: 800;
+    margin-top: 14px; display: inline-flex; align-items: center; gap: 6px; background: #fff;
+    color: var(--purple); border-radius: 999px; padding: 9px 14px; font-size: 12px; font-weight: 800;
   }
   .hero-art {
-    position: absolute;
-    right: 8px;
-    bottom: 0;
-    width: 130px;
-    height: 140px;
+    position: absolute; right: 14px; bottom: 18px; width: 72px; height: 72px; border-radius: 50%;
+    background: rgba(255,255,255,0.18); display: grid; place-items: center; font-size: 28px; font-weight: 800;
   }
-  .hero-person {
-    width: 100%;
-    height: 100%;
-    border-radius: 24px 24px 0 0;
-    background:
-      radial-gradient(circle at 50% 28%, #ffd7c2 0 18px, transparent 19px),
-      linear-gradient(180deg, #ffffff 0 38%, #eef2ff 38%);
-    position: relative;
-  }
-  .hero-person::before {
-    content: "Bonjour!";
-    position: absolute;
-    left: -8px;
-    top: 18px;
-    background: #fff;
-    color: var(--purple);
-    font-size: 10px;
-    font-weight: 800;
-    padding: 5px 8px;
-    border-radius: 10px;
-    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
-  }
-  .dots {
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    margin-top: 10px;
-  }
-  .dots span {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #c9d3e8;
-  }
-  .dots span.on {
-    width: 18px;
-    border-radius: 999px;
-    background: var(--purple);
-  }
-  .sec-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-  }
-  .sec-head h3 {
-    margin: 0;
-    font-size: 17px;
-    font-weight: 800;
-  }
-  .sec-head a, .sec-head button.link {
-    border: none;
-    background: none;
-    color: var(--purple);
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    padding: 0;
+  .dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+  .dots span { width: 7px; height: 7px; border-radius: 50%; background: #c9d3e8; }
+  .dots span.on { width: 18px; border-radius: 999px; background: var(--purple); }
+  .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
+  .sec-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
+  .sec-head button.link {
+    border: none; background: none; color: var(--purple); font-size: 12px; font-weight: 700;
+    cursor: pointer; padding: 0; white-space: nowrap;
   }
   .progress-grid {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr 1fr;
-    grid-template-rows: auto auto;
-    gap: 10px;
+    display: grid; grid-template-columns: 1.15fr 1fr 1fr; grid-template-rows: auto auto; gap: 10px;
   }
   .stat {
-    background: var(--card);
-    border-radius: 18px;
-    box-shadow: var(--shadow);
-    padding: 14px 12px;
-    border: none;
-    cursor: pointer;
-    color: inherit;
-    font: inherit;
-    text-align: left;
+    background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 14px 12px;
+    border: none; cursor: pointer; color: inherit; font: inherit; text-align: left;
   }
   .stat.big {
-    grid-row: 1 / span 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 16px 10px;
+    grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 8px; padding: 16px 10px;
   }
   .ring {
-    width: 84px;
-    height: 84px;
-    border-radius: 50%;
-    background: conic-gradient(var(--purple) 0 72%, #e8ecf6 72%);
-    display: grid;
-    place-items: center;
+    width: 84px; height: 84px; border-radius: 50%;
+    background: conic-gradient(var(--purple) 0 96%, #e8ecf6 96%);
+    display: grid; place-items: center;
   }
   .ring-inner {
-    width: 62px;
-    height: 62px;
-    border-radius: 50%;
-    background: #fff;
-    display: grid;
-    place-items: center;
-    text-align: center;
+    width: 62px; height: 62px; border-radius: 50%; background: #fff;
+    display: grid; place-items: center; text-align: center;
   }
-  .ring-inner strong {
-    font-size: 16px;
-    font-weight: 800;
-    display: block;
-  }
-  .ring-inner span {
-    font-size: 9px;
-    color: var(--muted);
-    font-weight: 700;
-  }
+  .ring-inner strong { font-size: 15px; font-weight: 800; display: block; }
+  .ring-inner span { font-size: 9px; color: var(--muted); font-weight: 700; }
   .stat .ico {
-    width: 28px;
-    height: 28px;
-    border-radius: 10px;
-    display: grid;
-    place-items: center;
-    font-size: 13px;
-    margin-bottom: 8px;
+    width: 28px; height: 28px; border-radius: 10px; display: grid; place-items: center;
+    font-size: 13px; margin-bottom: 8px;
   }
   .stat .ico.b { background: var(--blue-soft); }
   .stat .ico.p { background: var(--purple-soft); }
   .stat .ico.t { background: var(--teal-soft); }
   .stat .ico.k { background: var(--pink-soft); }
-  .stat strong {
-    display: block;
-    font-size: 15px;
-    font-weight: 800;
+  .stat .ico.w { background: var(--amber-soft); }
+  .stat strong { display: block; font-size: 15px; font-weight: 800; }
+  .stat span { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .stat.warn strong { color: var(--warn); }
+  .ask {
+    width: 100%; border: none; background: var(--card); box-shadow: var(--shadow);
+    border-radius: 999px; padding: 12px 14px; display: flex; align-items: center; gap: 10px;
+    cursor: pointer; color: inherit; font: inherit; text-align: left;
   }
-  .stat span {
-    font-size: 11px;
-    color: var(--muted);
-    font-weight: 600;
+  .ask span { flex: 1; color: var(--muted); font-size: 14px; font-weight: 600; }
+  .ask .go {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--purple-2)); color: #fff;
+    display: grid; place-items: center; font-weight: 800;
   }
-  .actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .action {
-    border: none;
-    border-radius: 18px;
-    padding: 16px 14px;
-    text-align: left;
-    cursor: pointer;
-    font: inherit;
-    color: var(--text);
-    box-shadow: var(--shadow);
-    min-height: 88px;
+    border: none; border-radius: 18px; padding: 16px 14px; text-align: left; cursor: pointer;
+    font: inherit; color: var(--text); box-shadow: var(--shadow); min-height: 88px;
   }
   .action.blue { background: var(--blue-soft); }
   .action.purple { background: var(--purple-soft); }
   .action.teal { background: var(--teal-soft); }
   .action.pink { background: var(--pink-soft); }
   .action .ai {
-    width: 32px;
-    height: 32px;
-    border-radius: 12px;
-    background: rgba(255,255,255,0.75);
-    display: grid;
-    place-items: center;
-    margin-bottom: 10px;
-    font-size: 14px;
+    width: 32px; height: 32px; border-radius: 12px; background: rgba(255,255,255,0.75);
+    display: grid; place-items: center; margin-bottom: 10px; font-size: 14px; font-weight: 800;
   }
-  .action strong {
-    display: block;
-    font-size: 13px;
-    font-weight: 800;
-    line-height: 1.3;
-  }
+  .action strong { display: block; font-size: 13px; font-weight: 800; line-height: 1.3; }
   .continue {
-    background: var(--card);
-    border-radius: 20px;
-    box-shadow: var(--shadow);
-    padding: 12px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    border: none;
-    width: 100%;
-    text-align: left;
-    cursor: pointer;
-    color: inherit;
-    font: inherit;
+    background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 12px;
+    display: flex; align-items: center; gap: 12px; border: none; width: 100%; text-align: left;
+    cursor: pointer; color: inherit; font: inherit;
   }
   .thumb {
-    width: 56px;
-    height: 56px;
-    border-radius: 14px;
-    background:
-      linear-gradient(160deg, rgba(108,92,231,0.35), rgba(79,124,255,0.15)),
+    width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0;
+    background: linear-gradient(160deg, rgba(108,92,231,0.45), rgba(79,124,255,0.25)),
       linear-gradient(180deg, #93c5fd, #6366f1);
-    flex-shrink: 0;
+    display: grid; place-items: center; color: #fff; font-size: 20px; font-weight: 800;
   }
   .continue .meta { flex: 1; min-width: 0; }
-  .continue h4 {
-    margin: 0 0 2px;
-    font-size: 14px;
-    font-weight: 800;
-  }
-  .continue p {
-    margin: 0 0 8px;
-    font-size: 11px;
-    color: var(--muted);
-    font-weight: 600;
-  }
-  .bar {
-    height: 6px;
-    border-radius: 999px;
-    background: #e8ecf6;
-    overflow: hidden;
-  }
-  .bar i {
-    display: block;
-    height: 100%;
-    width: 60%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--purple), var(--purple-2));
-  }
+  .continue h4 { margin: 0 0 2px; font-size: 14px; font-weight: 800; }
+  .continue p { margin: 0 0 8px; font-size: 11px; color: var(--muted); font-weight: 600; }
+  .bar { height: 6px; border-radius: 999px; background: #e8ecf6; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 80%; border-radius: 999px; background: linear-gradient(90deg, var(--purple), var(--purple-2)); }
   .play {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--purple), var(--purple-2));
-    color: #fff;
-    display: grid;
-    place-items: center;
-    font-size: 14px;
-    flex-shrink: 0;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--purple-2)); color: #fff;
+    display: grid; place-items: center; font-size: 16px; flex-shrink: 0;
     box-shadow: 0 8px 16px rgba(108, 92, 231, 0.35);
   }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .chip {
+    border: none; border-radius: 999px; padding: 8px 12px; font-size: 12px; font-weight: 700;
+    background: #fff; color: var(--muted); box-shadow: var(--shadow); cursor: pointer;
+  }
+  .chip.on { color: #fff; background: linear-gradient(135deg, var(--purple), var(--purple-2)); }
+  .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpi {
+    background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 14px;
+  }
+  .kpi span { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+  .kpi strong { font-size: 18px; font-weight: 800; }
+  .kpi em { display: block; margin-top: 4px; font-style: normal; font-size: 11px; color: var(--ok); font-weight: 700; }
+  .kpi em.down { color: var(--warn); }
+  .kpi em.flat { color: var(--muted); }
+  .ready {
+    background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 14px 16px;
+  }
+  .ready-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+  .ready-head h3 { margin: 0; font-size: 15px; font-weight: 800; }
+  .ok-tag { color: var(--ok); font-size: 12px; font-weight: 800; }
+  .check {
+    display: flex; justify-content: space-between; padding: 10px 0;
+    border-top: 1px solid #eef2f8; font-size: 13px; font-weight: 600;
+  }
+  .check span:last-child { color: var(--ok); font-weight: 800; }
   .tabs {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 4px;
-    padding: 10px 12px 16px;
-    background: #fff;
-    border-top: 1px solid #eef2f8;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+    padding: 10px 8px 16px; background: #fff; border-top: 1px solid #eef2f8;
   }
   .tab {
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    font-size: 10px;
-    font-weight: 700;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    padding: 6px 0;
-    cursor: pointer;
+    border: none; background: transparent; color: var(--muted); font-size: 10px; font-weight: 700;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; cursor: pointer;
   }
   .tab.on { color: var(--purple); }
   .tab .ti {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-size: 13px;
+    width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px;
   }
   .tab.on .ti { background: var(--purple-soft); }
-  .footer {
-    margin-top: 14px;
-    font-size: 12px;
-    color: #5c6578;
-    line-height: 1.45;
-  }
+  .footer { margin-top: 14px; font-size: 12px; color: #5c6578; line-height: 1.45; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <p class="note"><strong>Separate design</strong> — soft purple Home visual template (layout inspired by the learning-style mock). Visual only · no app code.</p>
+  <p class="note"><strong>Latest soft Home</strong> — same design language as the mock, matched to Slovio mobile Home content. Visual template only.</p>
   <div class="toolbar">
-    <a class="pill" href="./index.html">Neumorph design</a>
-    <button type="button" class="pill on">Soft Home</button>
+    <a class="pill" href="./index.html">Neumorph</a>
+    <button type="button" class="pill on">Soft Home · Slovio</button>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -565,83 +291,151 @@
           <div class="logo">S</div>
           <div>
             <h1>Slovio</h1>
-            <p>Language Learning</p>
+            <p>Business messaging</p>
           </div>
         </div>
         <div class="header-actions">
-          <div class="streak" title="Day streak">🔥 12</div>
+          <div class="badge-pill" title="Needs you">⚠ 2</div>
           <button type="button" class="icon-btn" data-toast="Open notifications" aria-label="Notifications">🔔<span class="dot"></span></button>
           <div class="avatar" aria-label="Profile">SA</div>
         </div>
       </div>
       <div class="greet-block">
-        <h2>Welcome back, Satya! 👋</h2>
-        <p>Keep learning and get closer to your language goals.</p>
+        <h2>Good morning, Satya</h2>
+        <p>Your inbox, wallet and campaigns — ready for today.</p>
       </div>
     </div>
 
     <div class="scroll">
       <section>
-        <button type="button" class="hero" data-toast="Start Lesson · Basic Conversation">
-          <span class="hero-badge">🔥 Featured Lesson</span>
-          <h3>Basic Conversation</h3>
-          <p>Learn everyday phrases, greetings, and self-introduction.</p>
-          <span class="hero-cta">Start Lesson ▶</span>
-          <div class="hero-art" aria-hidden="true"><div class="hero-person"></div></div>
+        <p style="margin:0 0 8px;font-size:12px;font-weight:800;color:var(--muted)">Needs you · 2</p>
+        <button type="button" class="alert-card" data-toast="Open Unassigned inbox">
+          <div class="ico">!</div>
+          <div>
+            <h3>3 chats waiting</h3>
+            <p>Unassigned in the inbox</p>
+          </div>
+          <span class="tag">1 / 2</span>
+        </button>
+      </section>
+
+      <section>
+        <button type="button" class="hero" data-toast="Open wallet">
+          <span class="hero-badge">Wallet</span>
+          <h3>Available</h3>
+          <p class="balance">₹12,480.50</p>
+          <p class="sub">On hold ₹640 · Spent ₹3,210 last 7 days · ~27 days runway</p>
+          <span class="hero-cta">Add money →</span>
+          <div class="hero-art" aria-hidden="true">₹</div>
         </button>
         <div class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
       </section>
 
       <section>
         <div class="sec-head">
-          <h3>Your Progress</h3>
-          <button type="button" class="link" data-toast="See Details">See Details →</button>
+          <h3>Inbox</h3>
+          <button type="button" class="link" data-toast="Open inbox">See all →</button>
         </div>
         <div class="progress-grid">
-          <button type="button" class="stat big" data-toast="Progress · 72% Complete">
-            <div class="ring"><div class="ring-inner"><strong>72%</strong><span>Complete</span></div></div>
+          <button type="button" class="stat big" data-toast="Delivery 96%">
+            <div class="ring"><div class="ring-inner"><strong>96%</strong><span>Delivered</span></div></div>
           </button>
-          <button type="button" class="stat" data-toast="18 Lessons">
-            <div class="ico b">📘</div>
-            <strong>18</strong>
-            <span>Lessons</span>
+          <button type="button" class="stat" data-toast="Open inbox · Open">
+            <div class="ico b">💬</div>
+            <strong>48</strong>
+            <span>Open</span>
           </button>
-          <button type="button" class="stat" data-toast="7 Day Streak">
-            <div class="ico t">🎯</div>
-            <strong>7</strong>
-            <span>Day Streak</span>
+          <button type="button" class="stat" data-toast="Open inbox · Mine">
+            <div class="ico p">👤</div>
+            <strong>12</strong>
+            <span>Mine</span>
           </button>
-          <button type="button" class="stat" data-toast="1,260 XP" style="grid-column: 2 / span 2">
-            <div class="ico k">⭐</div>
-            <strong>1,260 XP</strong>
-            <span>Total experience</span>
+          <button type="button" class="stat warn" data-toast="Open inbox · Unassigned">
+            <div class="ico w">＋</div>
+            <strong>3</strong>
+            <span>Unassigned</span>
+          </button>
+          <button type="button" class="stat" data-toast="Open inbox · Waiting">
+            <div class="ico t">⏳</div>
+            <strong>9</strong>
+            <span>Waiting</span>
           </button>
         </div>
       </section>
 
       <section>
+        <button type="button" class="ask" data-toast="Ask Zisa">
+          <span>Ask Zisa…</span>
+          <div class="go">→</div>
+        </button>
+      </section>
+
+      <section>
         <div class="sec-head">
-          <h3>Quick Actions ⚡</h3>
+          <h3>Quick actions</h3>
         </div>
         <div class="actions">
-          <button type="button" class="action blue" data-toast="Practice Speaking"><div class="ai">▶</div><strong>Practice Speaking</strong></button>
-          <button type="button" class="action purple" data-toast="Listen & Learn"><div class="ai">🎧</div><strong>Listen & Learn</strong></button>
-          <button type="button" class="action teal" data-toast="Vocabulary"><div class="ai">あA</div><strong>Vocabulary</strong></button>
-          <button type="button" class="action pink" data-toast="Language Games"><div class="ai">🎮</div><strong>Language Games</strong></button>
+          <button type="button" class="action blue" data-toast="New chat"><div class="ai">💬</div><strong>New chat</strong></button>
+          <button type="button" class="action purple" data-toast="Add lead"><div class="ai">＋</div><strong>Add lead</strong></button>
+          <button type="button" class="action teal" data-toast="Broadcast"><div class="ai">📢</div><strong>Broadcast</strong></button>
+          <button type="button" class="action pink" data-toast="Tasks"><div class="ai">✓</div><strong>Tasks</strong></button>
         </div>
       </section>
 
       <section>
         <div class="sec-head">
-          <h3>Continue Learning</h3>
-          <button type="button" class="link" data-toast="View All courses">View All →</button>
+          <h3>Team</h3>
+          <button type="button" class="link" data-toast="Open team overview">View all →</button>
         </div>
-        <button type="button" class="continue" data-toast="Continue · French for Beginners">
-          <div class="thumb" aria-hidden="true"></div>
+        <button type="button" class="continue" data-toast="Open team overview">
+          <div class="thumb" aria-hidden="true">👥</div>
           <div class="meta">
-            <h4>French for Beginners</h4>
-            <p>Lesson 4 · Daily Phrases</p>
-            <div class="bar" aria-label="60% complete"><i></i></div>
+            <h4>4 of 5 staff available</h4>
+            <p>Healthy · no chats at or past SLA</p>
+            <div class="bar" aria-label="Healthy"><i></i></div>
+          </div>
+          <div class="play" aria-hidden="true">›</div>
+        </button>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <h3 id="kpi-title">WhatsApp · last 7 days</h3>
+        </div>
+        <div class="chips">
+          <button type="button" class="chip on" data-ch="WhatsApp">WhatsApp</button>
+          <button type="button" class="chip" data-ch="SMS">SMS</button>
+          <button type="button" class="chip" data-ch="RCS">RCS</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><span>Messages sent</span><strong id="k-sent">18.2k</strong><em id="k-sent-t">↑ 8% vs before</em></div>
+          <div class="kpi"><span>Delivered</span><strong id="k-del">96%</strong><em id="k-del-t">↑ 1%</em></div>
+          <div class="kpi"><span>Read</span><strong id="k-read">62%</strong><em id="k-read-t" class="flat">→ flat</em></div>
+          <div class="kpi"><span>Billed</span><strong id="k-bill">₹4,180</strong><em id="k-bill-t" class="down">↓ 3%</em></div>
+        </div>
+      </section>
+
+      <section class="ready">
+        <div class="ready-head">
+          <h3>Send readiness</h3>
+          <span class="ok-tag">Ready to send</span>
+        </div>
+        <div class="check"><span>Wallet</span><span>OK</span></div>
+        <div class="check"><span>Templates</span><span>OK</span></div>
+        <div class="check"><span>Quality</span><span>Green</span></div>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <h3>Top broadcasts</h3>
+          <button type="button" class="link" data-toast="Open broadcasts">View all →</button>
+        </div>
+        <button type="button" class="continue" data-toast="Open broadcast · March offers">
+          <div class="thumb" aria-hidden="true">📢</div>
+          <div class="meta">
+            <h4>March offers</h4>
+            <p>WhatsApp · by read rate</p>
+            <div class="bar" aria-label="71% read"><i style="width:71%"></i></div>
           </div>
           <div class="play" aria-hidden="true">▶</div>
         </button>
@@ -650,13 +444,14 @@
 
     <nav class="tabs" aria-label="Bottom tabs">
       <button type="button" class="tab on"><span class="ti">⌂</span>Home</button>
-      <button type="button" class="tab" data-toast="Tab · Learn"><span class="ti">📖</span>Learn</button>
-      <button type="button" class="tab" data-toast="Tab · Practice"><span class="ti">🎤</span>Practice</button>
-      <button type="button" class="tab" data-toast="Tab · Profile"><span class="ti">☺</span>Profile</button>
+      <button type="button" class="tab" data-toast="Tab · Inbox"><span class="ti">✉</span>Inbox</button>
+      <button type="button" class="tab" data-toast="Tab · Leads"><span class="ti">◎</span>Leads</button>
+      <button type="button" class="tab" data-toast="Tab · Calls"><span class="ti">☎</span>Calls</button>
+      <button type="button" class="tab" data-toast="Tab · More"><span class="ti">⋯</span>More</button>
     </nav>
   </div>
 
-  <p class="footer">Visual template only — separate soft / learning-style Home. Not applied to Slovio-mobile or slovio-ai.</p>
+  <p class="footer">Visual template only — soft purple design + Slovio mobile Home content/order. Not applied to Slovio-mobile or slovio-ai code.</p>
 </div>
 <script>
 (function () {
@@ -670,6 +465,35 @@
   }
   document.querySelectorAll("[data-toast]").forEach(function (el) {
     el.addEventListener("click", function () { toast(el.getAttribute("data-toast")); });
+  });
+
+  var data = {
+    WhatsApp: { sent: "18.2k", del: "96%", read: "62%", bill: "₹4,180", ts: ["↑ 8% vs before", "↑ 1%", "→ flat", "↓ 3%"] },
+    SMS: { sent: "6.4k", del: "99%", read: "—", bill: "₹1,920", ts: ["↑ 3% vs before", "→ flat", "n/a", "↑ 6%"] },
+    RCS: { sent: "2.1k", del: "94%", read: "71%", bill: "₹860", ts: ["↑ 15% vs before", "↑ 2%", "↑ 5%", "↑ 11%"] }
+  };
+  function setTrend(el, text) {
+    el.textContent = text;
+    el.classList.remove("down", "flat");
+    if (text.indexOf("↓") === 0) el.classList.add("down");
+    else if (text.indexOf("→") === 0 || text === "n/a") el.classList.add("flat");
+  }
+  document.querySelectorAll("[data-ch]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("[data-ch]").forEach(function (b) { b.classList.toggle("on", b === btn); });
+      var ch = btn.getAttribute("data-ch");
+      var row = data[ch];
+      document.getElementById("kpi-title").textContent = ch + " · last 7 days";
+      document.getElementById("k-sent").textContent = row.sent;
+      document.getElementById("k-del").textContent = row.del;
+      document.getElementById("k-read").textContent = row.read;
+      document.getElementById("k-bill").textContent = row.bill;
+      setTrend(document.getElementById("k-sent-t"), row.ts[0]);
+      setTrend(document.getElementById("k-del-t"), row.ts[1]);
+      setTrend(document.getElementById("k-read-t"), row.ts[2]);
+      setTrend(document.getElementById("k-bill-t"), row.ts[3]);
+      toast(ch + " selected");
+    });
   });
 })();
 </script>
