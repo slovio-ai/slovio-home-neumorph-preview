@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Slovio Soft UI — Home · Inbox · Leads · Calls · More</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-<meta name="version" content="2026-12-18-stats-visible" />
+<meta name="version" content="2026-12-18-chips-fix" />
 <style>
   :root {
     --bg: #eef2f8; --card: #ffffff; --text: #1a2240; --muted: #8b95a8;
@@ -213,8 +213,13 @@
   .barline { height: 7px; border-radius: 999px; background: #e4e9f4; overflow: hidden; box-shadow: var(--neu-in); }
   .barline i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--purple), var(--purple-2)); }
   .play { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--purple-2)); color: #fff; display: grid; place-items: center; font-size: 16px; flex-shrink: 0; box-shadow: 0 10px 18px rgba(108, 92, 231, 0.4); }
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-  .chips.scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .chips.h-scroll {
+    flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px;
+    max-height: none; height: auto; flex-direction: row; gap: 8px;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .chips.h-scroll::-webkit-scrollbar { display: none; }
   .chip { border: none; border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 700; background: var(--bg); color: var(--muted); box-shadow: var(--neu-sm); cursor: pointer; white-space: nowrap; }
   .chip.on { color: #fff; background: linear-gradient(135deg, var(--purple), var(--purple-2)); box-shadow: 0 8px 16px rgba(108, 92, 231, 0.3); }
   .card-slider {
@@ -272,17 +277,29 @@
   .row .call-ico:active, .row .chat-ico:active { box-shadow: var(--neu-in); }
   .stat-slider {
     display: flex; align-items: stretch; gap: 10px; overflow-x: auto; overflow-y: visible;
-    scroll-snap-type: x mandatory; flex: 0 0 auto; flex-shrink: 0;
-    min-height: 92px; height: 92px; padding: 6px 2px 12px; margin: 0 -2px;
+    scroll-snap-type: x mandatory; flex: 0 0 auto;
+    height: auto; min-height: 96px; max-height: none;
+    padding: 8px 2px 12px; margin: 0 -2px;
     -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    flex-direction: row !important;
   }
   .stat-slider::-webkit-scrollbar { display: none; }
   .stat-slider .fig {
-    flex: 0 0 100px; width: 100px; height: 80px; min-height: 80px;
+    flex: 0 0 104px; width: 104px; height: 84px; min-height: 84px; max-height: 84px;
     scroll-snap-align: start; scroll-snap-stop: always;
-    padding: 14px 10px; box-sizing: border-box;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 12px 8px; box-sizing: border-box;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
     background: #ffffff; border-radius: 20px; box-shadow: var(--neu);
+  }
+  .lead-slider {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 4px 2px 10px; margin: 0 -2px; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; flex-direction: row !important; height: auto; max-height: none;
+  }
+  .lead-slider::-webkit-scrollbar { display: none; }
+  .lead-slider .row {
+    flex: 0 0 92%; width: 92%; min-width: 92%; scroll-snap-align: start; scroll-snap-stop: always;
+    margin: 0;
   }
   .av { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--purple); font-size: 13px; font-weight: 800; flex-shrink: 0; position: relative; box-shadow: var(--neu-sm); }
   .av.missed { background: #ffe4e9; color: var(--missed); }
@@ -505,7 +522,7 @@
           <button type="button" class="view-tab" data-inbox-view="Unassigned">Unassigned 3</button>
           <button type="button" class="view-tab" data-inbox-view="Bot">Bot 5</button>
         </div>
-        <div class="chips scroll">
+        <div class="chips h-scroll">
           <button type="button" class="chip on" data-preset="My open">My open</button>
           <button type="button" class="chip" data-preset="Waiting">Waiting</button>
           <button type="button" class="chip" data-preset="Unread">Unread</button>
@@ -563,14 +580,14 @@
       </div>
       <div class="scroll">
         <div class="search"><span>⌕</span><input type="search" placeholder="Search name, phone or email" id="leads-search" /></div>
-        <div class="chips scroll">
+        <div class="chips h-scroll">
           <button type="button" class="chip">All stages</button>
           <button type="button" class="chip on">Lead</button>
           <button type="button" class="chip">Prospect</button>
           <button type="button" class="chip">Customer</button>
           <button type="button" class="chip">Lost</button>
         </div>
-        <div class="chips scroll">
+        <div class="chips h-scroll">
           <button type="button" class="chip on">All</button>
           <button type="button" class="chip">Unassigned</button>
           <button type="button" class="chip">Overdue follow-up</button>
@@ -585,8 +602,8 @@
           <button type="button" class="fig" data-toast="Cool"><span class="v">8</span><span class="l">Cool</span></button>
           <button type="button" class="fig" data-toast="Cold"><span class="v">3</span><span class="l">Cold</span></button>
         </div>
-        <p class="muted">28 matches</p>
-        <div class="list-group" id="leads-list">
+        <p class="muted">28 matches · swipe cards</p>
+        <div class="lead-slider" id="leads-list" aria-label="Leads cards slider">
           <div class="row" role="button" tabindex="0" data-toast="Open lead · Priya Sharma">
             <div class="av">PS</div>
             <div class="row-body">
@@ -623,6 +640,12 @@
             </div>
             <span class="call-ico" role="button" tabindex="0" data-toast="Call Vikram" aria-label="Call Vikram">☎</span>
           </div>
+        </div>
+        <div class="slider-dots" id="leads-dots" aria-label="Leads pages">
+          <button type="button" class="on" data-lead-slide="0" aria-label="Lead 1"></button>
+          <button type="button" data-lead-slide="1" aria-label="Lead 2"></button>
+          <button type="button" data-lead-slide="2" aria-label="Lead 3"></button>
+          <button type="button" data-lead-slide="3" aria-label="Lead 4"></button>
         </div>
       </div>
       <button type="button" class="fab" data-toast="New contact" aria-label="New contact">＋</button>
@@ -910,6 +933,7 @@
   }
   bindSnapSlider("needs-slider", "needs-dots", "data-needs-slide");
   bindSnapSlider("kpi-slider", "kpi-dots", "data-slide");
+  bindSnapSlider("leads-list", "leads-dots", "data-lead-slide");
 
   document.querySelectorAll("[data-inbox-view]").forEach(function (btn) {
     btn.addEventListener("click", function () {
