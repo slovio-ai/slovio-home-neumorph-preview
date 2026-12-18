@@ -137,12 +137,30 @@
   .chips.scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
   .chip { border: none; border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 700; background: var(--bg); color: var(--muted); box-shadow: var(--neu-sm); cursor: pointer; white-space: nowrap; }
   .chip.on { color: #fff; background: linear-gradient(135deg, var(--purple), var(--purple-2)); box-shadow: 0 8px 16px rgba(108, 92, 231, 0.3); }
-  .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .kpi { background: var(--card); border-radius: 20px; box-shadow: var(--neu); padding: 14px; }
-  .kpi span { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
-  .kpi strong { font-size: 18px; font-weight: 800; }
-  .kpi em { display: block; margin-top: 4px; font-style: normal; font-size: 11px; color: var(--ok); font-weight: 700; }
-  .kpi em.down { color: var(--warn); } .kpi em.flat { color: var(--muted); }
+  .card-slider {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 6px 2px 14px; margin: 0 -4px; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .card-slider::-webkit-scrollbar { display: none; }
+  .card-slide {
+    flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  }
+  .kpi {
+    background: var(--card); border-radius: 24px; box-shadow: var(--neu);
+    padding: 18px 16px; min-height: 108px; text-align: left;
+  }
+  .kpi span { display: block; font-size: 12px; color: #8a92a6; font-weight: 500; margin-bottom: 8px; }
+  .kpi strong { display: block; font-size: 26px; font-weight: 800; color: #1a2038; letter-spacing: -0.02em; }
+  .kpi em { display: block; margin-top: 10px; font-style: normal; font-size: 12px; color: #2ec4b6; font-weight: 600; }
+  .kpi em.down { color: #e8a317; } .kpi em.flat { color: #8a92a6; }
+  .slider-dots { display: flex; justify-content: center; gap: 6px; margin-top: 2px; }
+  .slider-dots button {
+    width: 7px; height: 7px; border-radius: 50%; border: none; padding: 0;
+    background: #c9d3e8; cursor: pointer;
+  }
+  .slider-dots button.on { width: 18px; border-radius: 999px; background: linear-gradient(90deg, var(--purple), var(--purple-2)); }
   .ready { padding: 14px 16px; }
   .ready-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
   .ready-head h3 { margin: 0; font-size: 15px; font-weight: 800; }
@@ -308,11 +326,23 @@
             <button type="button" class="chip" data-home-ch="SMS">SMS</button>
             <button type="button" class="chip" data-home-ch="RCS">RCS</button>
           </div>
-          <div class="kpi-grid">
-            <div class="kpi"><span>Messages sent</span><strong id="hk-sent">18.2k</strong><em>↑ 8%</em></div>
-            <div class="kpi"><span>Delivered</span><strong id="hk-del">96%</strong><em>↑ 1%</em></div>
-            <div class="kpi"><span>Read</span><strong id="hk-read">62%</strong><em class="flat">→ flat</em></div>
-            <div class="kpi"><span>Billed</span><strong id="hk-bill">₹4,180</strong><em class="down">↓ 3%</em></div>
+          <div class="card-slider" id="kpi-slider" aria-label="Channel KPIs slider">
+            <div class="card-slide">
+              <div class="kpi"><span>Messages sent</span><strong id="hk-sent">18.2k</strong><em id="hk-sent-t">↑ 8%</em></div>
+              <div class="kpi"><span>Delivered</span><strong id="hk-del">96%</strong><em id="hk-del-t">↑ 1%</em></div>
+              <div class="kpi"><span>Read</span><strong id="hk-read">62%</strong><em id="hk-read-t" class="flat">→ flat</em></div>
+              <div class="kpi"><span>Billed</span><strong id="hk-bill">₹4,180</strong><em id="hk-bill-t" class="down">↓ 3%</em></div>
+            </div>
+            <div class="card-slide">
+              <div class="kpi"><span>Failed</span><strong id="hk-fail">214</strong><em id="hk-fail-t" class="down">↓ 12%</em></div>
+              <div class="kpi"><span>Pending</span><strong id="hk-pend">36</strong><em id="hk-pend-t" class="flat">No receipt yet</em></div>
+              <div class="kpi"><span>On hold</span><strong>₹640</strong><em class="flat">Wallet hold</em></div>
+              <div class="kpi"><span>Quota left</span><strong>8.4k</strong><em>↑ ready</em></div>
+            </div>
+          </div>
+          <div class="slider-dots" id="kpi-dots" aria-label="Slider pages">
+            <button type="button" class="on" data-slide="0" aria-label="Page 1"></button>
+            <button type="button" data-slide="1" aria-label="Page 2"></button>
           </div>
         </section>
         <section class="card ready">
@@ -700,10 +730,18 @@
   });
 
   var homeData = {
-    WhatsApp: { sent: "18.2k", del: "96%", read: "62%", bill: "₹4,180" },
-    SMS: { sent: "6.4k", del: "99%", read: "—", bill: "₹1,920" },
-    RCS: { sent: "2.1k", del: "94%", read: "71%", bill: "₹860" }
+    WhatsApp: { sent: "18.2k", del: "96%", read: "62%", bill: "₹4,180", fail: "214", pend: "36", ts: ["↑ 8%", "↑ 1%", "→ flat", "↓ 3%", "↓ 12%", "No receipt yet"] },
+    SMS: { sent: "6.4k", del: "99%", read: "—", bill: "₹1,920", fail: "42", pend: "8", ts: ["↑ 3%", "→ flat", "n/a", "↑ 6%", "↓ 4%", "No receipt yet"] },
+    RCS: { sent: "2.1k", del: "94%", read: "71%", bill: "₹860", fail: "68", pend: "14", ts: ["↑ 15%", "↑ 2%", "↑ 5%", "↑ 11%", "↓ 3%", "No receipt yet"] }
   };
+  function setKpiTrend(id, text) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = text;
+    el.classList.remove("down", "flat");
+    if (text.indexOf("↓") === 0) el.classList.add("down");
+    else if (text.indexOf("→") === 0 || text === "n/a" || text.indexOf("No receipt") === 0) el.classList.add("flat");
+  }
   document.querySelectorAll("[data-home-ch]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       document.querySelectorAll("[data-home-ch]").forEach(function (b) { b.classList.toggle("on", b === btn); });
@@ -712,9 +750,35 @@
       document.getElementById("hk-del").textContent = row.del;
       document.getElementById("hk-read").textContent = row.read;
       document.getElementById("hk-bill").textContent = row.bill;
+      document.getElementById("hk-fail").textContent = row.fail;
+      document.getElementById("hk-pend").textContent = row.pend;
+      setKpiTrend("hk-sent-t", row.ts[0]);
+      setKpiTrend("hk-del-t", row.ts[1]);
+      setKpiTrend("hk-read-t", row.ts[2]);
+      setKpiTrend("hk-bill-t", row.ts[3]);
+      setKpiTrend("hk-fail-t", row.ts[4]);
+      setKpiTrend("hk-pend-t", row.ts[5]);
       toast(btn.getAttribute("data-home-ch"));
     });
   });
+
+  var kpiSlider = document.getElementById("kpi-slider");
+  var kpiDots = document.getElementById("kpi-dots");
+  if (kpiSlider && kpiDots) {
+    function syncDots() {
+      var i = Math.round(kpiSlider.scrollLeft / Math.max(kpiSlider.clientWidth, 1));
+      kpiDots.querySelectorAll("button").forEach(function (b, idx) {
+        b.classList.toggle("on", idx === i);
+      });
+    }
+    kpiSlider.addEventListener("scroll", syncDots, { passive: true });
+    kpiDots.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var i = Number(b.getAttribute("data-slide") || 0);
+        kpiSlider.scrollTo({ left: i * kpiSlider.clientWidth, behavior: "smooth" });
+      });
+    });
+  }
 
   document.querySelectorAll("[data-inbox-view]").forEach(function (btn) {
     btn.addEventListener("click", function () {
