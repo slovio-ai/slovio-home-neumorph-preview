@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Slovio Soft UI — Home · Inbox · Leads · Calls · More</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-<meta name="version" content="2026-12-18-leads-no-chips-2" />
+<meta name="version" content="2026-12-18-leads-vertical" />
 <style>
   :root {
     --bg: #eef2f8; --card: #ffffff; --text: #1a2240; --muted: #8b95a8;
@@ -589,8 +589,8 @@
           <button type="button" class="fig" data-toast="Cool"><span class="v">8</span><span class="l">Cool</span></button>
           <button type="button" class="fig" data-toast="Cold"><span class="v">3</span><span class="l">Cold</span></button>
         </div>
-        <p class="muted">28 matches · swipe cards</p>
-        <div class="lead-slider" id="leads-list" aria-label="Leads cards slider">
+        <p class="muted">28 matches</p>
+        <div class="list-group" id="leads-list">
           <div class="row" role="button" tabindex="0" data-toast="Open lead · Priya Sharma">
             <div class="av">PS</div>
             <div class="row-body">
@@ -627,12 +627,6 @@
             </div>
             <span class="call-ico" role="button" tabindex="0" data-toast="Call Vikram" aria-label="Call Vikram">☎</span>
           </div>
-        </div>
-        <div class="slider-dots" id="leads-dots" aria-label="Leads pages">
-          <button type="button" class="on" data-lead-slide="0" aria-label="Lead 1"></button>
-          <button type="button" data-lead-slide="1" aria-label="Lead 2"></button>
-          <button type="button" data-lead-slide="2" aria-label="Lead 3"></button>
-          <button type="button" data-lead-slide="3" aria-label="Lead 4"></button>
         </div>
       </div>
       <button type="button" class="fab" data-toast="New contact" aria-label="New contact">＋</button>
@@ -920,7 +914,6 @@
   }
   bindSnapSlider("needs-slider", "needs-dots", "data-needs-slide");
   bindSnapSlider("kpi-slider", "kpi-dots", "data-slide");
-  bindSnapSlider("leads-list", "leads-dots", "data-lead-slide");
 
   document.querySelectorAll("[data-inbox-view]").forEach(function (btn) {
     btn.addEventListener("click", function () {
