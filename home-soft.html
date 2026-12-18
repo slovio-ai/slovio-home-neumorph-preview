@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Slovio Soft UI — Home · Inbox · Leads · Calls · More</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-<meta name="version" content="2026-12-18-wallet-visible" />
+<meta name="version" content="2026-12-18-wallet-featured" />
 <style>
   :root {
     --bg: #eef2f8; --card: #ffffff; --text: #1a2240; --muted: #8b95a8;
@@ -65,33 +65,67 @@
   .alert-card h3 { margin: 0 0 2px; font-size: 14px; font-weight: 800; }
   .alert-card p { margin: 0; font-size: 12px; color: var(--muted); }
   .tag { margin-left: auto; background: var(--amber-soft); color: var(--warn); font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 999px; flex-shrink: 0; }
-  .wallet-wrap { flex: 0 0 auto; width: 100%; min-height: 132px; }
+  .wallet-wrap { flex: 0 0 auto; width: 100%; }
   .wallet {
     display: block; box-sizing: border-box; width: 100%;
     flex: 0 0 auto; flex-shrink: 0;
     text-align: left; cursor: pointer; color: #fff; font: inherit; border: none;
-    border-radius: 999px; padding: 22px 26px 24px;
-    min-height: 132px; height: 132px;
-    background: linear-gradient(90deg, #8b7cf7 0%, #6b8cff 48%, #5aa8ff 100%);
-    box-shadow: 0 14px 32px rgba(91, 125, 255, 0.32);
+    border-radius: 28px; padding: 20px 18px 22px;
+    min-height: 200px; height: auto;
+    background: linear-gradient(125deg, #7b6cf6 0%, #5f7dff 52%, #4f9bff 100%);
+    box-shadow: 0 16px 36px rgba(91, 125, 255, 0.36);
     position: relative; overflow: hidden;
   }
-  .wallet::after {
-    content: ""; position: absolute; right: -22px; top: 50%; transform: translateY(-50%);
-    width: 118px; height: 118px; border-radius: 50%;
-    background: rgba(255, 255, 255, 0.18);
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1);
-    pointer-events: none;
+  .wallet::before {
+    content: ""; position: absolute; right: -40px; bottom: -50px; width: 180px; height: 180px;
+    border-radius: 50%; background: rgba(255,255,255,0.12); pointer-events: none;
   }
   .wallet-badge {
-    display: inline-flex; align-items: center; position: relative; z-index: 1;
-    background: rgba(255, 255, 255, 0.28); border-radius: 999px;
-    padding: 6px 14px; font-size: 12px; font-weight: 700; color: #fff;
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    display: inline-flex; align-items: center; gap: 6px; position: relative; z-index: 2;
+    background: #fff; color: #4b556f; border-radius: 999px;
+    padding: 7px 12px; font-size: 11px; font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
   }
-  .wallet-body { display: block; position: relative; z-index: 1; margin-top: 12px; max-width: 75%; }
-  .wallet-body .label { display: block; margin: 0 0 4px; font-size: 14px; font-weight: 700; opacity: 0.95; }
-  .wallet-body .balance { display: block; margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+  .wallet-body { display: block; position: relative; z-index: 2; margin-top: 14px; max-width: 56%; }
+  .wallet-body .label { display: block; margin: 0 0 6px; font-size: 13px; font-weight: 700; opacity: 0.95; }
+  .wallet-body .balance {
+    display: block; margin: 0 0 8px; font-size: 26px; font-weight: 800;
+    letter-spacing: -0.03em; line-height: 1.15;
+  }
+  .wallet-body .sub {
+    display: block; margin: 0; font-size: 12px; opacity: 0.92; line-height: 1.4; font-weight: 500;
+  }
+  .wallet .wallet-cta {
+    margin-top: 16px; display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; color: #4f6bff; border-radius: 999px;
+    padding: 10px 14px; font-size: 12px; font-weight: 800;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.12); position: relative; z-index: 2;
+  }
+  .wallet .wallet-cta .play-ico {
+    width: 22px; height: 22px; border-radius: 50%; background: #4f6bff; color: #fff;
+    display: grid; place-items: center; font-size: 9px; flex-shrink: 0;
+  }
+  .wallet-art {
+    position: absolute; right: 4px; bottom: 0; z-index: 1; width: 124px; height: 150px;
+    pointer-events: none;
+  }
+  .wallet-art .bubble {
+    position: absolute; top: 16px; left: 0; background: #fff; color: #5b6cff;
+    font-size: 10px; font-weight: 800; padding: 5px 9px; border-radius: 12px 12px 12px 4px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12); white-space: nowrap;
+  }
+  .wallet-art .person {
+    position: absolute; right: 10px; bottom: 0; width: 88px; height: 118px;
+    background:
+      radial-gradient(circle at 50% 20%, #f6d7c3 0 13px, transparent 14px),
+      linear-gradient(180deg, #9b8cff 26%, #6c5ce7 58%, #4f7cff 100%);
+    border-radius: 42px 42px 16px 16px;
+    box-shadow: -8px 10px 20px rgba(40, 50, 120, 0.28);
+  }
+  .wallet-art .person::after {
+    content: ""; position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%);
+    width: 26px; height: 38px; border-radius: 6px; background: #1a2240;
+  }
   .hero-cta {
     display: inline-flex; align-items: center; gap: 6px;
     background: #fff; color: var(--purple); border-radius: 999px;
@@ -290,11 +324,14 @@
       <div class="scroll">
         <div class="wallet-wrap">
           <button type="button" class="wallet" data-toast="Open wallet" aria-label="Wallet available twelve thousand four hundred eighty rupees">
-            <span class="wallet-badge">Wallet</span>
+            <span class="wallet-badge">💰 Wallet</span>
             <div class="wallet-body">
               <p class="label">Available</p>
               <p class="balance">₹12,480.50</p>
+              <p class="sub">On hold ₹640 · keep campaigns ready to send.</p>
+              <span class="wallet-cta"><span class="play-ico">▶</span> Add money →</span>
             </div>
+            <div class="wallet-art" aria-hidden="true"><div class="bubble">Paid ✓</div><div class="person"></div></div>
           </button>
         </div>
         <section>
