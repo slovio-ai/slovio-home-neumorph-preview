@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Slovio Soft UI — Home · Inbox · Leads · Calls · More</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-<meta name="version" content="2026-12-18-wallet-featured" />
+<meta name="version" content="2026-12-18-needs-you" />
 <style>
   :root {
     --bg: #eef2f8; --card: #ffffff; --text: #1a2240; --muted: #8b95a8;
@@ -65,6 +65,34 @@
   .alert-card h3 { margin: 0 0 2px; font-size: 14px; font-weight: 800; }
   .alert-card p { margin: 0; font-size: 12px; color: var(--muted); }
   .tag { margin-left: auto; background: var(--amber-soft); color: var(--warn); font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 999px; flex-shrink: 0; }
+  .needs-label { margin: 0 0 8px; font-size: 12px; font-weight: 800; color: #5c6578; letter-spacing: 0.01em; }
+  .needs-card {
+    width: 100%; display: flex; align-items: center; gap: 12px;
+    text-align: left; cursor: pointer; font: inherit; border: none;
+    background: #1e1e22; color: #fff; border-radius: 22px; padding: 14px 14px 14px 12px;
+    box-shadow:
+      8px 8px 18px rgba(0, 0, 0, 0.35),
+      -4px -4px 12px rgba(255, 255, 255, 0.04);
+  }
+  .needs-card .ico {
+    width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+    display: grid; place-items: center; font-size: 18px; font-weight: 800; color: #f5b942;
+    background: #1a1a1e;
+    box-shadow:
+      inset 4px 4px 8px rgba(0, 0, 0, 0.55),
+      inset -3px -3px 6px rgba(255, 255, 255, 0.04);
+  }
+  .needs-card .txt { flex: 1; min-width: 0; }
+  .needs-card h3 { margin: 0 0 3px; font-size: 15px; font-weight: 800; color: #fff; }
+  .needs-card p { margin: 0; font-size: 12px; font-weight: 500; color: #9a9aa3; line-height: 1.35; }
+  .needs-card .count {
+    flex-shrink: 0; border-radius: 999px; padding: 7px 12px;
+    font-size: 12px; font-weight: 800; color: #f5b942;
+    background: #2a2418;
+    box-shadow:
+      inset 2px 2px 5px rgba(0, 0, 0, 0.4),
+      inset -1px -1px 3px rgba(255, 255, 255, 0.03);
+  }
   .wallet-wrap { flex: 0 0 auto; width: 100%; }
   .wallet {
     display: block; box-sizing: border-box; width: 100%;
@@ -322,6 +350,17 @@
         </div>
       </div>
       <div class="scroll">
+        <section>
+          <p class="needs-label">Needs you · 2</p>
+          <button type="button" class="needs-card" data-toast="Open Unassigned inbox" data-go="inbox">
+            <div class="ico">!</div>
+            <div class="txt">
+              <h3>3 chats waiting</h3>
+              <p>Open the Unassigned tab to claim or assign them</p>
+            </div>
+            <span class="count">1 / 2</span>
+          </button>
+        </section>
         <div class="wallet-wrap">
           <button type="button" class="wallet" data-toast="Open wallet" aria-label="Wallet available twelve thousand four hundred eighty rupees">
             <span class="wallet-badge">💰 Wallet</span>
