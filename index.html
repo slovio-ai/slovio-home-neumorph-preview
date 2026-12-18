@@ -1,0 +1,1301 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Slovio Mobile — Neumorphism UI Preview (Home · Inbox · Calls)</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta name="version" content="2026-12-18-v3-white" />
+<style>
+  :root {
+    --cyan: #ffffff;
+    --cyan-ink: #111318;
+    --err: #dc2626;
+  }
+  html[data-theme="dark"] {
+    --bg: #1a1b1e;
+    --bg2: #222428;
+    --raised-a: #24262b;
+    --raised-b: #1c1d21;
+    --inset: #16171a;
+    --hi: rgba(255, 255, 255, 0.07);
+    --sh: rgba(0, 0, 0, 0.55);
+    --inset-hi: rgba(255, 255, 255, 0.04);
+    --inset-sh: rgba(0, 0, 0, 0.65);
+    --text: #f2f4f7;
+    --muted: #8b919a;
+    --hairline: rgba(255, 255, 255, 0.06);
+    --cyan: #ffffff;
+    --cyan-ink: #111318;
+    --cyan-dim: rgba(255, 255, 255, 0.14);
+    --accent-fg: #ffffff;
+    --warn-bg: rgba(240, 180, 41, 0.14);
+    --warn-fg: #f0b429;
+    --ok-fg: #3dd68c;
+    --phone-glow: #2a2c32;
+    --tabs-bg: #15161a;
+    --page-bg: #0f1012;
+    --missed: #ff6b6b;
+  }
+  html[data-theme="light"] {
+    --bg: #e8eaee;
+    --bg2: #f0f2f5;
+    --raised-a: #f7f8fa;
+    --raised-b: #e4e6eb;
+    --inset: #dfe2e8;
+    --hi: rgba(255, 255, 255, 0.95);
+    --sh: rgba(163, 177, 198, 0.55);
+    --inset-hi: rgba(255, 255, 255, 0.7);
+    --inset-sh: rgba(163, 177, 198, 0.45);
+    --text: #1a1d24;
+    --muted: #6b7280;
+    --hairline: rgba(0, 0, 0, 0.06);
+    --cyan: #ffffff;
+    --cyan-ink: #111318;
+    --cyan-dim: rgba(255, 255, 255, 0.85);
+    --accent-fg: #111318;
+    --warn-bg: rgba(217, 119, 6, 0.12);
+    --warn-fg: #b45309;
+    --ok-fg: #047857;
+    --phone-glow: #f5f7fa;
+    --tabs-bg: #d8dce4;
+    --page-bg: #cfd4dc;
+    --missed: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px 14px 48px;
+    background: var(--page-bg);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--text);
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+  .wrap { max-width: 440px; margin: 0 auto; }
+  .page-note {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  .page-note strong { color: var(--text); font-weight: 600; }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .toolbar-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-right: 2px;
+  }
+  .mode-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--muted);
+    background: linear-gradient(145deg, var(--raised-a), var(--raised-b));
+    box-shadow: 5px 5px 10px var(--sh), -3px -3px 8px var(--hi);
+  }
+  .mode-btn.on {
+    color: var(--accent-fg);
+    box-shadow:
+      inset 3px 3px 6px var(--inset-sh),
+      inset -2px -2px 4px var(--inset-hi),
+      0 0 0 1px rgba(255, 255, 255, 0.35);
+  }
+  .toast {
+    display: none;
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 500;
+    background: linear-gradient(145deg, var(--raised-a), var(--raised-b));
+    box-shadow: 6px 6px 14px var(--sh), -4px -4px 10px var(--hi);
+  }
+  .toast.show { display: block; }
+  .phone {
+    background: radial-gradient(120% 80% at 50% 0%, var(--phone-glow) 0%, var(--bg) 55%);
+    border-radius: 36px;
+    padding: 14px 14px 10px;
+    box-shadow: 18px 18px 40px var(--sh), -10px -10px 28px var(--hi);
+    position: relative;
+    overflow: hidden;
+  }
+  .status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 12px 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .status-right { display: flex; gap: 6px; color: var(--muted); font-size: 11px; }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 4px 12px;
+    gap: 10px;
+  }
+  .title {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin: 0;
+  }
+  .circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, var(--raised-a), var(--raised-b));
+    box-shadow: 6px 6px 12px var(--sh), -4px -4px 10px var(--hi);
+    border: none;
+    color: var(--text);
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .circle:active {
+    box-shadow: inset 4px 4px 8px var(--inset-sh), inset -2px -2px 6px var(--inset-hi);
+  }
+  .dot {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--err);
+    box-shadow: 0 0 0 2px var(--bg2);
+  }
+  .scroll {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0 4px 70px;
+    max-height: 620px;
+    overflow: auto;
+  }
+  .screen { display: none; }
+  .screen.on { display: block; }
+  .raised {
+    background: linear-gradient(145deg, var(--raised-a), var(--raised-b));
+    border-radius: 22px;
+    box-shadow: 10px 10px 20px var(--sh), -6px -6px 16px var(--hi);
+  }
+  .inset {
+    background: var(--inset);
+    border-radius: 18px;
+    box-shadow: inset 6px 6px 14px var(--inset-sh), inset -4px -4px 10px var(--inset-hi);
+  }
+  .section-label {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .greet { margin: 0; color: var(--muted); font-size: 14px; }
+  .alert {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 14px 16px;
+    width: 100%;
+    border: none;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .alert .icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, var(--raised-a), var(--raised-b));
+    box-shadow: 5px 5px 10px var(--sh), -3px -3px 8px var(--hi);
+    color: var(--warn-fg);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .alert h3 { margin: 0 0 2px; font-size: 15px; font-weight: 600; }
+  .alert p { margin: 0; font-size: 12px; color: var(--muted); }
+  .pill {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--warn-fg);
+    background: var(--warn-bg);
+    padding: 6px 10px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .wallet { padding: 18px; position: relative; overflow: hidden; }
+  .wallet::before {
+    content: "";
+    position: absolute;
+    inset: -40% auto auto 40%;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--cyan-dim), transparent 70%);
+    pointer-events: none;
+  }
+  .eyebrow { margin: 0 0 6px; font-size: 12px; color: var(--muted); }
+  .balance { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.03em; }
+  .wallet-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .stat {
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: var(--inset);
+    box-shadow: inset 4px 4px 8px var(--inset-sh), inset -2px -2px 6px var(--inset-hi);
+  }
+  .stat span { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .stat strong { font-size: 15px; font-weight: 600; }
+  .topup {
+    margin-top: 14px;
+    width: 100%;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cyan-ink);
+    background: #ffffff;
+    box-shadow: 6px 6px 14px var(--sh), -3px -3px 8px var(--hi);
+    cursor: pointer;
+  }
+  .rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .rail-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fig {
+    padding: 12px 8px;
+    text-align: center;
+    border-radius: 18px;
+    border: none;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+  }
+  .fig .v { display: block; font-size: 18px; font-weight: 700; margin-bottom: 2px; }
+  .fig .l { font-size: 11px; color: var(--muted); }
+  .fig.warn .v { color: var(--warn-fg); }
+  .fig.miss .v { color: var(--missed); }
+  .ask {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 999px;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+  }
+  .ask span { flex: 1; color: var(--muted); font-size: 14px; }
+  .ask .go {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #ffffff;
+    color: var(--cyan-ink);
+    font-weight: 700;
+    box-shadow: 4px 4px 8px var(--sh), -2px -2px 6px var(--hi);
+  }
+  .actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    padding: 0;
+    cursor: pointer;
+  }
+  .action .orb {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, var(--raised-a), var(--raised-b));
+    box-shadow: 7px 7px 14px var(--sh), -4px -4px 10px var(--hi);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .action.on .orb {
+    color: var(--accent-fg);
+    background: #ffffff;
+    box-shadow: 7px 7px 14px var(--sh), -4px -4px 10px var(--hi);
+  }
+  html[data-theme="dark"] .action.on .orb { color: #111318; }
+  .action small { font-size: 11px; color: var(--muted); }
+  .team {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    width: 100%;
+    border: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    text-align: left;
+  }
+  .team .meta { flex: 1; min-width: 0; }
+  .team h3 { margin: 0 0 2px; font-size: 15px; font-weight: 600; }
+  .team p { margin: 0; font-size: 12px; color: var(--muted); }
+  .chev { color: var(--muted); font-size: 18px; }
+  .chips { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .chips.scroll {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-height: none;
+    padding-bottom: 2px;
+  }
+  .chip {
+    border: none;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    background: linear-gradient(145deg, var(--raised-a), var(--raised-b));
+    box-shadow: 5px 5px 10px var(--sh), -3px -3px 8px var(--hi);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip.on {
+    color: var(--accent-fg);
+    box-shadow:
+      inset 3px 3px 6px var(--inset-sh),
+      inset -2px -2px 4px var(--inset-hi),
+      0 0 0 1px rgba(255, 255, 255, 0.3);
+  }
+  .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kpi { padding: 14px; border-radius: 18px; }
+  .kpi span { display: block; font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+  .kpi strong { font-size: 20px; font-weight: 700; }
+  .kpi em { display: block; margin-top: 4px; font-style: normal; font-size: 11px; color: var(--ok-fg); }
+  .ready { padding: 14px 16px; }
+  .ready-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+  .ready-head h3 { margin: 0; font-size: 15px; font-weight: 600; }
+  .ok-tag { color: var(--ok-fg); font-size: 12px; font-weight: 700; }
+  .check {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-top: 1px solid var(--hairline);
+    font-size: 13px;
+  }
+  .check span:last-child { color: var(--ok-fg); font-weight: 600; }
+  .tabs {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    padding: 12px 8px 10px;
+    border-radius: 28px 28px 22px 22px;
+    background: var(--tabs-bg);
+    box-shadow:
+      inset 6px 6px 14px var(--inset-sh),
+      inset -4px -4px 10px var(--inset-hi),
+      0 -8px 24px color-mix(in srgb, var(--sh) 35%, transparent);
+  }
+  .list-well {
+    padding: 10px;
+    border-radius: 26px;
+    background: var(--inset);
+    box-shadow: inset 8px 8px 18px var(--inset-sh), inset -5px -5px 12px var(--inset-hi);
+  }
+  .list-well .row {
+    background: linear-gradient(145deg, var(--raised-a), var(--raised-b));
+    box-shadow: 6px 6px 12px var(--sh), -3px -3px 8px var(--hi);
+    margin-bottom: 10px;
+  }
+  .list-well .row:last-child { margin-bottom: 0; }
+  .list-well .day { margin: 4px 4px 10px; }
+  .update-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, var(--raised-a), var(--raised-b));
+    box-shadow: 6px 6px 14px var(--sh), -4px -4px 10px var(--hi);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .update-banner strong { color: var(--accent-fg); font-weight: 700; }
+  .tab {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 0;
+    cursor: pointer;
+  }
+  .tab.on { color: var(--accent-fg); }
+  .tab .ti {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .tab.on .ti {
+    background: #ffffff;
+    color: #111318;
+    box-shadow: 4px 4px 8px var(--sh), -2px -2px 6px var(--hi);
+  }
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 999px;
+    width: 100%;
+  }
+  .search input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    min-width: 0;
+  }
+  .search input::placeholder { color: var(--muted); }
+  .view-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .view-tab {
+    border: none;
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    background: linear-gradient(145deg, var(--raised-a), var(--raised-b));
+    box-shadow: 5px 5px 10px var(--sh), -3px -3px 8px var(--hi);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .view-tab.on {
+    color: var(--accent-fg);
+    box-shadow:
+      inset 3px 3px 6px var(--inset-sh),
+      inset -2px -2px 4px var(--inset-hi),
+      0 0 0 1px rgba(255, 255, 255, 0.3);
+  }
+  .view-tab .count {
+    margin-left: 4px;
+    opacity: 0.8;
+    font-weight: 700;
+  }
+  .day {
+    margin: 8px 0 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 18px;
+  }
+  .row:hover {
+    background: color-mix(in srgb, var(--inset) 55%, transparent);
+  }
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, var(--raised-a), var(--raised-b));
+    box-shadow: 5px 5px 10px var(--sh), -3px -3px 8px var(--hi);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-fg);
+    flex-shrink: 0;
+    position: relative;
+  }
+  .avatar .badge {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #25D366;
+    box-shadow: 0 0 0 2px var(--bg);
+    font-size: 8px;
+    color: #fff;
+    display: grid;
+    place-items: center;
+  }
+  .avatar.missed { color: var(--missed); }
+  .row-body { flex: 1; min-width: 0; }
+  .row-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 2px;
+  }
+  .row-top strong {
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .row-top strong.unread { font-weight: 800; }
+  .row-top .time { font-size: 11px; color: var(--muted); flex-shrink: 0; }
+  .row-mid {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .row-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--inset);
+    color: var(--muted);
+    box-shadow: inset 2px 2px 4px var(--inset-sh), inset -1px -1px 3px var(--inset-hi);
+  }
+  .tag.warn { color: var(--warn-fg); background: var(--warn-bg); box-shadow: none; }
+  .tag.ok { color: var(--ok-fg); }
+  .unread-badge {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #111318;
+    font-size: 11px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    margin-left: 8px;
+    flex-shrink: 0;
+    box-shadow: 3px 3px 6px var(--sh);
+  }
+  .banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+  .banner p { margin: 0; font-size: 13px; flex: 1; }
+  .banner button {
+    border: none;
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #111318;
+    background: #ffffff;
+    box-shadow: 4px 4px 10px var(--sh), -2px -2px 6px var(--hi);
+    cursor: pointer;
+  }
+  .segments {
+    display: flex;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 18px;
+    background: var(--inset);
+    box-shadow: inset 4px 4px 10px var(--inset-sh), inset -2px -2px 6px var(--inset-hi);
+  }
+  .seg {
+    flex: 1;
+    border: none;
+    border-radius: 14px;
+    padding: 10px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    background: transparent;
+    cursor: pointer;
+  }
+  .seg.on {
+    color: var(--accent-fg);
+    background: #ffffff;
+    box-shadow: 5px 5px 10px var(--sh), -3px -3px 8px var(--hi);
+  }
+  html[data-theme="dark"] .seg.on { color: #111318; }
+  .avail {
+    border: none;
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ok-fg);
+    background: linear-gradient(145deg, var(--raised-a), var(--raised-b));
+    box-shadow: 5px 5px 10px var(--sh), -3px -3px 8px var(--hi);
+    cursor: pointer;
+  }
+  .avail.off { color: var(--warn-fg); }
+  .calls-head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .fab {
+    position: absolute;
+    right: 22px;
+    bottom: 88px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background: #ffffff;
+    color: #111318;
+    font-size: 22px;
+    font-weight: 700;
+    box-shadow: 8px 8px 16px var(--sh), -4px -4px 10px var(--hi);
+    cursor: pointer;
+    z-index: 3;
+  }
+  .fab.hide { display: none; }
+  .dialpad {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: radial-gradient(120% 80% at 50% 0%, var(--phone-glow) 0%, var(--bg) 55%);
+    padding: 24px 20px 20px;
+    border-radius: 36px;
+  }
+  .dialpad.open { display: flex; flex-direction: column; }
+  .dial-display {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    min-height: 40px;
+    margin: 20px 0 24px;
+  }
+  .dial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    max-width: 280px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .dial-key {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(145deg, var(--raised-a), var(--raised-b));
+    box-shadow: 7px 7px 14px var(--sh), -4px -4px 10px var(--hi);
+    color: var(--text);
+    font-size: 24px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .dial-key small {
+    display: block;
+    font-size: 9px;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+  .dial-actions {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 28px;
+  }
+  .call-btn {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: none;
+    background: #22c55e;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    box-shadow: 0 0 18px rgba(34, 197, 94, 0.4);
+    cursor: pointer;
+  }
+  .caught {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 12px 0 4px;
+  }
+  .footer-note {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .panel { display: none; }
+  .panel.on { display: block; }
+  @media (prefers-reduced-motion: reduce) {
+    body, .phone { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="page-note"><strong>Slovio mobile</strong> — Home · Inbox · Calls visual templates. Same content and order as the app; dark / light neumorphism look only. Interactive preview for design review.</p>
+  <div class="update-banner"><span><strong>Updated</strong> · Dec 18, 2026 · v3 · white accents</span><span>Home · Inbox · Calls</span></div>
+
+  <div class="toolbar" role="group" aria-label="Screen">
+    <span class="toolbar-label">Screen</span>
+    <button type="button" class="mode-btn on" data-screen="home" aria-pressed="true">Home</button>
+    <button type="button" class="mode-btn" data-screen="inbox" aria-pressed="false">Inbox</button>
+    <button type="button" class="mode-btn" data-screen="calls" aria-pressed="false">Calls</button>
+  </div>
+  <div class="toolbar" role="group" aria-label="Theme">
+    <span class="toolbar-label">Theme</span>
+    <button type="button" class="mode-btn on" data-theme-set="dark" aria-pressed="true">Dark</button>
+    <button type="button" class="mode-btn" data-theme-set="light" aria-pressed="false">Light</button>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="phone">
+    <div class="status">
+      <span>9:41</span>
+      <div class="status-right" aria-hidden="true"><span>●●●</span><span>Wi‑Fi</span><span>100%</span></div>
+    </div>
+
+    <!-- HOME -->
+    <div class="screen on" id="screen-home">
+      <div class="bar">
+        <h1 class="title">Home</h1>
+        <button type="button" class="circle" data-toast="Open notifications" aria-label="Notifications">🔔<span class="dot"></span></button>
+      </div>
+      <div class="scroll">
+        <p class="greet">Good morning, Satya</p>
+        <section>
+          <p class="section-label">Needs you · 1</p>
+          <button type="button" class="raised alert" data-toast="Open Unassigned inbox">
+            <div class="icon">!</div>
+            <div><h3>3 chats waiting</h3><p>Unassigned in the inbox</p></div>
+            <span class="pill">Unassigned</span>
+          </button>
+        </section>
+        <section class="raised wallet">
+          <p class="eyebrow">Available</p>
+          <p class="balance">₹12,480.50</p>
+          <div class="wallet-stats">
+            <div class="stat"><span>On hold</span><strong>₹640.00</strong></div>
+            <div class="stat"><span>Spent · last 7 days</span><strong>₹3,210</strong></div>
+          </div>
+          <button type="button" class="topup" data-toast="Add money">Add money</button>
+        </section>
+        <section>
+          <p class="section-label">Inbox</p>
+          <div class="rail">
+            <button type="button" class="fig inset" data-toast="Open inbox · Open"><span class="v">48</span><span class="l">Open</span></button>
+            <button type="button" class="fig inset" data-toast="Open inbox · Mine"><span class="v">12</span><span class="l">Mine</span></button>
+            <button type="button" class="fig inset warn" data-toast="Open inbox · Unassigned"><span class="v">3</span><span class="l">Unassigned</span></button>
+            <button type="button" class="fig inset" data-toast="Open inbox · Waiting"><span class="v">9</span><span class="l">Waiting</span></button>
+          </div>
+        </section>
+        <button type="button" class="ask inset" data-toast="Ask Zisa"><span>Ask Zisa…</span><div class="go">→</div></button>
+        <section class="actions">
+          <button type="button" class="action on" data-toast="New chat"><span class="orb">💬</span><small>New chat</small></button>
+          <button type="button" class="action" data-toast="Add lead"><span class="orb">＋</span><small>Add lead</small></button>
+          <button type="button" class="action" data-toast="Broadcast"><span class="orb">📢</span><small>Broadcast</small></button>
+          <button type="button" class="action" data-toast="Tasks"><span class="orb">✓</span><small>Tasks</small></button>
+        </section>
+        <button type="button" class="raised team" data-toast="Open team overview">
+          <div class="circle" style="pointer-events:none;width:40px;height:40px">👥</div>
+          <div class="meta"><h3>4 of 5 staff available</h3><p>Healthy · no chats at or past SLA</p></div>
+          <span class="chev">›</span>
+        </button>
+        <section>
+          <div class="chips">
+            <button type="button" class="chip on" data-home-ch="WhatsApp">WhatsApp</button>
+            <button type="button" class="chip" data-home-ch="SMS">SMS</button>
+            <button type="button" class="chip" id="home-period">Last 7 days</button>
+          </div>
+          <p class="section-label" style="margin-top:12px" id="home-kpi-label">WhatsApp · last 7 days</p>
+          <div class="kpis">
+            <div class="kpi inset"><span>Sent</span><strong id="hk-sent">18.2k</strong><em>↑ 8% vs before</em></div>
+            <div class="kpi inset"><span>Delivered</span><strong id="hk-del">96%</strong><em>↑ 1%</em></div>
+            <div class="kpi inset"><span>Read</span><strong id="hk-read">62%</strong><em>→ flat</em></div>
+            <div class="kpi inset"><span>Billed</span><strong id="hk-bill">₹4,180</strong><em>↓ 3%</em></div>
+          </div>
+        </section>
+        <section class="raised ready">
+          <div class="ready-head"><h3>Send readiness</h3><span class="ok-tag">Ready to send</span></div>
+          <div class="check"><span>Wallet</span><span>OK</span></div>
+          <div class="check"><span>Templates</span><span>OK</span></div>
+          <div class="check"><span>Quality</span><span>Green</span></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- INBOX -->
+    <div class="screen" id="screen-inbox">
+      <div class="bar">
+        <h1 class="title">Inbox</h1>
+        <button type="button" class="circle" data-toast="Filters, 1 on" aria-label="Filters">☰<span class="dot"></span></button>
+      </div>
+      <div class="scroll">
+        <div class="search inset">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" id="inbox-search" placeholder="Search name, number or email" autocomplete="off" />
+        </div>
+        <div class="raised banner">
+          <p><strong>3 leads waiting</strong> · oldest waiting 12 min</p>
+          <button type="button" data-toast="Get next lead">Get next lead</button>
+        </div>
+        <div class="view-tabs" role="tablist" aria-label="Inbox views">
+          <button type="button" class="view-tab" data-inbox-view="All">All<span class="count">48</span></button>
+          <button type="button" class="view-tab on" data-inbox-view="Mine">Mine<span class="count">12</span></button>
+          <button type="button" class="view-tab" data-inbox-view="Unassigned">Unassigned<span class="count">3</span></button>
+          <button type="button" class="view-tab" data-inbox-view="Bot">Bot<span class="count">5</span></button>
+          <button type="button" class="view-tab" data-toast="Status filter">Open ▾</button>
+        </div>
+        <div class="chips scroll">
+          <button type="button" class="chip on" data-preset="My open">My open</button>
+          <button type="button" class="chip" data-preset="Waiting">Waiting</button>
+          <button type="button" class="chip" data-preset="Unread">Unread</button>
+          <button type="button" class="chip" data-preset="Unassigned">Unassigned</button>
+          <button type="button" class="chip" data-preset="SLA at risk">SLA at risk</button>
+          <button type="button" class="chip" data-preset="Resolved">Resolved</button>
+        </div>
+        <div class="chips scroll">
+          <button type="button" class="chip on" data-ch="All channels">All channels</button>
+          <button type="button" class="chip" data-ch="WhatsApp">WhatsApp</button>
+          <button type="button" class="chip" data-ch="SMS">SMS</button>
+        </div>
+        <div class="rail rail-3">
+          <button type="button" class="fig inset warn" data-toast="Stat · Unassigned"><span class="v">3</span><span class="l">Unassigned</span></button>
+          <button type="button" class="fig inset" data-toast="Stat · Mine"><span class="v">12</span><span class="l">Mine</span></button>
+          <button type="button" class="fig inset" data-toast="Stat · Waiting"><span class="v">4</span><span class="l">Waiting</span></button>
+        </div>
+        <div class="list-well" id="inbox-list">
+          <p class="day">Today</p>
+          <button type="button" class="row" data-toast="Open chat · Priya Sharma">
+            <div class="avatar">PS<span class="badge">W</span></div>
+            <div class="row-body">
+              <div class="row-top"><strong class="unread">Priya Sharma</strong><span class="time">10:24</span></div>
+              <div class="row-mid">WhatsApp · Can you share the pricing PDF?</div>
+              <div class="row-tags"><span class="tag warn">SLA soon</span><span class="tag">You</span><span class="tag">Waiting</span></div>
+            </div>
+            <span class="unread-badge">2</span>
+          </button>
+          <button type="button" class="row" data-toast="Open chat · Rahul Mehta">
+            <div class="avatar">RM<span class="badge">W</span></div>
+            <div class="row-body">
+              <div class="row-top"><strong class="unread">Rahul Mehta</strong><span class="time">9:51</span></div>
+              <div class="row-mid">WhatsApp · Thanks, I'll check and confirm</div>
+              <div class="row-tags"><span class="tag">You</span><span class="tag ok">Open</span></div>
+            </div>
+            <span class="unread-badge">1</span>
+          </button>
+          <p class="day">Yesterday</p>
+          <button type="button" class="row" data-toast="Open chat · Anita Desai">
+            <div class="avatar">AD<span class="badge">W</span></div>
+            <div class="row-body">
+              <div class="row-top"><strong>Anita Desai</strong><span class="time">Yesterday</span></div>
+              <div class="row-mid">WhatsApp · No messages yet</div>
+              <div class="row-tags"><span class="tag warn">Unassigned · 42m</span></div>
+            </div>
+          </button>
+          <button type="button" class="row" data-toast="Open chat · Metro Motors">
+            <div class="avatar">MM<span class="badge">S</span></div>
+            <div class="row-body">
+              <div class="row-top"><strong>Metro Motors</strong><span class="time">Yesterday</span></div>
+              <div class="row-mid">SMS · Delivery failed · retry?</div>
+              <div class="row-tags"><span class="tag">Bot</span><span class="tag">High</span></div>
+            </div>
+          </button>
+        </div>
+        <p class="caught">You're all caught up</p>
+      </div>
+      <button type="button" class="fab" data-toast="New conversation" aria-label="New conversation">✎</button>
+    </div>
+
+    <!-- CALLS -->
+    <div class="screen" id="screen-calls">
+      <div class="bar">
+        <h1 class="title">Calls</h1>
+        <button type="button" class="circle" data-toast="More calling" aria-label="More calling">•••</button>
+      </div>
+      <div class="scroll">
+        <div class="calls-head">
+          <div class="segments" role="tablist" aria-label="Calls segments">
+            <button type="button" class="seg on" data-call-seg="recents">Recents</button>
+            <button type="button" class="seg" data-call-seg="voicemail">Voicemail •</button>
+            <button type="button" class="seg" data-call-seg="live">Live</button>
+          </div>
+          <div style="display:flex;justify-content:flex-end">
+            <button type="button" class="avail" id="taking-calls" aria-pressed="true">Available</button>
+          </div>
+        </div>
+
+        <div class="panel on" id="panel-recents">
+          <div class="rail">
+            <button type="button" class="fig inset miss" data-toast="Missed today"><span class="v">2</span><span class="l">Missed today</span></button>
+            <button type="button" class="fig inset" data-toast="Calls today"><span class="v">14</span><span class="l">Calls today</span></button>
+            <button type="button" class="fig inset warn" data-toast="Open My calls · To call"><span class="v">5</span><span class="l">To call</span></button>
+            <button type="button" class="fig inset" data-toast="Open My calls · Callbacks"><span class="v">1</span><span class="l">Callbacks</span></button>
+          </div>
+          <div class="search inset" style="margin-top:12px">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" placeholder="Search by number" autocomplete="off" />
+          </div>
+          <div class="chips" style="margin-top:10px">
+            <button type="button" class="chip on" data-call-filter="All">All</button>
+            <button type="button" class="chip" data-call-filter="Missed">Missed</button>
+            <button type="button" class="chip" data-call-filter="Today">Today</button>
+            <button type="button" class="chip" data-toast="Call history filters">Filters</button>
+          </div>
+          <div class="list-well" style="margin-top:12px">
+          <p class="day">Today</p>
+          <button type="button" class="row" data-toast="Open call · Priya Sharma">
+            <div class="avatar missed">↙</div>
+            <div class="row-body">
+              <div class="row-top"><strong style="color:var(--missed)">Priya Sharma</strong><span class="time">10:18</span></div>
+              <div class="row-mid">Missed · line busy</div>
+            </div>
+            <button type="button" class="circle" style="width:36px;height:36px;color:var(--ok-fg)" data-toast="Call back Priya" aria-label="Call back">☎</button>
+          </button>
+          <button type="button" class="row" data-toast="Open call · Rahul Mehta">
+            <div class="avatar">↗</div>
+            <div class="row-body">
+              <div class="row-top"><strong>Rahul Mehta (2)</strong><span class="time">9:40</span></div>
+              <div class="row-mid">Outgoing · 3m 12s · Interested</div>
+            </div>
+            <button type="button" class="circle" style="width:36px;height:36px;color:var(--ok-fg)" data-toast="Call Rahul" aria-label="Call">☎</button>
+          </button>
+          <p class="day">Yesterday</p>
+          <button type="button" class="row" data-toast="Open call · +91 98765 43210">
+            <div class="avatar">↙</div>
+            <div class="row-body">
+              <div class="row-top"><strong>+91 98765 43210</strong><span class="time">Yesterday</span></div>
+              <div class="row-mid">Incoming · 1m 04s · mic recording</div>
+            </div>
+            <button type="button" class="circle" style="width:36px;height:36px;color:var(--ok-fg)" data-toast="Call number" aria-label="Call">☎</button>
+          </button>
+          </div>
+        </div>
+
+        <div class="panel" id="panel-voicemail">
+          <div class="chips">
+            <button type="button" class="chip on">Main · 2</button>
+            <button type="button" class="chip">Sales</button>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin:8px 0">
+            <button type="button" class="chip" data-toast="Mark all heard">Mark all heard</button>
+          </div>
+          <div class="list-well">
+          <button type="button" class="row" data-toast="Play voicemail · Unknown caller">
+            <div class="avatar missed">VM</div>
+            <div class="row-body">
+              <div class="row-top"><strong class="unread">Unknown caller</strong><span class="time">8:12</span></div>
+              <div class="row-mid">0:42 · Unheard</div>
+            </div>
+          </button>
+          <button type="button" class="row" data-toast="Play voicemail · Priya Sharma">
+            <div class="avatar">VM</div>
+            <div class="row-body">
+              <div class="row-top"><strong class="unread">Priya Sharma</strong><span class="time">Yesterday</span></div>
+              <div class="row-mid">1:08 · Unheard</div>
+            </div>
+          </button>
+          </div>
+        </div>
+
+        <div class="panel" id="panel-live">
+          <p class="section-label">Team</p>
+          <button type="button" class="raised team" data-toast="Team live detail">
+            <div class="circle" style="pointer-events:none;width:40px;height:40px;color:var(--ok-fg)">●</div>
+            <div class="meta"><h3>3 available · 1 on a call</h3><p>Updates every 5 seconds while open</p></div>
+            <span class="chev">›</span>
+          </button>
+          <p class="section-label" style="margin-top:12px">On a call now</p>
+          <button type="button" class="raised row" data-toast="Monitor · Neha / Rahul">
+            <div class="avatar" style="color:var(--ok-fg)">☎</div>
+            <div class="row-body">
+              <div class="row-top"><strong>Neha → Rahul Mehta</strong><span class="pill" style="margin:0">Live</span></div>
+              <div class="row-mid">Outgoing · Sales · 02:18</div>
+            </div>
+          </button>
+          <p class="section-label" style="margin-top:12px">Departments</p>
+          <button type="button" class="raised row" data-toast="Department · Sales queue">
+            <div class="avatar">Q</div>
+            <div class="row-body">
+              <div class="row-top"><strong>Sales</strong><span class="tag warn">Waiting</span></div>
+              <div class="row-mid">2 waiting · longest 4m · answered today 11</div>
+            </div>
+          </button>
+        </div>
+      </div>
+      <button type="button" class="fab" id="open-pad" aria-label="Open keypad">▦</button>
+      <div class="dialpad" id="dialpad" aria-label="Dial pad">
+        <div class="bar" style="padding-top:8px">
+          <h1 class="title" style="font-size:22px">Keypad</h1>
+          <button type="button" class="circle" id="close-pad" aria-label="Close keypad">✕</button>
+        </div>
+        <div class="dial-display" id="dial-display"></div>
+        <div class="dial-grid" id="dial-grid"></div>
+        <div class="dial-actions">
+          <button type="button" class="circle" id="dial-back" aria-label="Delete">⌫</button>
+          <button type="button" class="call-btn" data-toast="Place call" aria-label="Call">☎</button>
+          <button type="button" class="circle" data-toast="Add contact" aria-label="Add">＋</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="tabs" aria-label="Bottom tabs">
+      <button type="button" class="tab on" data-tab="home"><span class="ti">⌂</span>Home</button>
+      <button type="button" class="tab" data-tab="inbox"><span class="ti">✉</span>Inbox</button>
+      <button type="button" class="tab" data-tab="leads"><span class="ti">◎</span>Leads</button>
+      <button type="button" class="tab" data-tab="calls"><span class="ti">☎</span>Calls</button>
+      <button type="button" class="tab" data-tab="more"><span class="ti">⋯</span>More</button>
+    </nav>
+  </div>
+
+  <p class="footer-note">Visual templates only — Slovio Home, Inbox, and Calls content kept the same. Soft raised / inset surfaces, charcoal (dark) or soft gray (light), white for active and primary. No app code changed. <span id="build-stamp">Build v3</span></p>
+</div>
+
+<script>
+(function () {
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2000);
+  }
+
+  function setTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    document.querySelectorAll("[data-theme-set]").forEach(function (b) {
+      var on = b.getAttribute("data-theme-set") === theme;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  setTheme("dark");
+
+  document.querySelectorAll("[data-theme-set]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var theme = btn.getAttribute("data-theme-set");
+      setTheme(theme);
+      toast(theme === "dark" ? "Dark neumorphism" : "Light neumorphism");
+    });
+  });
+
+  function showScreen(name) {
+    ["home", "inbox", "calls"].forEach(function (s) {
+      document.getElementById("screen-" + s).classList.toggle("on", s === name);
+    });
+    document.querySelectorAll("[data-screen]").forEach(function (b) {
+      var on = b.getAttribute("data-screen") === name;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    document.querySelectorAll("[data-tab]").forEach(function (b) {
+      var t = b.getAttribute("data-tab");
+      b.classList.toggle("on", t === name || (name === "home" && t === "home"));
+      if (name === "inbox") b.classList.toggle("on", t === "inbox");
+      if (name === "calls") b.classList.toggle("on", t === "calls");
+      if (name === "home") b.classList.toggle("on", t === "home");
+    });
+    var pad = document.getElementById("dialpad");
+    var fab = document.getElementById("open-pad");
+    if (pad) pad.classList.remove("open");
+    if (fab) fab.classList.toggle("hide", name !== "calls");
+    document.querySelectorAll("#screen-inbox .fab").forEach(function (f) {
+      f.classList.toggle("hide", name !== "inbox");
+    });
+  }
+
+  document.querySelectorAll("[data-screen]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var s = btn.getAttribute("data-screen");
+      showScreen(s);
+      toast("Screen · " + s.charAt(0).toUpperCase() + s.slice(1));
+    });
+  });
+
+  document.querySelectorAll("[data-tab]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var t = btn.getAttribute("data-tab");
+      if (t === "home" || t === "inbox" || t === "calls") {
+        showScreen(t);
+        toast("Tab · " + t.charAt(0).toUpperCase() + t.slice(1));
+      } else {
+        toast("Tab · " + t.charAt(0).toUpperCase() + t.slice(1) + " (preview)");
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-toast]").forEach(function (el) {
+    el.addEventListener("click", function (e) {
+      e.stopPropagation();
+      toast(el.getAttribute("data-toast"));
+    });
+  });
+
+  document.querySelectorAll("[data-home-ch]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("[data-home-ch]").forEach(function (b) { b.classList.toggle("on", b === btn); });
+      var ch = btn.getAttribute("data-home-ch");
+      document.getElementById("home-kpi-label").textContent = ch + " · last 7 days";
+      if (ch === "SMS") {
+        document.getElementById("hk-sent").textContent = "6.4k";
+        document.getElementById("hk-del").textContent = "99%";
+        document.getElementById("hk-read").textContent = "—";
+        document.getElementById("hk-bill").textContent = "₹1,920";
+      } else {
+        document.getElementById("hk-sent").textContent = "18.2k";
+        document.getElementById("hk-del").textContent = "96%";
+        document.getElementById("hk-read").textContent = "62%";
+        document.getElementById("hk-bill").textContent = "₹4,180";
+      }
+      toast(ch + " selected");
+    });
+  });
+
+  document.querySelectorAll("[data-inbox-view]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("[data-inbox-view]").forEach(function (b) { b.classList.toggle("on", b === btn); });
+      toast("View · " + btn.getAttribute("data-inbox-view"));
+    });
+  });
+  document.querySelectorAll("[data-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("[data-preset]").forEach(function (b) { b.classList.toggle("on", b === btn); });
+      toast("Preset · " + btn.getAttribute("data-preset"));
+    });
+  });
+  document.querySelectorAll("[data-ch]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("[data-ch]").forEach(function (b) { b.classList.toggle("on", b === btn); });
+      toast(btn.getAttribute("data-ch"));
+    });
+  });
+  var inboxSearch = document.getElementById("inbox-search");
+  if (inboxSearch) {
+    inboxSearch.addEventListener("input", function () {
+      var q = inboxSearch.value.trim().toLowerCase();
+      document.querySelectorAll("#inbox-list .row").forEach(function (row) {
+        var text = row.textContent.toLowerCase();
+        row.style.display = !q || text.indexOf(q) !== -1 ? "" : "none";
+      });
+    });
+  }
+
+  document.querySelectorAll("[data-call-seg]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var seg = btn.getAttribute("data-call-seg");
+      document.querySelectorAll("[data-call-seg]").forEach(function (b) { b.classList.toggle("on", b === btn); });
+      ["recents", "voicemail", "live"].forEach(function (s) {
+        document.getElementById("panel-" + s).classList.toggle("on", s === seg);
+      });
+      toast("Calls · " + seg.charAt(0).toUpperCase() + seg.slice(1));
+    });
+  });
+  document.querySelectorAll("[data-call-filter]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("[data-call-filter]").forEach(function (b) { b.classList.toggle("on", b === btn); });
+      toast("Filter · " + btn.getAttribute("data-call-filter"));
+    });
+  });
+  var taking = document.getElementById("taking-calls");
+  if (taking) {
+    taking.addEventListener("click", function () {
+      var on = taking.getAttribute("aria-pressed") === "true";
+      taking.setAttribute("aria-pressed", on ? "false" : "true");
+      taking.classList.toggle("off", on);
+      taking.textContent = on ? "Paused" : "Available";
+      toast(on ? "Taking calls paused" : "Available for calls");
+    });
+  }
+
+  var pad = document.getElementById("dialpad");
+  var openPad = document.getElementById("open-pad");
+  var closePad = document.getElementById("close-pad");
+  var display = document.getElementById("dial-display");
+  var dial = "";
+  function renderDial() { display.textContent = dial; }
+  if (openPad) openPad.addEventListener("click", function () { pad.classList.add("open"); openPad.classList.add("hide"); });
+  if (closePad) closePad.addEventListener("click", function () { pad.classList.remove("open"); openPad.classList.remove("hide"); toast("Keypad closed"); });
+  var keys = [
+    ["1", ""], ["2", "ABC"], ["3", "DEF"],
+    ["4", "GHI"], ["5", "JKL"], ["6", "MNO"],
+    ["7", "PQRS"], ["8", "TUV"], ["9", "WXYZ"],
+    ["*", ""], ["0", "+"], ["#", ""]
+  ];
+  var grid = document.getElementById("dial-grid");
+  keys.forEach(function (k) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "dial-key";
+    b.innerHTML = k[0] + (k[1] ? "<small>" + k[1] + "</small>" : "");
+    b.addEventListener("click", function () { dial += k[0]; renderDial(); });
+    grid.appendChild(b);
+  });
+  document.getElementById("dial-back").addEventListener("click", function () {
+    dial = dial.slice(0, -1);
+    renderDial();
+  });
+
+  showScreen("home");
+})();
+</script>
+</body>
+</html>
