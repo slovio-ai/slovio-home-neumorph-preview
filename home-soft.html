@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Slovio Soft UI — Home · Inbox · Leads · Calls · More</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-<meta name="version" content="2026-12-18-leads-slider" />
+<meta name="version" content="2026-12-18-stats-visible" />
 <style>
   :root {
     --bg: #eef2f8; --card: #ffffff; --text: #1a2240; --muted: #8b95a8;
@@ -38,6 +38,7 @@
   .icon-btn:active { box-shadow: var(--neu-in); }
   .icon-btn .dot { position: absolute; top: 7px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: #ff3b5c; border: 2px solid var(--bg); }
   .scroll { padding: 8px 18px 92px; display: flex; flex-direction: column; gap: 16px; max-height: 640px; overflow: auto; }
+  .scroll > * { flex-shrink: 0; }
   .header { padding: 4px 18px 8px; position: relative; overflow: hidden; }
   .header::after {
     content: ""; position: absolute; right: -20px; top: 40px; width: 220px; height: 160px; pointer-events: none; opacity: 0.35;
@@ -270,14 +271,18 @@
   .row .chat-ico { background: var(--purple-soft); color: var(--purple); }
   .row .call-ico:active, .row .chat-ico:active { box-shadow: var(--neu-in); }
   .stat-slider {
-    display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
-    padding: 4px 2px 10px; margin: 0 -2px; -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    display: flex; align-items: stretch; gap: 10px; overflow-x: auto; overflow-y: visible;
+    scroll-snap-type: x mandatory; flex: 0 0 auto; flex-shrink: 0;
+    min-height: 92px; height: 92px; padding: 6px 2px 12px; margin: 0 -2px;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
   }
   .stat-slider::-webkit-scrollbar { display: none; }
   .stat-slider .fig {
-    flex: 0 0 96px; width: 96px; scroll-snap-align: start;
-    padding: 14px 10px; min-height: 76px;
+    flex: 0 0 100px; width: 100px; height: 80px; min-height: 80px;
+    scroll-snap-align: start; scroll-snap-stop: always;
+    padding: 14px 10px; box-sizing: border-box;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: #ffffff; border-radius: 20px; box-shadow: var(--neu);
   }
   .av { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--purple); font-size: 13px; font-weight: 800; flex-shrink: 0; position: relative; box-shadow: var(--neu-sm); }
   .av.missed { background: #ffe4e9; color: var(--missed); }
@@ -295,9 +300,12 @@
   .unread-badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: linear-gradient(135deg, var(--purple), var(--purple-2)); color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; margin-left: 8px; flex-shrink: 0; }
   .rail { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .rail-4 { grid-template-columns: repeat(4, 1fr); }
-  .fig { padding: 14px 8px; text-align: center; border-radius: 20px; border: none; cursor: pointer; color: inherit; font: inherit; background: var(--card); box-shadow: var(--neu); }
-  .fig .v { display: block; font-size: 18px; font-weight: 800; margin-bottom: 2px; }
-  .fig .l { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .fig {
+    padding: 14px 8px; text-align: center; border-radius: 20px; border: none; cursor: pointer;
+    color: #1a2240; font: inherit; background: #ffffff; box-shadow: var(--neu);
+  }
+  .fig .v { display: block; font-size: 18px; font-weight: 800; margin-bottom: 2px; line-height: 1.1; }
+  .fig .l { display: block; font-size: 11px; color: #8b95a8; font-weight: 600; }
   .fig.warn .v { color: var(--warn); }
   .fig.miss .v { color: var(--missed); }
   .segments { display: flex; gap: 6px; padding: 6px; border-radius: 20px; background: var(--bg); box-shadow: var(--neu-in); }
