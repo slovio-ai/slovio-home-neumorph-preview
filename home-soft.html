@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Slovio Soft UI — Home · Inbox · Leads · Calls · More</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-<meta name="version" content="2026-12-18-call-ico" />
+<meta name="version" content="2026-12-18-lead-ico" />
 <style>
   :root {
     --bg: #eef2f8; --card: #ffffff; --text: #1a2240; --muted: #8b95a8;
@@ -255,12 +255,14 @@
   .day { margin: 4px 0 0; font-size: 12px; font-weight: 800; color: var(--muted); }
   .row { display: flex; gap: 12px; align-items: center; padding: 12px; width: 100%; border: none; background: var(--card); box-shadow: var(--neu); border-radius: 22px; color: inherit; font: inherit; text-align: left; cursor: pointer; }
   .row + .row { margin-top: 0; }
-  .row .call-ico {
+  .row .call-ico, .row .chat-ico {
     flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%; border: none;
-    background: var(--bg); color: #16a34a; font-size: 15px; cursor: pointer;
-    display: grid; place-items: center; box-shadow: var(--neu-sm); margin-left: auto;
+    font-size: 15px; cursor: pointer; display: grid; place-items: center;
+    box-shadow: var(--neu-sm); margin-left: auto;
   }
-  .row .call-ico:active { box-shadow: var(--neu-in); }
+  .row .call-ico { background: var(--teal-soft); color: #16a34a; }
+  .row .chat-ico { background: var(--purple-soft); color: var(--purple); }
+  .row .call-ico:active, .row .chat-ico:active { box-shadow: var(--neu-in); }
   .av { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--purple); font-size: 13px; font-weight: 800; flex-shrink: 0; position: relative; box-shadow: var(--neu-sm); }
   .av.missed { background: #ffe4e9; color: var(--missed); }
   .av .ch { position: absolute; right: -2px; bottom: -2px; width: 16px; height: 16px; border-radius: 50%; background: #25D366; color: #fff; font-size: 8px; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--bg); }
@@ -563,42 +565,42 @@
         </div>
         <p class="muted">28 matches</p>
         <div class="list-group" id="leads-list">
-          <button type="button" class="row" data-toast="Open lead · Priya Sharma">
+          <div class="row" role="button" tabindex="0" data-toast="Open lead · Priya Sharma">
             <div class="av">PS</div>
             <div class="row-body">
               <div class="row-top"><strong>Priya Sharma</strong><span class="time">10:10</span></div>
               <div class="row-mid">+91 98765 10001 · last call 2d ago</div>
               <div class="row-tags"><span class="ptag hot">Hot</span><span class="ptag">Lead</span><span class="ptag">You</span></div>
             </div>
-            <button type="button" class="icon-btn" style="box-shadow:none;background:var(--purple-soft)" data-toast="Chat Priya">💬</button>
-          </button>
-          <button type="button" class="row" data-toast="Open lead · Rahul Mehta">
+            <button type="button" class="chat-ico" data-toast="Chat Priya" aria-label="Chat Priya">💬</button>
+          </div>
+          <div class="row" role="button" tabindex="0" data-toast="Open lead · Rahul Mehta">
             <div class="av">RM</div>
             <div class="row-body">
               <div class="row-top"><strong>Rahul Mehta</strong><span class="time">Yesterday</span></div>
               <div class="row-mid">+91 98765 10002 · Metro Motors</div>
               <div class="row-tags"><span class="ptag warn">Warm</span><span class="ptag">Overdue</span></div>
             </div>
-            <button type="button" class="icon-btn" style="box-shadow:none;background:var(--teal-soft)" data-toast="Call Rahul">☎</button>
-          </button>
-          <button type="button" class="row" data-toast="Open lead · Anita Desai">
+            <button type="button" class="call-ico" data-toast="Call Rahul" aria-label="Call Rahul">☎</button>
+          </div>
+          <div class="row" role="button" tabindex="0" data-toast="Open lead · Anita Desai">
             <div class="av">AD</div>
             <div class="row-body">
               <div class="row-top"><strong>Anita Desai</strong><span class="time">2d</span></div>
               <div class="row-mid">anita@example.com</div>
               <div class="row-tags"><span class="ptag">Cool</span><span class="ptag warn">Unassigned</span></div>
             </div>
-            <button type="button" class="icon-btn" style="box-shadow:none;background:var(--purple-soft)" data-toast="Chat Anita">💬</button>
-          </button>
-          <button type="button" class="row" data-toast="Open lead · Vikram Shah">
+            <button type="button" class="chat-ico" data-toast="Chat Anita" aria-label="Chat Anita">💬</button>
+          </div>
+          <div class="row" role="button" tabindex="0" data-toast="Open lead · Vikram Shah">
             <div class="av">VS</div>
             <div class="row-body">
               <div class="row-top"><strong>Vikram Shah</strong><span class="time">5d</span></div>
               <div class="row-mid">+91 98765 10044</div>
               <div class="row-tags"><span class="ptag">Cold</span><span class="ptag warn">No activity 7d</span></div>
             </div>
-            <button type="button" class="icon-btn" style="box-shadow:none;background:var(--teal-soft)" data-toast="Call Vikram">☎</button>
-          </button>
+            <button type="button" class="call-ico" data-toast="Call Vikram" aria-label="Call Vikram">☎</button>
+          </div>
         </div>
       </div>
       <button type="button" class="fab" data-toast="New contact" aria-label="New contact">＋</button>
