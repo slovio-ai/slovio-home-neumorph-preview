@@ -202,13 +202,17 @@
     display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
   }
   .kpi {
-    background: var(--card); border-radius: 24px; box-shadow: var(--neu);
-    padding: 18px 16px; min-height: 108px; text-align: left;
+    background: #fff; border-radius: 28px;
+    box-shadow: 10px 12px 28px rgba(163, 177, 198, 0.38), -8px -8px 22px rgba(255, 255, 255, 0.95);
+    padding: 20px 18px; min-height: 118px; text-align: left; border: none;
+    cursor: pointer; color: inherit; font: inherit; width: 100%;
   }
-  .kpi span { display: block; font-size: 12px; color: #8a92a6; font-weight: 500; margin-bottom: 8px; }
-  .kpi strong { display: block; font-size: 26px; font-weight: 800; color: #1a2038; letter-spacing: -0.02em; }
-  .kpi em { display: block; margin-top: 10px; font-style: normal; font-size: 12px; color: #2ec4b6; font-weight: 600; }
+  .kpi span { display: block; font-size: 13px; color: #8a92a6; font-weight: 500; margin-bottom: 10px; }
+  .kpi strong { display: block; font-size: 28px; font-weight: 800; color: #1a2038; letter-spacing: -0.03em; line-height: 1.1; }
+  .kpi em { display: block; margin-top: 12px; font-style: normal; font-size: 13px; color: #2ec4b6; font-weight: 600; }
   .kpi em.down { color: #e8a317; } .kpi em.flat { color: #8a92a6; }
+  .kpi.warn strong { color: #d97706; }
+  .kpi.miss strong { color: #e11d48; }
   .slider-dots { display: flex; justify-content: center; gap: 6px; margin-top: 2px; }
   .slider-dots button {
     width: 7px; height: 7px; border-radius: 50%; border: none; padding: 0;
@@ -244,13 +248,9 @@
   .ptag.warn { background: var(--amber-soft); color: var(--warn); }
   .ptag.hot { background: #ffe4e9; color: var(--missed); }
   .unread-badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: linear-gradient(135deg, var(--purple), var(--purple-2)); color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; margin-left: 8px; flex-shrink: 0; }
-  .rail { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .rail-4 { grid-template-columns: repeat(4, 1fr); }
-  .fig { padding: 14px 8px; text-align: center; border-radius: 20px; border: none; cursor: pointer; color: inherit; font: inherit; background: var(--card); box-shadow: var(--neu); }
-  .fig .v { display: block; font-size: 18px; font-weight: 800; margin-bottom: 2px; }
-  .fig .l { font-size: 11px; color: var(--muted); font-weight: 600; }
-  .fig.warn .v { color: var(--warn); }
-  .fig.miss .v { color: var(--missed); }
+  .rail { display: none; }
+  .rail-4 { display: none; }
+  .fig { display: none; }
   .segments { display: flex; gap: 6px; padding: 6px; border-radius: 20px; background: var(--bg); box-shadow: var(--neu-in); }
   .seg { flex: 1; border: none; border-radius: 16px; padding: 10px 6px; font-size: 12px; font-weight: 800; color: var(--muted); background: transparent; cursor: pointer; }
   .seg.on { color: #fff; background: linear-gradient(135deg, var(--purple), var(--purple-2)); box-shadow: 0 8px 16px rgba(108, 92, 231, 0.3); }
@@ -371,13 +371,23 @@
         </div>
         <section>
           <div class="sec-head"><h3>Your inbox</h3><button type="button" class="link" data-go="inbox">See details →</button></div>
-          <div class="card progress-card" style="margin-top:10px">
-            <button type="button" class="stat big" data-toast="Delivery 96%"><div class="ring"><div class="ring-inner"><strong>96%</strong><span>Delivered</span></div></div></button>
-            <div class="progress-stats row3">
-              <button type="button" class="stat" data-toast="Open · 48"><div class="ico b">💬</div><strong>48</strong><span>Open</span></button>
-              <button type="button" class="stat" data-toast="Mine · 12"><div class="ico p">👤</div><strong>12</strong><span>Mine</span></button>
-              <button type="button" class="stat warn" data-toast="Unassigned · 3"><div class="ico w">＋</div><strong>3</strong><span>Waiting</span></button>
+          <div class="card-slider" id="inbox-kpi-slider" style="margin-top:10px" aria-label="Inbox KPIs">
+            <div class="card-slide">
+              <button type="button" class="kpi" data-toast="Open · 48"><span>Open</span><strong>48</strong><em>↑ 5%</em></button>
+              <button type="button" class="kpi" data-toast="Mine · 12"><span>Mine</span><strong>12</strong><em>↑ 2%</em></button>
+              <button type="button" class="kpi warn" data-toast="Waiting · 3"><span>Waiting</span><strong>3</strong><em class="down">↑ 1</em></button>
+              <button type="button" class="kpi" data-toast="Delivered 96%"><span>Delivered</span><strong>96%</strong><em>↑ 1%</em></button>
             </div>
+            <div class="card-slide">
+              <button type="button" class="kpi" data-toast="Unread · 6"><span>Unread</span><strong>6</strong><em class="flat">→ flat</em></button>
+              <button type="button" class="kpi" data-toast="SLA at risk · 2"><span>SLA at risk</span><strong>2</strong><em class="down">↓ need</em></button>
+              <button type="button" class="kpi" data-toast="Bot · 5"><span>Bot</span><strong>5</strong><em>↑ 3%</em></button>
+              <button type="button" class="kpi" data-toast="Closed today · 14"><span>Closed today</span><strong>14</strong><em>↑ 8%</em></button>
+            </div>
+          </div>
+          <div class="slider-dots" id="inbox-kpi-dots" aria-label="Inbox KPI pages">
+            <button type="button" class="on" data-inbox-kpi="0" aria-label="Page 1"></button>
+            <button type="button" data-inbox-kpi="1" aria-label="Page 2"></button>
           </div>
         </section>
         <button type="button" class="ask" data-toast="Ask Zisa"><span>Ask Zisa…</span><div class="go">→</div></button>
@@ -431,11 +441,19 @@
             <button type="button" data-slide="1" aria-label="Page 2"></button>
           </div>
         </section>
-        <section class="card ready">
-          <div class="ready-head"><h3>Send readiness</h3><span class="ok-tag">Ready to send</span></div>
-          <div class="check"><span>Wallet</span><span>OK</span></div>
-          <div class="check"><span>Templates</span><span>OK</span></div>
-          <div class="check"><span>Quality</span><span>Green</span></div>
+        <section>
+          <div class="sec-head"><h3>Send readiness</h3><span class="ok-tag">Ready to send</span></div>
+          <div class="card-slider" id="ready-slider" style="margin-top:10px" aria-label="Readiness KPIs">
+            <div class="card-slide">
+              <button type="button" class="kpi" data-toast="Wallet OK"><span>Wallet</span><strong>OK</strong><em>↑ funded</em></button>
+              <button type="button" class="kpi" data-toast="Templates OK"><span>Templates</span><strong>OK</strong><em>↑ 12 live</em></button>
+              <button type="button" class="kpi" data-toast="Quality Green"><span>Quality</span><strong>Green</strong><em>→ stable</em></button>
+              <button type="button" class="kpi" data-toast="Quota left"><span>Quota left</span><strong>8.4k</strong><em>↑ ready</em></button>
+            </div>
+          </div>
+          <div class="slider-dots" id="ready-dots" aria-label="Readiness pages">
+            <button type="button" class="on" data-ready-slide="0" aria-label="Page 1"></button>
+          </div>
         </section>
       </div>
     </div>
@@ -467,11 +485,15 @@
           <button type="button" class="chip" data-preset="Unread">Unread</button>
           <button type="button" class="chip" data-preset="SLA at risk">SLA at risk</button>
         </div>
-        <div class="rail">
-          <button type="button" class="fig warn" data-toast="Stat · Unassigned"><span class="v">3</span><span class="l">Unassigned</span></button>
-          <button type="button" class="fig" data-toast="Stat · Mine"><span class="v">12</span><span class="l">Mine</span></button>
-          <button type="button" class="fig" data-toast="Stat · Waiting"><span class="v">4</span><span class="l">Waiting</span></button>
+        <div class="card-slider" id="inbox-rail-slider" aria-label="Inbox stats">
+          <div class="card-slide">
+            <button type="button" class="kpi warn" data-toast="Stat · Unassigned"><span>Unassigned</span><strong>3</strong><em class="down">↑ need</em></button>
+            <button type="button" class="kpi" data-toast="Stat · Mine"><span>Mine</span><strong>12</strong><em>↑ 2%</em></button>
+            <button type="button" class="kpi" data-toast="Stat · Waiting"><span>Waiting</span><strong>4</strong><em class="flat">→ flat</em></button>
+            <button type="button" class="kpi" data-toast="Stat · Unread"><span>Unread</span><strong>6</strong><em>↑ 1</em></button>
+          </div>
         </div>
+        <div class="slider-dots" id="inbox-rail-dots"><button type="button" class="on" data-inbox-rail="0" aria-label="Page 1"></button></div>
         <div class="list-group" id="inbox-list">
           <p class="day">Today</p>
           <button type="button" class="row" data-toast="Open chat · Priya Sharma">
@@ -532,16 +554,23 @@
           <button type="button" class="chip">Overdue follow-up</button>
           <button type="button" class="chip">No activity 7d</button>
         </div>
-        <div class="rail">
-          <button type="button" class="fig warn" data-toast="Unassigned leads"><span class="v">7</span><span class="l">Unassigned</span></button>
-          <button type="button" class="fig" data-toast="New today"><span class="v">4</span><span class="l">New today</span></button>
-          <button type="button" class="fig miss" data-toast="Overdue follow-up"><span class="v">2</span><span class="l">Overdue</span></button>
+        <div class="card-slider" id="leads-kpi-slider" aria-label="Leads KPIs">
+          <div class="card-slide">
+            <button type="button" class="kpi warn" data-toast="Unassigned leads"><span>Unassigned</span><strong>7</strong><em class="down">↑ need</em></button>
+            <button type="button" class="kpi" data-toast="New today"><span>New today</span><strong>4</strong><em>↑ 2</em></button>
+            <button type="button" class="kpi miss" data-toast="Overdue follow-up"><span>Overdue</span><strong>2</strong><em class="down">↓ due</em></button>
+            <button type="button" class="kpi" data-toast="No activity"><span>No activity</span><strong>5</strong><em class="flat">→ 7d</em></button>
+          </div>
+          <div class="card-slide">
+            <button type="button" class="kpi" data-toast="Hot"><span>Hot</span><strong>5</strong><em>↑ 1</em></button>
+            <button type="button" class="kpi" data-toast="Warm"><span>Warm</span><strong>11</strong><em class="flat">→ flat</em></button>
+            <button type="button" class="kpi" data-toast="Cool"><span>Cool</span><strong>8</strong><em class="down">↓ 2</em></button>
+            <button type="button" class="kpi" data-toast="Cold"><span>Cold</span><strong>3</strong><em class="flat">→ flat</em></button>
+          </div>
         </div>
-        <div class="rail rail-4">
-          <button type="button" class="fig" data-toast="Hot"><span class="v">5</span><span class="l">Hot</span></button>
-          <button type="button" class="fig" data-toast="Warm"><span class="v">11</span><span class="l">Warm</span></button>
-          <button type="button" class="fig" data-toast="Cool"><span class="v">8</span><span class="l">Cool</span></button>
-          <button type="button" class="fig" data-toast="Cold"><span class="v">3</span><span class="l">Cold</span></button>
+        <div class="slider-dots" id="leads-kpi-dots">
+          <button type="button" class="on" data-leads-kpi="0" aria-label="Page 1"></button>
+          <button type="button" data-leads-kpi="1" aria-label="Page 2"></button>
         </div>
         <p class="muted">28 matches</p>
         <div class="list-group" id="leads-list">
@@ -601,12 +630,15 @@
         <div style="display:flex;justify-content:flex-end"><button type="button" class="avail" id="taking-calls" aria-pressed="true">Available</button></div>
 
         <div class="panel on" id="panel-recents">
-          <div class="rail rail-4">
-            <button type="button" class="fig miss" data-toast="Missed today"><span class="v">2</span><span class="l">Missed</span></button>
-            <button type="button" class="fig" data-toast="Calls today"><span class="v">14</span><span class="l">Today</span></button>
-            <button type="button" class="fig warn" data-toast="To call"><span class="v">5</span><span class="l">To call</span></button>
-            <button type="button" class="fig" data-toast="Callbacks"><span class="v">1</span><span class="l">Callbacks</span></button>
+          <div class="card-slider" id="calls-kpi-slider" aria-label="Calls KPIs">
+            <div class="card-slide">
+              <button type="button" class="kpi miss" data-toast="Missed today"><span>Missed</span><strong>2</strong><em class="down">↓ today</em></button>
+              <button type="button" class="kpi" data-toast="Calls today"><span>Today</span><strong>14</strong><em>↑ 3</em></button>
+              <button type="button" class="kpi warn" data-toast="To call"><span>To call</span><strong>5</strong><em class="flat">→ queue</em></button>
+              <button type="button" class="kpi" data-toast="Callbacks"><span>Callbacks</span><strong>1</strong><em class="down">↓ due</em></button>
+            </div>
           </div>
+          <div class="slider-dots" id="calls-kpi-dots"><button type="button" class="on" data-calls-kpi="0" aria-label="Page 1"></button></div>
           <div class="search" style="margin-top:12px"><span>⌕</span><input type="search" placeholder="Search by number" /></div>
           <div class="chips" style="margin-top:10px">
             <button type="button" class="chip on" data-call-filter="All">All</button>
@@ -867,8 +899,13 @@
     });
   }
   bindSnapSlider("feat-slider", "feat-dots", "data-feat-slide");
+  bindSnapSlider("inbox-kpi-slider", "inbox-kpi-dots", "data-inbox-kpi");
   bindSnapSlider("kpi-slider", "kpi-dots", "data-slide");
+  bindSnapSlider("ready-slider", "ready-dots", "data-ready-slide");
   bindSnapSlider("qa-slider", "qa-dots", "data-qa-slide");
+  bindSnapSlider("inbox-rail-slider", "inbox-rail-dots", "data-inbox-rail");
+  bindSnapSlider("leads-kpi-slider", "leads-kpi-dots", "data-leads-kpi");
+  bindSnapSlider("calls-kpi-slider", "calls-kpi-dots", "data-calls-kpi");
 
   document.querySelectorAll("[data-inbox-view]").forEach(function (btn) {
     btn.addEventListener("click", function () {
