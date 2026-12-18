@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Slovio Soft UI — Home · Inbox · Leads · Calls · More</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-<meta name="version" content="2026-12-18-needs-you" />
+<meta name="version" content="2026-12-18-needs-top" />
 <style>
   :root {
     --bg: #eef2f8; --card: #ffffff; --text: #1a2240; --muted: #8b95a8;
@@ -65,6 +65,7 @@
   .alert-card h3 { margin: 0 0 2px; font-size: 14px; font-weight: 800; }
   .alert-card p { margin: 0; font-size: 12px; color: var(--muted); }
   .tag { margin-left: auto; background: var(--amber-soft); color: var(--warn); font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 999px; flex-shrink: 0; }
+  .needs-block { position: relative; z-index: 1; margin-top: 14px; padding: 0 0 4px; }
   .needs-label { margin: 0 0 8px; font-size: 12px; font-weight: 800; color: #5c6578; letter-spacing: 0.01em; }
   .needs-card {
     width: 100%; display: flex; align-items: center; gap: 12px;
@@ -348,9 +349,7 @@
           <h2>Welcome back, Satya! 👋</h2>
           <p>Keep your inbox moving and get closer to today’s goals.</p>
         </div>
-      </div>
-      <div class="scroll">
-        <section>
+        <div class="needs-block">
           <p class="needs-label">Needs you · 2</p>
           <button type="button" class="needs-card" data-toast="Open Unassigned inbox" data-go="inbox">
             <div class="ico">!</div>
@@ -360,7 +359,9 @@
             </div>
             <span class="count">1 / 2</span>
           </button>
-        </section>
+        </div>
+      </div>
+      <div class="scroll">
         <div class="wallet-wrap">
           <button type="button" class="wallet" data-toast="Open wallet" aria-label="Wallet available twelve thousand four hundred eighty rupees">
             <span class="wallet-badge">💰 Wallet</span>
