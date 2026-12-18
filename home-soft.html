@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Slovio Soft UI — Home · Inbox · Leads · Calls · More</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-<meta name="version" content="2026-12-18-wallet-pill" />
+<meta name="version" content="2026-12-18-wallet-visible" />
 <style>
   :root {
     --bg: #eef2f8; --card: #ffffff; --text: #1a2240; --muted: #8b95a8;
@@ -65,9 +65,13 @@
   .alert-card h3 { margin: 0 0 2px; font-size: 14px; font-weight: 800; }
   .alert-card p { margin: 0; font-size: 12px; color: var(--muted); }
   .tag { margin-left: auto; background: var(--amber-soft); color: var(--warn); font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 999px; flex-shrink: 0; }
+  .wallet-wrap { flex: 0 0 auto; width: 100%; min-height: 132px; }
   .wallet {
-    width: 100%; text-align: left; cursor: pointer; color: #fff; font: inherit; border: none;
-    border-radius: 999px; padding: 20px 24px 22px; min-height: 124px;
+    display: block; box-sizing: border-box; width: 100%;
+    flex: 0 0 auto; flex-shrink: 0;
+    text-align: left; cursor: pointer; color: #fff; font: inherit; border: none;
+    border-radius: 999px; padding: 22px 26px 24px;
+    min-height: 132px; height: 132px;
     background: linear-gradient(90deg, #8b7cf7 0%, #6b8cff 48%, #5aa8ff 100%);
     box-shadow: 0 14px 32px rgba(91, 125, 255, 0.32);
     position: relative; overflow: hidden;
@@ -85,9 +89,9 @@
     padding: 6px 14px; font-size: 12px; font-weight: 700; color: #fff;
     backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   }
-  .wallet-body { position: relative; z-index: 1; margin-top: 12px; max-width: 75%; }
-  .wallet-body .label { margin: 0 0 4px; font-size: 14px; font-weight: 700; opacity: 0.95; }
-  .wallet-body .balance { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+  .wallet-body { display: block; position: relative; z-index: 1; margin-top: 12px; max-width: 75%; }
+  .wallet-body .label { display: block; margin: 0 0 4px; font-size: 14px; font-weight: 700; opacity: 0.95; }
+  .wallet-body .balance { display: block; margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
   .hero-cta {
     display: inline-flex; align-items: center; gap: 6px;
     background: #fff; color: var(--purple); border-radius: 999px;
@@ -284,13 +288,15 @@
         </div>
       </div>
       <div class="scroll">
-        <button type="button" class="wallet" data-toast="Open wallet" aria-label="Wallet available twelve thousand four hundred eighty rupees">
-          <span class="wallet-badge">Wallet</span>
-          <div class="wallet-body">
-            <p class="label">Available</p>
-            <p class="balance">₹12,480.50</p>
-          </div>
-        </button>
+        <div class="wallet-wrap">
+          <button type="button" class="wallet" data-toast="Open wallet" aria-label="Wallet available twelve thousand four hundred eighty rupees">
+            <span class="wallet-badge">Wallet</span>
+            <div class="wallet-body">
+              <p class="label">Available</p>
+              <p class="balance">₹12,480.50</p>
+            </div>
+          </button>
+        </div>
         <section>
           <div class="sec-head"><h3>Your inbox</h3><button type="button" class="link" data-go="inbox">See details →</button></div>
           <div class="card progress-card" style="margin-top:10px">
