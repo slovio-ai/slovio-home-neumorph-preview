@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Slovio Soft UI — Home · Inbox · Leads · Calls · More</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-<meta name="version" content="2026-12-18-leads-stack" />
+<meta name="version" content="2026-12-18-home-features" />
 <style>
   :root {
     --bg: #eef2f8; --card: #ffffff; --text: #1a2240; --muted: #8b95a8;
@@ -360,6 +360,37 @@
   .tab.on .ti { background: var(--bg); box-shadow: var(--neu-sm); color: var(--purple); }
   .footer { margin-top: 14px; font-size: 12px; color: #5c6578; line-height: 1.45; }
   .muted { color: var(--muted); font-size: 12px; font-weight: 600; }
+  .goal-card { padding: 6px 14px 10px; }
+  .goal-row {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    padding: 12px 0; border: none; border-top: 1px solid rgba(163,177,198,0.22);
+    background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer;
+  }
+  .goal-row:first-of-type { border-top: none; }
+  .goal-check {
+    width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+    display: grid; place-items: center; font-size: 12px; font-weight: 800;
+    background: var(--bg); color: var(--muted); box-shadow: var(--neu-sm);
+  }
+  .goal-check.on { background: linear-gradient(135deg, var(--purple), var(--purple-2)); color: #fff; box-shadow: 0 6px 14px rgba(108,92,231,0.3); }
+  .goal-row .gt { flex: 1; min-width: 0; }
+  .goal-row .gt strong { display: block; font-size: 13px; font-weight: 800; }
+  .goal-row .gt span { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .goal-row .meta-r { font-size: 11px; font-weight: 800; color: var(--purple); flex-shrink: 0; }
+  .mini-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+  .broadcast-card {
+    width: 100%; display: flex; align-items: center; gap: 12px; text-align: left;
+    border: none; background: var(--card); box-shadow: var(--neu); border-radius: 22px;
+    padding: 12px; font: inherit; color: inherit; cursor: pointer;
+  }
+  .broadcast-card .rate {
+    width: 48px; height: 48px; border-radius: 16px; flex-shrink: 0;
+    display: grid; place-items: center; font-size: 12px; font-weight: 800; color: var(--purple);
+    background: var(--purple-soft); box-shadow: var(--neu-sm);
+  }
+  .broadcast-card .bm { flex: 1; min-width: 0; }
+  .broadcast-card .bm strong { display: block; font-size: 14px; font-weight: 800; }
+  .broadcast-card .bm span { font-size: 11px; color: var(--muted); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -446,6 +477,7 @@
             </div>
           </div>
         </section>
+        <button type="button" class="ask" data-toast="Ask Zisa"><span>Ask Zisa…</span><div class="go">→</div></button>
         <section>
           <div class="sec-head"><h3>Quick actions</h3></div>
           <div class="actions" aria-label="Quick actions">
@@ -456,12 +488,66 @@
           </div>
         </section>
         <section>
-          <div class="sec-head"><h3>Continue</h3><button type="button" class="link" data-toast="Team overview">View all →</button></div>
+          <div class="sec-head"><h3>Today’s focus</h3><button type="button" class="link" data-toast="Open tasks">See all →</button></div>
+          <div class="card goal-card" style="margin-top:10px">
+            <button type="button" class="goal-row" data-toast="Claim unassigned">
+              <div class="goal-check">1</div>
+              <div class="gt"><strong>Clear unassigned inbox</strong><span>3 chats waiting</span></div>
+              <span class="meta-r">Now</span>
+            </button>
+            <button type="button" class="goal-row" data-toast="Follow up leads">
+              <div class="goal-check">2</div>
+              <div class="gt"><strong>Follow up overdue leads</strong><span>2 overdue · Hot &amp; Warm</span></div>
+              <span class="meta-r">Today</span>
+            </button>
+            <button type="button" class="goal-row" data-toast="Review broadcast draft">
+              <div class="goal-check on">✓</div>
+              <div class="gt"><strong>Approve festival broadcast</strong><span>Draft ready · WhatsApp</span></div>
+              <span class="meta-r">Done</span>
+            </button>
+          </div>
+        </section>
+        <section>
+          <div class="sec-head"><h3>Latest chats</h3><button type="button" class="link" data-go="inbox">Inbox →</button></div>
+          <div class="mini-list">
+            <div class="row" role="button" tabindex="0" data-toast="Open chat · Priya Sharma">
+              <div class="av">PS<span class="ch">W</span></div>
+              <div class="row-body">
+                <div class="row-top"><strong class="unread">Priya Sharma</strong><span class="time">10:24</span></div>
+                <div class="row-mid">Can you share the pricing PDF?</div>
+              </div>
+              <span class="unread-badge">2</span>
+            </div>
+            <div class="row" role="button" tabindex="0" data-toast="Open chat · Rahul Mehta">
+              <div class="av">RM<span class="ch">W</span></div>
+              <div class="row-body">
+                <div class="row-top"><strong class="unread">Rahul Mehta</strong><span class="time">9:51</span></div>
+                <div class="row-mid">Thanks, I'll check and confirm</div>
+              </div>
+              <span class="unread-badge">1</span>
+            </div>
+          </div>
+        </section>
+        <section>
+          <div class="sec-head"><h3>Team</h3><button type="button" class="link" data-toast="Team overview">View all →</button></div>
           <button type="button" class="continue" style="margin-top:10px" data-toast="Open team overview">
             <div class="thumb">👥</div>
             <div class="meta"><h4>Team availability</h4><p>4 of 5 staff · Healthy</p><div class="barline"><i style="width:80%"></i></div></div>
             <div class="play">▶</div>
           </button>
+        </section>
+        <section>
+          <div class="sec-head"><h3>Top broadcasts</h3><button type="button" class="link" data-toast="All broadcasts">See all →</button></div>
+          <div class="mini-list">
+            <button type="button" class="broadcast-card" data-toast="Open · Festival offers">
+              <div class="rate">71%</div>
+              <div class="bm"><strong>Festival offers</strong><span>WhatsApp · 4.2k sent · read rate</span></div>
+            </button>
+            <button type="button" class="broadcast-card" data-toast="Open · Price list drop">
+              <div class="rate">64%</div>
+              <div class="bm"><strong>Price list drop</strong><span>WhatsApp · 1.8k sent · read rate</span></div>
+            </button>
+          </div>
         </section>
         <section>
           <div class="sec-head"><h3>WhatsApp · last 7 days</h3></div>
