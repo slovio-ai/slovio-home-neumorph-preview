@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Slovio Soft UI — Home · Inbox · Leads · Calls · More</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-<meta name="version" content="2026-12-18-pre-featured" />
+<meta name="version" content="2026-12-18-lesson-layout" />
 <style>
   :root {
     --bg: #eef2f8; --card: #ffffff; --text: #1a2240; --muted: #8b95a8;
@@ -65,38 +65,66 @@
   .alert-card h3 { margin: 0 0 2px; font-size: 14px; font-weight: 800; }
   .alert-card p { margin: 0; font-size: 12px; color: var(--muted); }
   .tag { margin-left: auto; background: var(--amber-soft); color: var(--warn); font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 999px; flex-shrink: 0; }
+  .feat-slider {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 2px 0 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .feat-slider::-webkit-scrollbar { display: none; }
   .hero {
+    flex: 0 0 100%; min-width: 100%; scroll-snap-align: start; scroll-snap-stop: always;
     width: 100%; text-align: left; cursor: pointer; color: #fff; font: inherit; border: none;
-    border-radius: 999px; padding: 22px 22px 22px 20px; min-height: 96px;
-    background: linear-gradient(90deg, #8b7cf7 0%, #6b8cff 48%, #5aa8ff 100%);
-    box-shadow: 0 14px 32px rgba(91, 125, 255, 0.32);
+    border-radius: 28px; padding: 20px 18px 22px; min-height: 196px; height: auto;
+    background: linear-gradient(125deg, #7b6cf6 0%, #5f7dff 55%, #4f9bff 100%);
+    box-shadow: 0 16px 36px rgba(91, 125, 255, 0.36);
     position: relative; overflow: hidden;
   }
-  .hero::after {
-    content: ""; position: absolute; right: -18px; top: 50%; transform: translateY(-50%);
-    width: 110px; height: 110px; border-radius: 50%;
-    background: rgba(255, 255, 255, 0.16);
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12);
-    pointer-events: none;
+  .hero.alt { background: linear-gradient(125deg, #6c5ce7 0%, #7086ff 55%, #5aa8ff 100%); }
+  .hero.alt2 { background: linear-gradient(125deg, #5b6cff 0%, #6b8cff 50%, #45c4c0 100%); }
+  .hero::before {
+    content: ""; position: absolute; right: -36px; bottom: -48px; width: 170px; height: 170px;
+    border-radius: 50%; background: rgba(255,255,255,0.12); pointer-events: none;
   }
   .hero-badge {
-    display: inline-flex; align-items: center;
-    background: rgba(255, 255, 255, 0.28); border-radius: 999px;
-    padding: 6px 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.01em;
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    display: inline-flex; align-items: center; gap: 6px; position: relative; z-index: 2;
+    background: #fff; color: #4b556f; border-radius: 999px;
+    padding: 7px 12px; font-size: 11px; font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
   }
-  .hero-body { position: relative; z-index: 1; margin-top: 12px; max-width: 70%; }
-  .hero h3 { margin: 0 0 4px; font-size: 13px; font-weight: 700; opacity: 0.92; }
-  .hero .balance { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
-  .hero .sub { margin: 8px 0 0; font-size: 12px; opacity: 0.88; line-height: 1.4; }
+  .hero-body { position: relative; z-index: 2; margin-top: 14px; max-width: 58%; }
+  .hero h3 { margin: 0 0 8px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+  .hero .balance { margin: 0 0 8px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+  .hero .sub { margin: 0; font-size: 12px; opacity: 0.95; line-height: 1.45; font-weight: 500; }
   .hero-cta {
-    margin-top: 12px; display: inline-flex; align-items: center; gap: 6px;
-    background: #fff; color: var(--purple); border-radius: 999px;
-    padding: 9px 14px; font-size: 12px; font-weight: 800;
-    box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+    margin-top: 16px; display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; color: #4f6bff; border-radius: 999px;
+    padding: 10px 14px; font-size: 12px; font-weight: 800;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.12); position: relative; z-index: 2;
   }
-  .hero-art { display: none; }
+  .hero-cta .play-ico {
+    width: 22px; height: 22px; border-radius: 50%; background: #4f6bff; color: #fff;
+    display: grid; place-items: center; font-size: 9px; flex-shrink: 0;
+  }
+  .hero-art {
+    position: absolute; right: 4px; bottom: 0; z-index: 1; width: 124px; height: 148px;
+    pointer-events: none; display: block;
+  }
+  .hero-art .bubble {
+    position: absolute; top: 14px; left: 0; background: #fff; color: #5b6cff;
+    font-size: 10px; font-weight: 800; padding: 5px 9px; border-radius: 12px 12px 12px 4px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12); white-space: nowrap;
+  }
+  .hero-art .person {
+    position: absolute; right: 10px; bottom: 0; width: 88px; height: 118px;
+    background:
+      radial-gradient(circle at 50% 20%, #f6d7c3 0 13px, transparent 14px),
+      linear-gradient(180deg, #9b8cff 26%, #6c5ce7 58%, #4f7cff 100%);
+    border-radius: 42px 42px 16px 16px;
+    box-shadow: -8px 10px 20px rgba(40, 50, 120, 0.28);
+  }
+  .hero-art .person::after {
+    content: ""; position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%);
+    width: 26px; height: 38px; border-radius: 6px; background: #1a2240;
+  }
   .sec-head h3 { color: #1a2240; }
   .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .sec-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
@@ -120,31 +148,25 @@
   .ask span { flex: 1; color: var(--muted); font-size: 14px; font-weight: 600; }
   .ask .go { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--purple-2)); color: #fff; display: grid; place-items: center; font-weight: 800; box-shadow: 0 8px 16px rgba(108, 92, 231, 0.35); }
   .actions {
-    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
-    padding: 6px 2px 12px; margin: 0 -4px; -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px;
   }
-  .actions::-webkit-scrollbar { display: none; }
   .action {
-    flex: 0 0 calc(50% - 6px); scroll-snap-align: start; scroll-snap-stop: always;
-    border: none; border-radius: 22px; padding: 18px 14px; text-align: left; cursor: pointer;
-    font: inherit; color: #1a2240; box-shadow: var(--neu-sm); min-height: 108px;
-    display: flex; flex-direction: column; justify-content: space-between;
+    border: none; border-radius: 20px; padding: 14px 8px 12px; text-align: center; cursor: pointer;
+    font: inherit; color: #1a2240; box-shadow: var(--neu-sm); min-height: 96px;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px;
     transition: transform 0.12s ease;
   }
   .action:active { transform: scale(0.98); box-shadow: var(--neu-in); }
-  .action.blue { background: linear-gradient(160deg, #dce9ff, #cfe0ff); }
-  .action.purple { background: linear-gradient(160deg, #e8e2ff, #ddd4ff); }
-  .action.teal { background: linear-gradient(160deg, #d8f5ef, #c8efe6); }
-  .action.pink { background: linear-gradient(160deg, #fde4ea, #f9d5df); }
-  .action.amber { background: linear-gradient(160deg, #fff0d6, #ffe4b8); }
-  .action.lilac { background: linear-gradient(160deg, #ebe4ff, #e0d6ff); }
+  .action.blue { background: linear-gradient(160deg, #e3edff, #d5e4ff); }
+  .action.purple { background: linear-gradient(160deg, #eee8ff, #e3dbff); }
+  .action.teal { background: linear-gradient(160deg, #ddf7f1, #cef0e8); }
+  .action.pink { background: linear-gradient(160deg, #ffe6ee, #fbd5e0); }
   .action .ai {
-    width: 36px; height: 36px; border-radius: 50%; background: #fff;
-    display: grid; place-items: center; font-size: 15px; font-weight: 800;
-    box-shadow: 6px 6px 12px rgba(163,177,198,0.35), -4px -4px 10px rgba(255,255,255,0.9);
+    width: 36px; height: 36px; border-radius: 50%; background: #fff; color: #5b6cff;
+    display: grid; place-items: center; font-size: 14px; font-weight: 800;
+    box-shadow: 5px 5px 12px rgba(163,177,198,0.3), -3px -3px 8px rgba(255,255,255,0.95);
   }
-  .action strong { display: block; font-size: 14px; font-weight: 800; margin-top: 18px; }
+  .action strong { display: block; font-size: 11px; font-weight: 800; line-height: 1.25; margin: 0; }
   .continue { background: var(--card); border-radius: 24px; box-shadow: var(--neu); padding: 12px; display: flex; align-items: center; gap: 12px; border: none; width: 100%; text-align: left; cursor: pointer; color: inherit; font: inherit; }
   .thumb { width: 56px; height: 56px; border-radius: 16px; flex-shrink: 0; background: linear-gradient(160deg, rgba(108,92,231,0.45), rgba(79,124,255,0.25)), linear-gradient(180deg, #93c5fd, #6366f1); display: grid; place-items: center; color: #fff; font-size: 18px; font-weight: 800; box-shadow: var(--neu-sm); }
   .continue .meta { flex: 1; min-width: 0; }
@@ -293,23 +315,40 @@
         </div>
       </div>
       <div class="scroll">
-        <section>
-          <p class="muted" style="margin:0 0 8px;font-weight:800">Needs you · 2</p>
-          <button type="button" class="card alert-card" data-toast="Open Unassigned inbox">
-            <div class="ico">!</div>
-            <div><h3>3 chats waiting</h3><p>Unassigned in the inbox</p></div>
-            <span class="tag">1 / 2</span>
+        <div class="feat-slider" id="feat-slider" aria-label="Featured cards">
+          <button type="button" class="hero" data-toast="Open wallet" aria-label="Wallet available twelve thousand four hundred eighty rupees">
+            <span class="hero-badge">💰 Wallet</span>
+            <div class="hero-body">
+              <h3>₹12,480.50</h3>
+              <p class="sub">Available balance · keep campaigns ready to send.</p>
+              <span class="hero-cta"><span class="play-ico">▶</span> Add money →</span>
+            </div>
+            <div class="hero-art" aria-hidden="true"><div class="bubble">Paid ✓</div><div class="person"></div></div>
           </button>
-        </section>
-        <button type="button" class="hero" data-toast="Open wallet" aria-label="Wallet available twelve thousand four hundred eighty rupees">
-          <span class="hero-badge">Wallet</span>
-          <div class="hero-body">
-            <h3>Available</h3>
-            <p class="balance">₹12,480.50</p>
-            <p class="sub">On hold ₹640 · Spent ₹3,210 last 7 days</p>
-            <span class="hero-cta">Add money →</span>
-          </div>
-        </button>
+          <button type="button" class="hero alt" data-toast="Open inbox">
+            <span class="hero-badge">🔥 Needs you</span>
+            <div class="hero-body">
+              <h3>3 chats waiting</h3>
+              <p class="sub">Unassigned in the inbox · clear them before SLA slips.</p>
+              <span class="hero-cta"><span class="play-ico">▶</span> Open inbox →</span>
+            </div>
+            <div class="hero-art" aria-hidden="true"><div class="bubble">SLA</div><div class="person"></div></div>
+          </button>
+          <button type="button" class="hero alt2" data-toast="Start broadcast">
+            <span class="hero-badge">📢 Ready</span>
+            <div class="hero-body">
+              <h3>Broadcast ready</h3>
+              <p class="sub">Wallet, templates, and quality are green.</p>
+              <span class="hero-cta"><span class="play-ico">▶</span> Start broadcast →</span>
+            </div>
+            <div class="hero-art" aria-hidden="true"><div class="bubble">Go!</div><div class="person"></div></div>
+          </button>
+        </div>
+        <div class="slider-dots" id="feat-dots" aria-label="Featured pages">
+          <button type="button" class="on" data-feat-slide="0" aria-label="Page 1"></button>
+          <button type="button" data-feat-slide="1" aria-label="Page 2"></button>
+          <button type="button" data-feat-slide="2" aria-label="Page 3"></button>
+        </div>
         <section>
           <div class="sec-head"><h3>Your inbox</h3><button type="button" class="link" data-go="inbox">See details →</button></div>
           <div class="card progress-card" style="margin-top:10px">
@@ -321,29 +360,21 @@
             </div>
           </div>
         </section>
-        <button type="button" class="ask" data-toast="Ask Zisa"><span>Ask Zisa…</span><div class="go">→</div></button>
         <section>
           <div class="sec-head"><h3>Quick actions</h3></div>
-          <div class="actions" id="qa-slider" style="margin-top:10px" aria-label="Quick actions slider">
-            <button type="button" class="action blue" data-toast="New chat"><div class="ai">💬</div><strong>New chat</strong></button>
+          <div class="actions" aria-label="Quick actions">
+            <button type="button" class="action blue" data-toast="New chat"><div class="ai">▶</div><strong>New chat</strong></button>
             <button type="button" class="action purple" data-toast="Add lead"><div class="ai">＋</div><strong>Add lead</strong></button>
             <button type="button" class="action teal" data-toast="Broadcast"><div class="ai">📢</div><strong>Broadcast</strong></button>
             <button type="button" class="action pink" data-toast="Tasks"><div class="ai">✓</div><strong>Tasks</strong></button>
-            <button type="button" class="action amber" data-toast="Start call"><div class="ai">☎</div><strong>Start call</strong></button>
-            <button type="button" class="action lilac" data-toast="Templates"><div class="ai">✎</div><strong>Templates</strong></button>
-          </div>
-          <div class="slider-dots" id="qa-dots" aria-label="Quick actions pages">
-            <button type="button" class="on" data-qa-slide="0" aria-label="Page 1"></button>
-            <button type="button" data-qa-slide="1" aria-label="Page 2"></button>
-            <button type="button" data-qa-slide="2" aria-label="Page 3"></button>
           </div>
         </section>
         <section>
-          <div class="sec-head"><h3>Team</h3><button type="button" class="link" data-toast="Team overview">View all →</button></div>
+          <div class="sec-head"><h3>Continue</h3><button type="button" class="link" data-toast="Team overview">View all →</button></div>
           <button type="button" class="continue" style="margin-top:10px" data-toast="Open team overview">
             <div class="thumb">👥</div>
-            <div class="meta"><h4>4 of 5 staff available</h4><p>Healthy · no chats at or past SLA</p><div class="barline"><i style="width:80%"></i></div></div>
-            <div class="play">›</div>
+            <div class="meta"><h4>Team availability</h4><p>4 of 5 staff · Healthy</p><div class="barline"><i style="width:80%"></i></div></div>
+            <div class="play">▶</div>
           </button>
         </section>
         <section>
@@ -807,8 +838,8 @@
       });
     });
   }
+  bindSnapSlider("feat-slider", "feat-dots", "data-feat-slide");
   bindSnapSlider("kpi-slider", "kpi-dots", "data-slide");
-  bindSnapSlider("qa-slider", "qa-dots", "data-qa-slide");
 
   document.querySelectorAll("[data-inbox-view]").forEach(function (btn) {
     btn.addEventListener("click", function () {
