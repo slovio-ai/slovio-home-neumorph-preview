@@ -3,498 +3,744 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Slovio Home — Soft design · matched to mobile Home</title>
+<title>Slovio Soft UI — Home · Inbox · Leads · Calls · More</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-<meta name="version" content="2026-12-18-soft-slovio-home" />
+<meta name="version" content="2026-12-18-soft-tabs" />
 <style>
   :root {
-    --bg: #f4f7fc;
-    --card: #ffffff;
-    --text: #1c2434;
-    --muted: #8b95a8;
-    --purple: #6c5ce7;
-    --purple-2: #4f7cff;
-    --warn: #d97706;
-    --ok: #059669;
-    --err: #dc2626;
-    --blue-soft: #e8f0ff;
-    --purple-soft: #efeaff;
-    --teal-soft: #e6faf7;
-    --pink-soft: #ffe8ef;
-    --amber-soft: #fff4e5;
+    --bg: #f4f7fc; --card: #ffffff; --text: #1c2434; --muted: #8b95a8;
+    --purple: #6c5ce7; --purple-2: #4f7cff; --warn: #d97706; --ok: #059669; --err: #dc2626; --missed: #e11d48;
+    --blue-soft: #e8f0ff; --purple-soft: #efeaff; --teal-soft: #e6faf7; --pink-soft: #ffe8ef; --amber-soft: #fff4e5;
     --shadow: 0 10px 28px rgba(80, 100, 140, 0.10);
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    padding: 20px 14px 48px;
-    background: #dfe6f1;
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    color: var(--text);
-  }
+  body { margin: 0; min-height: 100vh; padding: 20px 14px 48px; background: #dfe6f1; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--text); }
   .wrap { max-width: 420px; margin: 0 auto; }
   .note { font-size: 13px; color: #5c6578; line-height: 1.45; margin: 0 0 12px; }
   .note strong { color: var(--text); }
-  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-  .pill {
-    border: none; border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 700;
-    background: #fff; color: #5c6578; box-shadow: var(--shadow); cursor: pointer; text-decoration: none;
-    display: inline-flex; align-items: center;
-  }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .pill { border: none; border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 700; background: #fff; color: #5c6578; box-shadow: var(--shadow); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
   .pill.on { color: #fff; background: linear-gradient(135deg, var(--purple), var(--purple-2)); }
-  .toast {
-    display: none; margin-bottom: 10px; padding: 10px 14px; border-radius: 14px;
-    background: #fff; box-shadow: var(--shadow); font-size: 13px; font-weight: 600;
-  }
+  .toast { display: none; margin-bottom: 10px; padding: 10px 14px; border-radius: 14px; background: #fff; box-shadow: var(--shadow); font-size: 13px; font-weight: 600; }
   .toast.show { display: block; }
-  .phone {
-    background: var(--bg); border-radius: 36px; overflow: hidden;
-    box-shadow: 0 24px 50px rgba(40, 55, 90, 0.22); position: relative;
-  }
-  .status {
-    display: flex; justify-content: space-between; padding: 12px 20px 0;
-    font-size: 12px; font-weight: 700;
-  }
+  .phone { background: var(--bg); border-radius: 36px; overflow: hidden; box-shadow: 0 24px 50px rgba(40, 55, 90, 0.22); position: relative; }
+  .status { display: flex; justify-content: space-between; padding: 12px 20px 0; font-size: 12px; font-weight: 700; }
   .status span:last-child { color: var(--muted); font-weight: 600; }
-  .header { padding: 10px 18px 0; position: relative; }
+  .screen { display: none; }
+  .screen.on { display: block; }
+  .bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 18px 8px; gap: 10px; }
+  .bar h1 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
+  .bar-actions { display: flex; gap: 8px; align-items: center; }
+  .icon-btn { width: 36px; height: 36px; border-radius: 50%; border: none; background: #fff; box-shadow: var(--shadow); position: relative; cursor: pointer; font-size: 14px; }
+  .icon-btn .dot { position: absolute; top: 7px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: #ff3b5c; border: 2px solid #fff; }
+  .scroll { padding: 8px 18px 88px; display: flex; flex-direction: column; gap: 14px; max-height: 640px; overflow: auto; }
+  .header { padding: 4px 18px 0; position: relative; }
   .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .brand { display: flex; align-items: center; gap: 10px; }
-  .logo {
-    width: 40px; height: 40px; border-radius: 14px;
-    background: linear-gradient(145deg, #7a6ff0, #4f7cff); color: #fff;
-    display: grid; place-items: center; font-weight: 800; font-size: 18px;
-    box-shadow: 0 8px 18px rgba(108, 92, 231, 0.35);
-  }
-  .brand h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .logo { width: 40px; height: 40px; border-radius: 14px; background: linear-gradient(145deg, #7a6ff0, #4f7cff); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 18px; box-shadow: 0 8px 18px rgba(108, 92, 231, 0.35); }
+  .brand h1 { margin: 0; font-size: 18px; font-weight: 800; }
   .brand p { margin: 0; font-size: 11px; color: var(--muted); font-weight: 600; }
-  .header-actions { display: flex; align-items: center; gap: 8px; }
-  .badge-pill {
-    display: inline-flex; align-items: center; gap: 4px; background: #ffe8ee; color: #e5486a;
-    border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800;
-  }
-  .icon-btn {
-    width: 36px; height: 36px; border-radius: 50%; border: none; background: #fff;
-    box-shadow: var(--shadow); position: relative; cursor: pointer; font-size: 14px;
-  }
-  .icon-btn .dot {
-    position: absolute; top: 7px; right: 8px; width: 8px; height: 8px; border-radius: 50%;
-    background: #ff3b5c; border: 2px solid #fff;
-  }
-  .avatar {
-    width: 36px; height: 36px; border-radius: 50%; border: 2px solid #fff; box-shadow: var(--shadow);
-    background: linear-gradient(145deg, #c7d2fe, #a5b4fc); display: grid; place-items: center;
-    font-size: 12px; font-weight: 800; color: #4338ca;
-  }
-  .greet-block { margin-top: 18px; position: relative; z-index: 1; }
+  .badge-pill { display: inline-flex; align-items: center; gap: 4px; background: #ffe8ee; color: #e5486a; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800; }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; border: 2px solid #fff; box-shadow: var(--shadow); background: linear-gradient(145deg, #c7d2fe, #a5b4fc); display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #4338ca; }
+  .avatar.lg { width: 52px; height: 52px; font-size: 16px; border-radius: 50%; }
+  .greet-block { margin-top: 16px; }
   .greet-block h2 { margin: 0 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.03em; }
-  .greet-block p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; max-width: 280px; }
-  .skyline {
-    position: absolute; right: 8px; top: 58px; width: 140px; height: 90px; opacity: 0.14; pointer-events: none;
-    background:
-      linear-gradient(180deg, transparent 40%, #9db7ff 40%) 10px 30px / 18px 50px no-repeat,
-      linear-gradient(180deg, transparent 20%, #9db7ff 20%) 36px 18px / 22px 62px no-repeat,
-      linear-gradient(180deg, transparent 55%, #9db7ff 55%) 66px 40px / 16px 40px no-repeat,
-      linear-gradient(180deg, transparent 10%, #9db7ff 10%) 90px 10px / 28px 70px no-repeat;
-  }
-  .scroll {
-    padding: 18px 18px 28px; display: flex; flex-direction: column; gap: 20px;
-    max-height: 680px; overflow: auto;
-  }
-  .alert-card {
-    width: 100%; border: none; text-align: left; cursor: pointer; color: inherit; font: inherit;
-    background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 14px 14px;
-    display: flex; gap: 12px; align-items: center;
-  }
-  .alert-card .ico {
-    width: 40px; height: 40px; border-radius: 14px; background: var(--amber-soft); color: var(--warn);
-    display: grid; place-items: center; font-weight: 800; flex-shrink: 0;
-  }
+  .greet-block p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+  .card { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); border: none; }
+  .alert-card { width: 100%; text-align: left; cursor: pointer; color: inherit; font: inherit; padding: 14px; display: flex; gap: 12px; align-items: center; }
+  .alert-card .ico { width: 40px; height: 40px; border-radius: 14px; background: var(--amber-soft); color: var(--warn); display: grid; place-items: center; font-weight: 800; flex-shrink: 0; }
   .alert-card h3 { margin: 0 0 2px; font-size: 14px; font-weight: 800; }
   .alert-card p { margin: 0; font-size: 12px; color: var(--muted); }
-  .alert-card .tag {
-    margin-left: auto; background: var(--amber-soft); color: var(--warn);
-    font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 999px; flex-shrink: 0;
-  }
-  .hero {
-    border: none; width: 100%; text-align: left; border-radius: 26px; padding: 18px 16px 16px;
-    color: #fff; cursor: pointer;
-    background: linear-gradient(135deg, #7b6cf0 0%, #5b7dff 55%, #4aa3ff 100%);
-    box-shadow: 0 16px 32px rgba(91, 125, 255, 0.35); position: relative; overflow: hidden; min-height: 168px;
-  }
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 4px; background: rgba(255,255,255,0.2);
-    border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 700;
-  }
+  .tag { margin-left: auto; background: var(--amber-soft); color: var(--warn); font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 999px; flex-shrink: 0; }
+  .hero { width: 100%; text-align: left; cursor: pointer; color: #fff; font: inherit; border-radius: 26px; padding: 18px 16px; background: linear-gradient(135deg, #7b6cf0 0%, #5b7dff 55%, #4aa3ff 100%); box-shadow: 0 16px 32px rgba(91, 125, 255, 0.35); position: relative; overflow: hidden; }
+  .hero-badge { display: inline-flex; background: rgba(255,255,255,0.2); border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 700; }
   .hero h3 { margin: 12px 0 4px; font-size: 15px; font-weight: 700; opacity: 0.95; }
   .hero .balance { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; }
-  .hero .sub { margin: 8px 0 0; font-size: 12px; opacity: 0.9; max-width: 62%; line-height: 1.4; }
-  .hero-cta {
-    margin-top: 14px; display: inline-flex; align-items: center; gap: 6px; background: #fff;
-    color: var(--purple); border-radius: 999px; padding: 9px 14px; font-size: 12px; font-weight: 800;
-  }
-  .hero-art {
-    position: absolute; right: 14px; bottom: 18px; width: 72px; height: 72px; border-radius: 50%;
-    background: rgba(255,255,255,0.18); display: grid; place-items: center; font-size: 28px; font-weight: 800;
-  }
-  .dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
-  .dots span { width: 7px; height: 7px; border-radius: 50%; background: #c9d3e8; }
-  .dots span.on { width: 18px; border-radius: 999px; background: var(--purple); }
-  .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
+  .hero .sub { margin: 8px 0 0; font-size: 12px; opacity: 0.9; max-width: 70%; line-height: 1.4; }
+  .hero-cta { margin-top: 14px; display: inline-flex; background: #fff; color: var(--purple); border-radius: 999px; padding: 9px 14px; font-size: 12px; font-weight: 800; }
+  .hero-art { position: absolute; right: 14px; bottom: 18px; width: 72px; height: 72px; border-radius: 50%; background: rgba(255,255,255,0.18); display: grid; place-items: center; font-size: 28px; font-weight: 800; }
+  .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .sec-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
-  .sec-head button.link {
-    border: none; background: none; color: var(--purple); font-size: 12px; font-weight: 700;
-    cursor: pointer; padding: 0; white-space: nowrap;
-  }
-  .progress-grid {
-    display: grid; grid-template-columns: 1.15fr 1fr 1fr; grid-template-rows: auto auto; gap: 10px;
-  }
-  .stat {
-    background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 14px 12px;
-    border: none; cursor: pointer; color: inherit; font: inherit; text-align: left;
-  }
-  .stat.big {
-    grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: center;
-    justify-content: center; gap: 8px; padding: 16px 10px;
-  }
-  .ring {
-    width: 84px; height: 84px; border-radius: 50%;
-    background: conic-gradient(var(--purple) 0 96%, #e8ecf6 96%);
-    display: grid; place-items: center;
-  }
-  .ring-inner {
-    width: 62px; height: 62px; border-radius: 50%; background: #fff;
-    display: grid; place-items: center; text-align: center;
-  }
+  .link { border: none; background: none; color: var(--purple); font-size: 12px; font-weight: 700; cursor: pointer; padding: 0; }
+  .progress-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr; grid-template-rows: auto auto; gap: 10px; }
+  .stat { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 14px 12px; border: none; cursor: pointer; color: inherit; font: inherit; text-align: left; }
+  .stat.big { grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  .ring { width: 84px; height: 84px; border-radius: 50%; background: conic-gradient(var(--purple) 0 96%, #e8ecf6 96%); display: grid; place-items: center; }
+  .ring-inner { width: 62px; height: 62px; border-radius: 50%; background: #fff; display: grid; place-items: center; text-align: center; }
   .ring-inner strong { font-size: 15px; font-weight: 800; display: block; }
   .ring-inner span { font-size: 9px; color: var(--muted); font-weight: 700; }
-  .stat .ico {
-    width: 28px; height: 28px; border-radius: 10px; display: grid; place-items: center;
-    font-size: 13px; margin-bottom: 8px;
-  }
-  .stat .ico.b { background: var(--blue-soft); }
-  .stat .ico.p { background: var(--purple-soft); }
-  .stat .ico.t { background: var(--teal-soft); }
-  .stat .ico.k { background: var(--pink-soft); }
-  .stat .ico.w { background: var(--amber-soft); }
+  .stat .ico { width: 28px; height: 28px; border-radius: 10px; display: grid; place-items: center; font-size: 13px; margin-bottom: 8px; }
+  .stat .ico.b { background: var(--blue-soft); } .stat .ico.p { background: var(--purple-soft); } .stat .ico.t { background: var(--teal-soft); } .stat .ico.w { background: var(--amber-soft); }
   .stat strong { display: block; font-size: 15px; font-weight: 800; }
   .stat span { font-size: 11px; color: var(--muted); font-weight: 600; }
   .stat.warn strong { color: var(--warn); }
-  .ask {
-    width: 100%; border: none; background: var(--card); box-shadow: var(--shadow);
-    border-radius: 999px; padding: 12px 14px; display: flex; align-items: center; gap: 10px;
-    cursor: pointer; color: inherit; font: inherit; text-align: left;
-  }
+  .ask { width: 100%; border: none; background: var(--card); box-shadow: var(--shadow); border-radius: 999px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; color: inherit; font: inherit; text-align: left; }
   .ask span { flex: 1; color: var(--muted); font-size: 14px; font-weight: 600; }
-  .ask .go {
-    width: 34px; height: 34px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--purple), var(--purple-2)); color: #fff;
-    display: grid; place-items: center; font-weight: 800;
-  }
+  .ask .go { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--purple-2)); color: #fff; display: grid; place-items: center; font-weight: 800; }
   .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .action {
-    border: none; border-radius: 18px; padding: 16px 14px; text-align: left; cursor: pointer;
-    font: inherit; color: var(--text); box-shadow: var(--shadow); min-height: 88px;
-  }
-  .action.blue { background: var(--blue-soft); }
-  .action.purple { background: var(--purple-soft); }
-  .action.teal { background: var(--teal-soft); }
-  .action.pink { background: var(--pink-soft); }
-  .action .ai {
-    width: 32px; height: 32px; border-radius: 12px; background: rgba(255,255,255,0.75);
-    display: grid; place-items: center; margin-bottom: 10px; font-size: 14px; font-weight: 800;
-  }
-  .action strong { display: block; font-size: 13px; font-weight: 800; line-height: 1.3; }
-  .continue {
-    background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 12px;
-    display: flex; align-items: center; gap: 12px; border: none; width: 100%; text-align: left;
-    cursor: pointer; color: inherit; font: inherit;
-  }
-  .thumb {
-    width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0;
-    background: linear-gradient(160deg, rgba(108,92,231,0.45), rgba(79,124,255,0.25)),
-      linear-gradient(180deg, #93c5fd, #6366f1);
-    display: grid; place-items: center; color: #fff; font-size: 20px; font-weight: 800;
-  }
+  .action { border: none; border-radius: 18px; padding: 16px 14px; text-align: left; cursor: pointer; font: inherit; color: var(--text); box-shadow: var(--shadow); min-height: 84px; }
+  .action.blue { background: var(--blue-soft); } .action.purple { background: var(--purple-soft); } .action.teal { background: var(--teal-soft); } .action.pink { background: var(--pink-soft); }
+  .action .ai { width: 32px; height: 32px; border-radius: 12px; background: rgba(255,255,255,0.75); display: grid; place-items: center; margin-bottom: 10px; font-size: 14px; font-weight: 800; }
+  .action strong { display: block; font-size: 13px; font-weight: 800; }
+  .continue { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 12px; display: flex; align-items: center; gap: 12px; border: none; width: 100%; text-align: left; cursor: pointer; color: inherit; font: inherit; }
+  .thumb { width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0; background: linear-gradient(160deg, rgba(108,92,231,0.45), rgba(79,124,255,0.25)), linear-gradient(180deg, #93c5fd, #6366f1); display: grid; place-items: center; color: #fff; font-size: 18px; font-weight: 800; }
   .continue .meta { flex: 1; min-width: 0; }
   .continue h4 { margin: 0 0 2px; font-size: 14px; font-weight: 800; }
   .continue p { margin: 0 0 8px; font-size: 11px; color: var(--muted); font-weight: 600; }
-  .bar { height: 6px; border-radius: 999px; background: #e8ecf6; overflow: hidden; }
-  .bar i { display: block; height: 100%; width: 80%; border-radius: 999px; background: linear-gradient(90deg, var(--purple), var(--purple-2)); }
-  .play {
-    width: 40px; height: 40px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--purple), var(--purple-2)); color: #fff;
-    display: grid; place-items: center; font-size: 16px; flex-shrink: 0;
-    box-shadow: 0 8px 16px rgba(108, 92, 231, 0.35);
-  }
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-  .chip {
-    border: none; border-radius: 999px; padding: 8px 12px; font-size: 12px; font-weight: 700;
-    background: #fff; color: var(--muted); box-shadow: var(--shadow); cursor: pointer;
-  }
+  .barline { height: 6px; border-radius: 999px; background: #e8ecf6; overflow: hidden; }
+  .barline i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--purple), var(--purple-2)); }
+  .play { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--purple-2)); color: #fff; display: grid; place-items: center; font-size: 16px; flex-shrink: 0; box-shadow: 0 8px 16px rgba(108, 92, 231, 0.35); }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chips.scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
+  .chip { border: none; border-radius: 999px; padding: 8px 12px; font-size: 12px; font-weight: 700; background: #fff; color: var(--muted); box-shadow: var(--shadow); cursor: pointer; white-space: nowrap; }
   .chip.on { color: #fff; background: linear-gradient(135deg, var(--purple), var(--purple-2)); }
   .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .kpi {
-    background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 14px;
-  }
+  .kpi { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 14px; }
   .kpi span { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
   .kpi strong { font-size: 18px; font-weight: 800; }
   .kpi em { display: block; margin-top: 4px; font-style: normal; font-size: 11px; color: var(--ok); font-weight: 700; }
-  .kpi em.down { color: var(--warn); }
-  .kpi em.flat { color: var(--muted); }
-  .ready {
-    background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 14px 16px;
-  }
+  .kpi em.down { color: var(--warn); } .kpi em.flat { color: var(--muted); }
+  .ready { padding: 14px 16px; }
   .ready-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
   .ready-head h3 { margin: 0; font-size: 15px; font-weight: 800; }
   .ok-tag { color: var(--ok); font-size: 12px; font-weight: 800; }
-  .check {
-    display: flex; justify-content: space-between; padding: 10px 0;
-    border-top: 1px solid #eef2f8; font-size: 13px; font-weight: 600;
-  }
+  .check { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid #eef2f8; font-size: 13px; font-weight: 600; }
   .check span:last-child { color: var(--ok); font-weight: 800; }
-  .tabs {
-    display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
-    padding: 10px 8px 16px; background: #fff; border-top: 1px solid #eef2f8;
-  }
-  .tab {
-    border: none; background: transparent; color: var(--muted); font-size: 10px; font-weight: 700;
-    display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; cursor: pointer;
-  }
+  .search { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 999px; background: #fff; box-shadow: var(--shadow); }
+  .search input { flex: 1; border: none; outline: none; background: transparent; font-size: 14px; color: var(--text); min-width: 0; }
+  .search input::placeholder { color: var(--muted); }
+  .view-tabs { display: flex; gap: 8px; overflow-x: auto; }
+  .view-tab { border: none; border-radius: 14px; padding: 10px 12px; font-size: 12px; font-weight: 700; color: var(--muted); background: #fff; box-shadow: var(--shadow); cursor: pointer; white-space: nowrap; }
+  .view-tab.on { color: #fff; background: linear-gradient(135deg, var(--purple), var(--purple-2)); }
+  .day { margin: 4px 0 0; font-size: 12px; font-weight: 800; color: var(--muted); }
+  .row { display: flex; gap: 12px; align-items: flex-start; padding: 12px; width: 100%; border: none; background: var(--card); box-shadow: var(--shadow); border-radius: 18px; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .row + .row { margin-top: 0; }
+  .av { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--purple-soft); color: var(--purple); font-size: 13px; font-weight: 800; flex-shrink: 0; position: relative; }
+  .av.missed { background: #ffe4e9; color: var(--missed); }
+  .av .ch { position: absolute; right: -2px; bottom: -2px; width: 16px; height: 16px; border-radius: 50%; background: #25D366; color: #fff; font-size: 8px; display: grid; place-items: center; box-shadow: 0 0 0 2px #fff; }
+  .row-body { flex: 1; min-width: 0; }
+  .row-top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+  .row-top strong { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row-top strong.unread { font-weight: 900; }
+  .row-top .time { font-size: 11px; color: var(--muted); flex-shrink: 0; font-weight: 600; }
+  .row-mid { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+  .row-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .ptag { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: #eef2f8; color: var(--muted); }
+  .ptag.warn { background: var(--amber-soft); color: var(--warn); }
+  .ptag.hot { background: #ffe4e9; color: var(--missed); }
+  .unread-badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: linear-gradient(135deg, var(--purple), var(--purple-2)); color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; margin-left: 8px; flex-shrink: 0; }
+  .rail { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .rail-4 { grid-template-columns: repeat(4, 1fr); }
+  .fig { padding: 12px 8px; text-align: center; border-radius: 16px; border: none; cursor: pointer; color: inherit; font: inherit; background: var(--card); box-shadow: var(--shadow); }
+  .fig .v { display: block; font-size: 18px; font-weight: 800; margin-bottom: 2px; }
+  .fig .l { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .fig.warn .v { color: var(--warn); }
+  .fig.miss .v { color: var(--missed); }
+  .segments { display: flex; gap: 6px; padding: 6px; border-radius: 18px; background: #e8ecf6; }
+  .seg { flex: 1; border: none; border-radius: 14px; padding: 10px 6px; font-size: 12px; font-weight: 800; color: var(--muted); background: transparent; cursor: pointer; }
+  .seg.on { color: #fff; background: linear-gradient(135deg, var(--purple), var(--purple-2)); box-shadow: var(--shadow); }
+  .avail { border: none; border-radius: 999px; padding: 8px 12px; font-size: 12px; font-weight: 800; color: var(--ok); background: #fff; box-shadow: var(--shadow); cursor: pointer; }
+  .avail.off { color: var(--warn); }
+  .panel { display: none; } .panel.on { display: block; }
+  .fab { position: absolute; right: 20px; bottom: 78px; width: 56px; height: 56px; border-radius: 50%; border: none; background: linear-gradient(135deg, var(--purple), var(--purple-2)); color: #fff; font-size: 22px; font-weight: 800; box-shadow: 0 12px 24px rgba(108, 92, 231, 0.4); cursor: pointer; z-index: 3; }
+  .fab.hide { display: none; }
+  .dialpad { display: none; position: absolute; inset: 0; z-index: 4; background: var(--bg); padding: 20px; border-radius: 36px; flex-direction: column; }
+  .dialpad.open { display: flex; }
+  .dial-display { text-align: center; font-size: 28px; font-weight: 800; min-height: 40px; margin: 16px 0 20px; letter-spacing: 0.04em; }
+  .dial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 280px; margin: 0 auto; width: 100%; }
+  .dial-key { width: 72px; height: 72px; margin: 0 auto; border-radius: 50%; border: none; background: #fff; box-shadow: var(--shadow); color: var(--text); font-size: 24px; font-weight: 700; cursor: pointer; }
+  .dial-key small { display: block; font-size: 9px; color: var(--muted); font-weight: 700; letter-spacing: 0.1em; }
+  .dial-actions { display: flex; justify-content: space-around; align-items: center; margin-top: 24px; }
+  .call-btn { width: 64px; height: 64px; border-radius: 50%; border: none; background: #22c55e; color: #fff; font-size: 22px; font-weight: 800; box-shadow: 0 0 18px rgba(34, 197, 94, 0.4); cursor: pointer; }
+  .list-group { display: flex; flex-direction: column; gap: 10px; }
+  .group-label { margin: 4px 0 0; font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .nav-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; width: 100%; border: none; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; border-bottom: 1px solid #eef2f8; }
+  .nav-row:last-child { border-bottom: none; }
+  .nav-row .ni { width: 36px; height: 36px; border-radius: 12px; background: var(--purple-soft); color: var(--purple); display: grid; place-items: center; font-size: 14px; font-weight: 800; flex-shrink: 0; }
+  .nav-row .nm { flex: 1; min-width: 0; }
+  .nav-row strong { display: block; font-size: 14px; font-weight: 800; }
+  .nav-row span { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .profile-card { padding: 14px; display: flex; gap: 12px; align-items: center; cursor: pointer; width: 100%; border: none; text-align: left; color: inherit; font: inherit; }
+  .profile-card h3 { margin: 0 0 2px; font-size: 16px; font-weight: 800; }
+  .profile-card p { margin: 0; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .meta-line { margin-top: 4px; font-size: 11px; color: var(--purple); font-weight: 700; }
+  .logout { width: 100%; border: none; height: 48px; border-radius: 14px; background: #ffe4e9; color: var(--err); font-size: 15px; font-weight: 800; cursor: pointer; }
+  .ver { text-align: center; font-size: 11px; color: var(--muted); font-weight: 600; }
+  .tabs { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 8px 6px 14px; background: #fff; border-top: 1px solid #eef2f8; z-index: 2; }
+  .tab { border: none; background: transparent; color: var(--muted); font-size: 10px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0; cursor: pointer; }
   .tab.on { color: var(--purple); }
-  .tab .ti {
-    width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px;
-  }
+  .tab .ti { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; }
   .tab.on .ti { background: var(--purple-soft); }
   .footer { margin-top: 14px; font-size: 12px; color: #5c6578; line-height: 1.45; }
+  .muted { color: var(--muted); font-size: 12px; font-weight: 600; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <p class="note"><strong>Latest soft Home</strong> — same design language as the mock, matched to Slovio mobile Home content. Visual template only.</p>
+  <p class="note"><strong>Latest soft UI</strong> — Home · Inbox · Leads · Calls · More matched to Slovio mobile. Visual template only.</p>
   <div class="toolbar">
     <a class="pill" href="./index.html">Neumorph</a>
-    <button type="button" class="pill on">Soft Home · Slovio</button>
+    <button type="button" class="pill on">Soft UI</button>
+  </div>
+  <div class="toolbar" role="group" aria-label="Screen">
+    <button type="button" class="pill on" data-screen="home">Home</button>
+    <button type="button" class="pill" data-screen="inbox">Inbox</button>
+    <button type="button" class="pill" data-screen="leads">Leads</button>
+    <button type="button" class="pill" data-screen="calls">Calls</button>
+    <button type="button" class="pill" data-screen="more">More</button>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <div class="phone">
-    <div class="status">
-      <span>9:41</span>
-      <span>●●●  Wi‑Fi  100%</span>
-    </div>
+    <div class="status"><span>9:41</span><span>●●●  Wi‑Fi  100%</span></div>
 
-    <div class="header">
-      <div class="skyline" aria-hidden="true"></div>
-      <div class="header-top">
-        <div class="brand">
-          <div class="logo">S</div>
-          <div>
-            <h1>Slovio</h1>
-            <p>Business messaging</p>
+    <!-- HOME -->
+    <div class="screen on" id="screen-home">
+      <div class="header">
+        <div class="header-top">
+          <div class="brand"><div class="logo">S</div><div><h1>Slovio</h1><p>Business messaging</p></div></div>
+          <div class="bar-actions">
+            <div class="badge-pill">⚠ 2</div>
+            <button type="button" class="icon-btn" data-toast="Open notifications">🔔<span class="dot"></span></button>
+            <div class="avatar">SA</div>
           </div>
         </div>
-        <div class="header-actions">
-          <div class="badge-pill" title="Needs you">⚠ 2</div>
-          <button type="button" class="icon-btn" data-toast="Open notifications" aria-label="Notifications">🔔<span class="dot"></span></button>
-          <div class="avatar" aria-label="Profile">SA</div>
+        <div class="greet-block">
+          <h2>Good morning, Satya</h2>
+          <p>Your inbox, wallet and campaigns — ready for today.</p>
         </div>
       </div>
-      <div class="greet-block">
-        <h2>Good morning, Satya</h2>
-        <p>Your inbox, wallet and campaigns — ready for today.</p>
-      </div>
-    </div>
-
-    <div class="scroll">
-      <section>
-        <p style="margin:0 0 8px;font-size:12px;font-weight:800;color:var(--muted)">Needs you · 2</p>
-        <button type="button" class="alert-card" data-toast="Open Unassigned inbox">
-          <div class="ico">!</div>
-          <div>
-            <h3>3 chats waiting</h3>
-            <p>Unassigned in the inbox</p>
-          </div>
-          <span class="tag">1 / 2</span>
-        </button>
-      </section>
-
-      <section>
+      <div class="scroll">
+        <section>
+          <p class="muted" style="margin:0 0 8px;font-weight:800">Needs you · 2</p>
+          <button type="button" class="card alert-card" data-toast="Open Unassigned inbox">
+            <div class="ico">!</div>
+            <div><h3>3 chats waiting</h3><p>Unassigned in the inbox</p></div>
+            <span class="tag">1 / 2</span>
+          </button>
+        </section>
         <button type="button" class="hero" data-toast="Open wallet">
           <span class="hero-badge">Wallet</span>
           <h3>Available</h3>
           <p class="balance">₹12,480.50</p>
-          <p class="sub">On hold ₹640 · Spent ₹3,210 last 7 days · ~27 days runway</p>
+          <p class="sub">On hold ₹640 · Spent ₹3,210 last 7 days</p>
           <span class="hero-cta">Add money →</span>
-          <div class="hero-art" aria-hidden="true">₹</div>
+          <div class="hero-art">₹</div>
         </button>
-        <div class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
-      </section>
-
-      <section>
-        <div class="sec-head">
-          <h3>Inbox</h3>
-          <button type="button" class="link" data-toast="Open inbox">See all →</button>
-        </div>
-        <div class="progress-grid">
-          <button type="button" class="stat big" data-toast="Delivery 96%">
-            <div class="ring"><div class="ring-inner"><strong>96%</strong><span>Delivered</span></div></div>
-          </button>
-          <button type="button" class="stat" data-toast="Open inbox · Open">
-            <div class="ico b">💬</div>
-            <strong>48</strong>
-            <span>Open</span>
-          </button>
-          <button type="button" class="stat" data-toast="Open inbox · Mine">
-            <div class="ico p">👤</div>
-            <strong>12</strong>
-            <span>Mine</span>
-          </button>
-          <button type="button" class="stat warn" data-toast="Open inbox · Unassigned">
-            <div class="ico w">＋</div>
-            <strong>3</strong>
-            <span>Unassigned</span>
-          </button>
-          <button type="button" class="stat" data-toast="Open inbox · Waiting">
-            <div class="ico t">⏳</div>
-            <strong>9</strong>
-            <span>Waiting</span>
-          </button>
-        </div>
-      </section>
-
-      <section>
-        <button type="button" class="ask" data-toast="Ask Zisa">
-          <span>Ask Zisa…</span>
-          <div class="go">→</div>
-        </button>
-      </section>
-
-      <section>
-        <div class="sec-head">
-          <h3>Quick actions</h3>
-        </div>
-        <div class="actions">
-          <button type="button" class="action blue" data-toast="New chat"><div class="ai">💬</div><strong>New chat</strong></button>
-          <button type="button" class="action purple" data-toast="Add lead"><div class="ai">＋</div><strong>Add lead</strong></button>
-          <button type="button" class="action teal" data-toast="Broadcast"><div class="ai">📢</div><strong>Broadcast</strong></button>
-          <button type="button" class="action pink" data-toast="Tasks"><div class="ai">✓</div><strong>Tasks</strong></button>
-        </div>
-      </section>
-
-      <section>
-        <div class="sec-head">
-          <h3>Team</h3>
-          <button type="button" class="link" data-toast="Open team overview">View all →</button>
-        </div>
-        <button type="button" class="continue" data-toast="Open team overview">
-          <div class="thumb" aria-hidden="true">👥</div>
-          <div class="meta">
-            <h4>4 of 5 staff available</h4>
-            <p>Healthy · no chats at or past SLA</p>
-            <div class="bar" aria-label="Healthy"><i></i></div>
+        <section>
+          <div class="sec-head"><h3>Inbox</h3><button type="button" class="link" data-go="inbox">See all →</button></div>
+          <div class="progress-grid" style="margin-top:10px">
+            <button type="button" class="stat big" data-toast="Delivery 96%"><div class="ring"><div class="ring-inner"><strong>96%</strong><span>Delivered</span></div></div></button>
+            <button type="button" class="stat" data-toast="Open · 48"><div class="ico b">💬</div><strong>48</strong><span>Open</span></button>
+            <button type="button" class="stat" data-toast="Mine · 12"><div class="ico p">👤</div><strong>12</strong><span>Mine</span></button>
+            <button type="button" class="stat warn" data-toast="Unassigned · 3"><div class="ico w">＋</div><strong>3</strong><span>Unassigned</span></button>
+            <button type="button" class="stat" data-toast="Waiting · 9"><div class="ico t">⏳</div><strong>9</strong><span>Waiting</span></button>
           </div>
-          <div class="play" aria-hidden="true">›</div>
-        </button>
-      </section>
-
-      <section>
-        <div class="sec-head">
-          <h3 id="kpi-title">WhatsApp · last 7 days</h3>
-        </div>
-        <div class="chips">
-          <button type="button" class="chip on" data-ch="WhatsApp">WhatsApp</button>
-          <button type="button" class="chip" data-ch="SMS">SMS</button>
-          <button type="button" class="chip" data-ch="RCS">RCS</button>
-        </div>
-        <div class="kpi-grid">
-          <div class="kpi"><span>Messages sent</span><strong id="k-sent">18.2k</strong><em id="k-sent-t">↑ 8% vs before</em></div>
-          <div class="kpi"><span>Delivered</span><strong id="k-del">96%</strong><em id="k-del-t">↑ 1%</em></div>
-          <div class="kpi"><span>Read</span><strong id="k-read">62%</strong><em id="k-read-t" class="flat">→ flat</em></div>
-          <div class="kpi"><span>Billed</span><strong id="k-bill">₹4,180</strong><em id="k-bill-t" class="down">↓ 3%</em></div>
-        </div>
-      </section>
-
-      <section class="ready">
-        <div class="ready-head">
-          <h3>Send readiness</h3>
-          <span class="ok-tag">Ready to send</span>
-        </div>
-        <div class="check"><span>Wallet</span><span>OK</span></div>
-        <div class="check"><span>Templates</span><span>OK</span></div>
-        <div class="check"><span>Quality</span><span>Green</span></div>
-      </section>
-
-      <section>
-        <div class="sec-head">
-          <h3>Top broadcasts</h3>
-          <button type="button" class="link" data-toast="Open broadcasts">View all →</button>
-        </div>
-        <button type="button" class="continue" data-toast="Open broadcast · March offers">
-          <div class="thumb" aria-hidden="true">📢</div>
-          <div class="meta">
-            <h4>March offers</h4>
-            <p>WhatsApp · by read rate</p>
-            <div class="bar" aria-label="71% read"><i style="width:71%"></i></div>
+        </section>
+        <button type="button" class="ask" data-toast="Ask Zisa"><span>Ask Zisa…</span><div class="go">→</div></button>
+        <section>
+          <div class="sec-head"><h3>Quick actions</h3></div>
+          <div class="actions" style="margin-top:10px">
+            <button type="button" class="action blue" data-toast="New chat"><div class="ai">💬</div><strong>New chat</strong></button>
+            <button type="button" class="action purple" data-toast="Add lead"><div class="ai">＋</div><strong>Add lead</strong></button>
+            <button type="button" class="action teal" data-toast="Broadcast"><div class="ai">📢</div><strong>Broadcast</strong></button>
+            <button type="button" class="action pink" data-toast="Tasks"><div class="ai">✓</div><strong>Tasks</strong></button>
           </div>
-          <div class="play" aria-hidden="true">▶</div>
+        </section>
+        <section>
+          <div class="sec-head"><h3>Team</h3><button type="button" class="link" data-toast="Team overview">View all →</button></div>
+          <button type="button" class="continue" style="margin-top:10px" data-toast="Open team overview">
+            <div class="thumb">👥</div>
+            <div class="meta"><h4>4 of 5 staff available</h4><p>Healthy · no chats at or past SLA</p><div class="barline"><i style="width:80%"></i></div></div>
+            <div class="play">›</div>
+          </button>
+        </section>
+        <section>
+          <div class="sec-head"><h3>WhatsApp · last 7 days</h3></div>
+          <div class="chips" style="margin:10px 0">
+            <button type="button" class="chip on" data-home-ch="WhatsApp">WhatsApp</button>
+            <button type="button" class="chip" data-home-ch="SMS">SMS</button>
+            <button type="button" class="chip" data-home-ch="RCS">RCS</button>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi"><span>Messages sent</span><strong id="hk-sent">18.2k</strong><em>↑ 8%</em></div>
+            <div class="kpi"><span>Delivered</span><strong id="hk-del">96%</strong><em>↑ 1%</em></div>
+            <div class="kpi"><span>Read</span><strong id="hk-read">62%</strong><em class="flat">→ flat</em></div>
+            <div class="kpi"><span>Billed</span><strong id="hk-bill">₹4,180</strong><em class="down">↓ 3%</em></div>
+          </div>
+        </section>
+        <section class="card ready">
+          <div class="ready-head"><h3>Send readiness</h3><span class="ok-tag">Ready to send</span></div>
+          <div class="check"><span>Wallet</span><span>OK</span></div>
+          <div class="check"><span>Templates</span><span>OK</span></div>
+          <div class="check"><span>Quality</span><span>Green</span></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- INBOX -->
+    <div class="screen" id="screen-inbox">
+      <div class="bar">
+        <h1>Inbox</h1>
+        <div class="bar-actions">
+          <button type="button" class="icon-btn" data-toast="Filters, 1 on">☰<span class="dot"></span></button>
+        </div>
+      </div>
+      <div class="scroll">
+        <div class="search"><span>⌕</span><input id="inbox-search" type="search" placeholder="Search name, number or email" /></div>
+        <div class="card alert-card" style="cursor:default">
+          <div class="ico">⤵</div>
+          <div><h3>3 leads waiting</h3><p>Oldest waiting 12 min</p></div>
+          <button type="button" class="hero-cta" style="margin:0" data-toast="Get next lead">Get next lead</button>
+        </div>
+        <div class="view-tabs">
+          <button type="button" class="view-tab" data-inbox-view="All">All 48</button>
+          <button type="button" class="view-tab on" data-inbox-view="Mine">Mine 12</button>
+          <button type="button" class="view-tab" data-inbox-view="Unassigned">Unassigned 3</button>
+          <button type="button" class="view-tab" data-inbox-view="Bot">Bot 5</button>
+        </div>
+        <div class="chips scroll">
+          <button type="button" class="chip on" data-preset="My open">My open</button>
+          <button type="button" class="chip" data-preset="Waiting">Waiting</button>
+          <button type="button" class="chip" data-preset="Unread">Unread</button>
+          <button type="button" class="chip" data-preset="SLA at risk">SLA at risk</button>
+        </div>
+        <div class="rail">
+          <button type="button" class="fig warn" data-toast="Stat · Unassigned"><span class="v">3</span><span class="l">Unassigned</span></button>
+          <button type="button" class="fig" data-toast="Stat · Mine"><span class="v">12</span><span class="l">Mine</span></button>
+          <button type="button" class="fig" data-toast="Stat · Waiting"><span class="v">4</span><span class="l">Waiting</span></button>
+        </div>
+        <div class="list-group" id="inbox-list">
+          <p class="day">Today</p>
+          <button type="button" class="row" data-toast="Open chat · Priya Sharma">
+            <div class="av">PS<span class="ch">W</span></div>
+            <div class="row-body">
+              <div class="row-top"><strong class="unread">Priya Sharma</strong><span class="time">10:24</span></div>
+              <div class="row-mid">WhatsApp · Can you share the pricing PDF?</div>
+              <div class="row-tags"><span class="ptag warn">SLA soon</span><span class="ptag">You</span><span class="ptag">Waiting</span></div>
+            </div>
+            <span class="unread-badge">2</span>
+          </button>
+          <button type="button" class="row" data-toast="Open chat · Rahul Mehta">
+            <div class="av">RM<span class="ch">W</span></div>
+            <div class="row-body">
+              <div class="row-top"><strong class="unread">Rahul Mehta</strong><span class="time">9:51</span></div>
+              <div class="row-mid">WhatsApp · Thanks, I'll check and confirm</div>
+              <div class="row-tags"><span class="ptag">You</span><span class="ptag">Open</span></div>
+            </div>
+            <span class="unread-badge">1</span>
+          </button>
+          <p class="day">Yesterday</p>
+          <button type="button" class="row" data-toast="Open chat · Anita Desai">
+            <div class="av">AD<span class="ch">W</span></div>
+            <div class="row-body">
+              <div class="row-top"><strong>Anita Desai</strong><span class="time">Yesterday</span></div>
+              <div class="row-mid">WhatsApp · No messages yet</div>
+              <div class="row-tags"><span class="ptag warn">Unassigned · 42m</span></div>
+            </div>
+          </button>
+        </div>
+        <p class="muted" style="text-align:center;padding:8px 0">You're all caught up</p>
+      </div>
+      <button type="button" class="fab" data-toast="New conversation" aria-label="New conversation">✎</button>
+    </div>
+
+    <!-- LEADS -->
+    <div class="screen" id="screen-leads">
+      <div class="bar">
+        <h1>Leads</h1>
+        <div class="bar-actions">
+          <button type="button" class="icon-btn" data-toast="Filter contacts">☰</button>
+          <button type="button" class="icon-btn" data-toast="Select contacts">☑</button>
+          <button type="button" class="icon-btn" data-toast="More contact actions">•••</button>
+        </div>
+      </div>
+      <div class="scroll">
+        <div class="search"><span>⌕</span><input type="search" placeholder="Search name, phone or email" id="leads-search" /></div>
+        <div class="chips scroll">
+          <button type="button" class="chip">All stages</button>
+          <button type="button" class="chip on">Lead</button>
+          <button type="button" class="chip">Prospect</button>
+          <button type="button" class="chip">Customer</button>
+          <button type="button" class="chip">Lost</button>
+        </div>
+        <div class="chips scroll">
+          <button type="button" class="chip on">All</button>
+          <button type="button" class="chip">Unassigned</button>
+          <button type="button" class="chip">Overdue follow-up</button>
+          <button type="button" class="chip">No activity 7d</button>
+        </div>
+        <div class="rail">
+          <button type="button" class="fig warn" data-toast="Unassigned leads"><span class="v">7</span><span class="l">Unassigned</span></button>
+          <button type="button" class="fig" data-toast="New today"><span class="v">4</span><span class="l">New today</span></button>
+          <button type="button" class="fig miss" data-toast="Overdue follow-up"><span class="v">2</span><span class="l">Overdue</span></button>
+        </div>
+        <div class="rail rail-4">
+          <button type="button" class="fig" data-toast="Hot"><span class="v">5</span><span class="l">Hot</span></button>
+          <button type="button" class="fig" data-toast="Warm"><span class="v">11</span><span class="l">Warm</span></button>
+          <button type="button" class="fig" data-toast="Cool"><span class="v">8</span><span class="l">Cool</span></button>
+          <button type="button" class="fig" data-toast="Cold"><span class="v">3</span><span class="l">Cold</span></button>
+        </div>
+        <p class="muted">28 matches</p>
+        <div class="list-group" id="leads-list">
+          <button type="button" class="row" data-toast="Open lead · Priya Sharma">
+            <div class="av">PS</div>
+            <div class="row-body">
+              <div class="row-top"><strong>Priya Sharma</strong><span class="time">10:10</span></div>
+              <div class="row-mid">+91 98765 10001 · last call 2d ago</div>
+              <div class="row-tags"><span class="ptag hot">Hot</span><span class="ptag">Lead</span><span class="ptag">You</span></div>
+            </div>
+            <button type="button" class="icon-btn" style="box-shadow:none;background:var(--purple-soft)" data-toast="Chat Priya">💬</button>
+          </button>
+          <button type="button" class="row" data-toast="Open lead · Rahul Mehta">
+            <div class="av">RM</div>
+            <div class="row-body">
+              <div class="row-top"><strong>Rahul Mehta</strong><span class="time">Yesterday</span></div>
+              <div class="row-mid">+91 98765 10002 · Metro Motors</div>
+              <div class="row-tags"><span class="ptag warn">Warm</span><span class="ptag">Overdue</span></div>
+            </div>
+            <button type="button" class="icon-btn" style="box-shadow:none;background:var(--teal-soft)" data-toast="Call Rahul">☎</button>
+          </button>
+          <button type="button" class="row" data-toast="Open lead · Anita Desai">
+            <div class="av">AD</div>
+            <div class="row-body">
+              <div class="row-top"><strong>Anita Desai</strong><span class="time">2d</span></div>
+              <div class="row-mid">anita@example.com</div>
+              <div class="row-tags"><span class="ptag">Cool</span><span class="ptag warn">Unassigned</span></div>
+            </div>
+            <button type="button" class="icon-btn" style="box-shadow:none;background:var(--purple-soft)" data-toast="Chat Anita">💬</button>
+          </button>
+          <button type="button" class="row" data-toast="Open lead · Vikram Shah">
+            <div class="av">VS</div>
+            <div class="row-body">
+              <div class="row-top"><strong>Vikram Shah</strong><span class="time">5d</span></div>
+              <div class="row-mid">+91 98765 10044</div>
+              <div class="row-tags"><span class="ptag">Cold</span><span class="ptag warn">No activity 7d</span></div>
+            </div>
+            <button type="button" class="icon-btn" style="box-shadow:none;background:var(--teal-soft)" data-toast="Call Vikram">☎</button>
+          </button>
+        </div>
+      </div>
+      <button type="button" class="fab" data-toast="New contact" aria-label="New contact">＋</button>
+    </div>
+
+    <!-- CALLS -->
+    <div class="screen" id="screen-calls">
+      <div class="bar">
+        <h1>Calls</h1>
+        <button type="button" class="icon-btn" data-toast="More calling">•••</button>
+      </div>
+      <div class="scroll">
+        <div class="segments">
+          <button type="button" class="seg on" data-call-seg="recents">Recents</button>
+          <button type="button" class="seg" data-call-seg="voicemail">Voicemail •</button>
+          <button type="button" class="seg" data-call-seg="live">Live</button>
+        </div>
+        <div style="display:flex;justify-content:flex-end"><button type="button" class="avail" id="taking-calls" aria-pressed="true">Available</button></div>
+
+        <div class="panel on" id="panel-recents">
+          <div class="rail rail-4">
+            <button type="button" class="fig miss" data-toast="Missed today"><span class="v">2</span><span class="l">Missed</span></button>
+            <button type="button" class="fig" data-toast="Calls today"><span class="v">14</span><span class="l">Today</span></button>
+            <button type="button" class="fig warn" data-toast="To call"><span class="v">5</span><span class="l">To call</span></button>
+            <button type="button" class="fig" data-toast="Callbacks"><span class="v">1</span><span class="l">Callbacks</span></button>
+          </div>
+          <div class="search" style="margin-top:12px"><span>⌕</span><input type="search" placeholder="Search by number" /></div>
+          <div class="chips" style="margin-top:10px">
+            <button type="button" class="chip on" data-call-filter="All">All</button>
+            <button type="button" class="chip" data-call-filter="Missed">Missed</button>
+            <button type="button" class="chip" data-call-filter="Today">Today</button>
+          </div>
+          <div class="list-group" style="margin-top:10px">
+            <p class="day">Today</p>
+            <button type="button" class="row" data-toast="Open call · Priya Sharma">
+              <div class="av missed">↙</div>
+              <div class="row-body">
+                <div class="row-top"><strong style="color:var(--missed)">Priya Sharma</strong><span class="time">10:18</span></div>
+                <div class="row-mid">Missed · line busy</div>
+              </div>
+              <button type="button" class="icon-btn" style="color:var(--ok)" data-toast="Call back Priya">☎</button>
+            </button>
+            <button type="button" class="row" data-toast="Open call · Rahul Mehta">
+              <div class="av">↗</div>
+              <div class="row-body">
+                <div class="row-top"><strong>Rahul Mehta (2)</strong><span class="time">9:40</span></div>
+                <div class="row-mid">Outgoing · 3m 12s · Interested</div>
+              </div>
+              <button type="button" class="icon-btn" style="color:var(--ok)" data-toast="Call Rahul">☎</button>
+            </button>
+            <p class="day">Yesterday</p>
+            <button type="button" class="row" data-toast="Open call · +91 98765 43210">
+              <div class="av">↙</div>
+              <div class="row-body">
+                <div class="row-top"><strong>+91 98765 43210</strong><span class="time">Yesterday</span></div>
+                <div class="row-mid">Incoming · 1m 04s · recording</div>
+              </div>
+              <button type="button" class="icon-btn" style="color:var(--ok)" data-toast="Call number">☎</button>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel" id="panel-voicemail">
+          <div class="chips"><button type="button" class="chip on">Main · 2</button><button type="button" class="chip">Sales</button></div>
+          <div style="display:flex;justify-content:flex-end"><button type="button" class="chip" data-toast="Mark all heard">Mark all heard</button></div>
+          <div class="list-group">
+            <button type="button" class="row" data-toast="Play voicemail · Unknown">
+              <div class="av missed">VM</div>
+              <div class="row-body">
+                <div class="row-top"><strong class="unread">Unknown caller</strong><span class="time">8:12</span></div>
+                <div class="row-mid">0:42 · Unheard</div>
+              </div>
+            </button>
+            <button type="button" class="row" data-toast="Play voicemail · Priya">
+              <div class="av">VM</div>
+              <div class="row-body">
+                <div class="row-top"><strong class="unread">Priya Sharma</strong><span class="time">Yesterday</span></div>
+                <div class="row-mid">1:08 · Unheard</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel" id="panel-live">
+          <p class="group-label">Team</p>
+          <button type="button" class="continue" data-toast="Team live">
+            <div class="thumb" style="background:linear-gradient(135deg,#34d399,#059669)">●</div>
+            <div class="meta"><h4>3 available · 1 on a call</h4><p>Updates every 5 seconds</p><div class="barline"><i style="width:60%"></i></div></div>
+            <div class="play">›</div>
+          </button>
+          <p class="group-label" style="margin-top:8px">On a call now</p>
+          <button type="button" class="row" data-toast="Monitor · Neha / Rahul">
+            <div class="av" style="background:var(--teal-soft);color:var(--ok)">☎</div>
+            <div class="row-body">
+              <div class="row-top"><strong>Neha → Rahul Mehta</strong><span class="tag" style="margin:0">Live</span></div>
+              <div class="row-mid">Outgoing · Sales · 02:18</div>
+            </div>
+          </button>
+          <p class="group-label" style="margin-top:8px">Departments</p>
+          <button type="button" class="row" data-toast="Sales queue">
+            <div class="av">Q</div>
+            <div class="row-body">
+              <div class="row-top"><strong>Sales</strong><span class="ptag warn">Waiting</span></div>
+              <div class="row-mid">2 waiting · longest 4m · answered 11</div>
+            </div>
+          </button>
+        </div>
+      </div>
+      <button type="button" class="fab" id="open-pad" aria-label="Open keypad">▦</button>
+      <div class="dialpad" id="dialpad">
+        <div class="bar" style="padding:8px 0"><h1 style="font-size:22px">Keypad</h1><button type="button" class="icon-btn" id="close-pad">✕</button></div>
+        <div class="dial-display" id="dial-display"></div>
+        <div class="dial-grid" id="dial-grid"></div>
+        <div class="dial-actions">
+          <button type="button" class="icon-btn" id="dial-back">⌫</button>
+          <button type="button" class="call-btn" data-toast="Place call">☎</button>
+          <button type="button" class="icon-btn" data-toast="Add contact">＋</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MORE -->
+    <div class="screen" id="screen-more">
+      <div class="bar"><h1>More</h1></div>
+      <div class="scroll">
+        <button type="button" class="card profile-card" data-toast="Open profile">
+          <div class="avatar lg">SA</div>
+          <div>
+            <h3>Satya Prakash</h3>
+            <p>satya@slovio.ai</p>
+            <div class="meta-line">Owner · Acme Pvt Ltd · Growth</div>
+          </div>
         </button>
-      </section>
+
+        <p class="group-label">Account</p>
+        <div class="card">
+          <button type="button" class="nav-row" data-toast="Profile"><div class="ni">☺</div><div class="nm"><strong>Profile</strong><span>Name, email, password</span></div><span>›</span></button>
+          <button type="button" class="nav-row" data-toast="Settings"><div class="ni">⚙</div><div class="nm"><strong>Settings</strong><span>Notifications, language</span></div><span>›</span></button>
+          <button type="button" class="nav-row" data-toast="Help & support"><div class="ni">?</div><div class="nm"><strong>Help & support</strong><span>Guides and contact us</span></div><span>›</span></button>
+        </div>
+
+        <p class="group-label">Workspace</p>
+        <div class="card">
+          <button type="button" class="nav-row" data-toast="Staff & permissions"><div class="ni">👥</div><div class="nm"><strong>Staff & permissions</strong><span>Staff, teams, routing, roles</span></div><span>›</span></button>
+          <button type="button" class="nav-row" data-toast="Channel connections"><div class="ni">📡</div><div class="nm"><strong>Channel connections</strong><span>WhatsApp, SMS, RCS, Calling</span></div><span>›</span></button>
+          <button type="button" class="nav-row" data-toast="CRM settings"><div class="ni">◇</div><div class="nm"><strong>CRM settings</strong><span>Stages, fields, pipelines</span></div><span>›</span></button>
+        </div>
+
+        <p class="group-label">Billing</p>
+        <div class="card">
+          <button type="button" class="nav-row" data-toast="Wallet"><div class="ni">₹</div><div class="nm"><strong>Wallet</strong><span>₹12,480.50 available</span></div><span>›</span></button>
+          <button type="button" class="nav-row" data-toast="Plans"><div class="ni">★</div><div class="nm"><strong>Plans</strong><span>Growth</span></div><span>›</span></button>
+          <button type="button" class="nav-row" data-toast="Payments"><div class="ni">▭</div><div class="nm"><strong>Payments</strong><span>Cards and UPI</span></div><span>›</span></button>
+          <button type="button" class="nav-row" data-toast="Invoices"><div class="ni">☰</div><div class="nm"><strong>Invoices</strong><span>Download history</span></div><span>›</span></button>
+          <button type="button" class="nav-row" data-toast="Business verification"><div class="ni">V</div><div class="nm"><strong>Business verification</strong><span>KYC status</span></div><span>›</span></button>
+        </div>
+
+        <p class="group-label">On the web</p>
+        <div class="card">
+          <button type="button" class="nav-row" data-toast="Chatbot builder"><div class="ni">◎</div><div class="nm"><strong>Chatbot builder</strong><span>Opens in the web console</span></div><span>↗</span></button>
+          <button type="button" class="nav-row" data-toast="WhatsApp Flows"><div class="ni">⧉</div><div class="nm"><strong>WhatsApp Flows</strong><span>Opens in the web console</span></div><span>↗</span></button>
+          <button type="button" class="nav-row" data-toast="APIs"><div class="ni">API</div><div class="nm"><strong>APIs</strong><span>Keys and docs</span></div><span>↗</span></button>
+        </div>
+
+        <button type="button" class="logout" data-toast="Log out">Log out</button>
+        <p class="ver">Slovio 1.0.0</p>
+      </div>
     </div>
 
     <nav class="tabs" aria-label="Bottom tabs">
-      <button type="button" class="tab on"><span class="ti">⌂</span>Home</button>
-      <button type="button" class="tab" data-toast="Tab · Inbox"><span class="ti">✉</span>Inbox</button>
-      <button type="button" class="tab" data-toast="Tab · Leads"><span class="ti">◎</span>Leads</button>
-      <button type="button" class="tab" data-toast="Tab · Calls"><span class="ti">☎</span>Calls</button>
-      <button type="button" class="tab" data-toast="Tab · More"><span class="ti">⋯</span>More</button>
+      <button type="button" class="tab on" data-tab="home"><span class="ti">⌂</span>Home</button>
+      <button type="button" class="tab" data-tab="inbox"><span class="ti">✉</span>Inbox</button>
+      <button type="button" class="tab" data-tab="leads"><span class="ti">◎</span>Leads</button>
+      <button type="button" class="tab" data-tab="calls"><span class="ti">☎</span>Calls</button>
+      <button type="button" class="tab" data-tab="more"><span class="ti">⋯</span>More</button>
     </nav>
   </div>
 
-  <p class="footer">Visual template only — soft purple design + Slovio mobile Home content/order. Not applied to Slovio-mobile or slovio-ai code.</p>
+  <p class="footer">Visual template only — soft purple design with Slovio Home, Inbox, Leads, Calls and More. No app code changed.</p>
 </div>
 <script>
 (function () {
   var toastEl = document.getElementById("toast");
-  var t;
+  var timer;
   function toast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add("show");
-    clearTimeout(t);
-    t = setTimeout(function () { toastEl.classList.remove("show"); }, 2000);
+    clearTimeout(timer);
+    timer = setTimeout(function () { toastEl.classList.remove("show"); }, 2000);
   }
   document.querySelectorAll("[data-toast]").forEach(function (el) {
-    el.addEventListener("click", function () { toast(el.getAttribute("data-toast")); });
+    el.addEventListener("click", function (e) { e.stopPropagation(); toast(el.getAttribute("data-toast")); });
   });
 
-  var data = {
-    WhatsApp: { sent: "18.2k", del: "96%", read: "62%", bill: "₹4,180", ts: ["↑ 8% vs before", "↑ 1%", "→ flat", "↓ 3%"] },
-    SMS: { sent: "6.4k", del: "99%", read: "—", bill: "₹1,920", ts: ["↑ 3% vs before", "→ flat", "n/a", "↑ 6%"] },
-    RCS: { sent: "2.1k", del: "94%", read: "71%", bill: "₹860", ts: ["↑ 15% vs before", "↑ 2%", "↑ 5%", "↑ 11%"] }
-  };
-  function setTrend(el, text) {
-    el.textContent = text;
-    el.classList.remove("down", "flat");
-    if (text.indexOf("↓") === 0) el.classList.add("down");
-    else if (text.indexOf("→") === 0 || text === "n/a") el.classList.add("flat");
+  var screens = ["home", "inbox", "leads", "calls", "more"];
+  function showScreen(name) {
+    screens.forEach(function (s) {
+      var el = document.getElementById("screen-" + s);
+      if (el) el.classList.toggle("on", s === name);
+    });
+    document.querySelectorAll("[data-screen]").forEach(function (b) {
+      b.classList.toggle("on", b.getAttribute("data-screen") === name);
+    });
+    document.querySelectorAll("[data-tab]").forEach(function (b) {
+      b.classList.toggle("on", b.getAttribute("data-tab") === name);
+    });
+    var pad = document.getElementById("dialpad");
+    var openPad = document.getElementById("open-pad");
+    if (pad) pad.classList.remove("open");
+    document.querySelectorAll(".fab").forEach(function (f) {
+      if (f.id === "open-pad") f.classList.toggle("hide", name !== "calls");
+      else if (f.closest("#screen-inbox")) f.classList.toggle("hide", name !== "inbox");
+      else if (f.closest("#screen-leads")) f.classList.toggle("hide", name !== "leads");
+    });
   }
-  document.querySelectorAll("[data-ch]").forEach(function (btn) {
+  document.querySelectorAll("[data-screen]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      document.querySelectorAll("[data-ch]").forEach(function (b) { b.classList.toggle("on", b === btn); });
-      var ch = btn.getAttribute("data-ch");
-      var row = data[ch];
-      document.getElementById("kpi-title").textContent = ch + " · last 7 days";
-      document.getElementById("k-sent").textContent = row.sent;
-      document.getElementById("k-del").textContent = row.del;
-      document.getElementById("k-read").textContent = row.read;
-      document.getElementById("k-bill").textContent = row.bill;
-      setTrend(document.getElementById("k-sent-t"), row.ts[0]);
-      setTrend(document.getElementById("k-del-t"), row.ts[1]);
-      setTrend(document.getElementById("k-read-t"), row.ts[2]);
-      setTrend(document.getElementById("k-bill-t"), row.ts[3]);
-      toast(ch + " selected");
+      showScreen(btn.getAttribute("data-screen"));
+      toast("Screen · " + btn.getAttribute("data-screen"));
     });
   });
+  document.querySelectorAll("[data-tab]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      showScreen(btn.getAttribute("data-tab"));
+      toast("Tab · " + btn.getAttribute("data-tab"));
+    });
+  });
+  document.querySelectorAll("[data-go]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      showScreen(btn.getAttribute("data-go"));
+      toast("Open " + btn.getAttribute("data-go"));
+    });
+  });
+
+  var homeData = {
+    WhatsApp: { sent: "18.2k", del: "96%", read: "62%", bill: "₹4,180" },
+    SMS: { sent: "6.4k", del: "99%", read: "—", bill: "₹1,920" },
+    RCS: { sent: "2.1k", del: "94%", read: "71%", bill: "₹860" }
+  };
+  document.querySelectorAll("[data-home-ch]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("[data-home-ch]").forEach(function (b) { b.classList.toggle("on", b === btn); });
+      var row = homeData[btn.getAttribute("data-home-ch")];
+      document.getElementById("hk-sent").textContent = row.sent;
+      document.getElementById("hk-del").textContent = row.del;
+      document.getElementById("hk-read").textContent = row.read;
+      document.getElementById("hk-bill").textContent = row.bill;
+      toast(btn.getAttribute("data-home-ch"));
+    });
+  });
+
+  document.querySelectorAll("[data-inbox-view]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("[data-inbox-view]").forEach(function (b) { b.classList.toggle("on", b === btn); });
+      toast("View · " + btn.getAttribute("data-inbox-view"));
+    });
+  });
+  document.querySelectorAll("[data-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("[data-preset]").forEach(function (b) { b.classList.toggle("on", b === btn); });
+      toast("Preset · " + btn.getAttribute("data-preset"));
+    });
+  });
+  var inboxSearch = document.getElementById("inbox-search");
+  if (inboxSearch) inboxSearch.addEventListener("input", function () {
+    var q = inboxSearch.value.trim().toLowerCase();
+    document.querySelectorAll("#inbox-list .row").forEach(function (row) {
+      row.style.display = !q || row.textContent.toLowerCase().indexOf(q) !== -1 ? "" : "none";
+    });
+  });
+  var leadsSearch = document.getElementById("leads-search");
+  if (leadsSearch) leadsSearch.addEventListener("input", function () {
+    var q = leadsSearch.value.trim().toLowerCase();
+    document.querySelectorAll("#leads-list .row").forEach(function (row) {
+      row.style.display = !q || row.textContent.toLowerCase().indexOf(q) !== -1 ? "" : "none";
+    });
+  });
+
+  document.querySelectorAll("[data-call-seg]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var seg = btn.getAttribute("data-call-seg");
+      document.querySelectorAll("[data-call-seg]").forEach(function (b) { b.classList.toggle("on", b === btn); });
+      ["recents", "voicemail", "live"].forEach(function (s) {
+        document.getElementById("panel-" + s).classList.toggle("on", s === seg);
+      });
+      toast("Calls · " + seg);
+    });
+  });
+  document.querySelectorAll("[data-call-filter]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("[data-call-filter]").forEach(function (b) { b.classList.toggle("on", b === btn); });
+      toast("Filter · " + btn.getAttribute("data-call-filter"));
+    });
+  });
+  var taking = document.getElementById("taking-calls");
+  if (taking) taking.addEventListener("click", function () {
+    var on = taking.getAttribute("aria-pressed") === "true";
+    taking.setAttribute("aria-pressed", on ? "false" : "true");
+    taking.classList.toggle("off", on);
+    taking.textContent = on ? "Paused" : "Available";
+    toast(on ? "Taking calls paused" : "Available for calls");
+  });
+
+  var pad = document.getElementById("dialpad");
+  var openPad = document.getElementById("open-pad");
+  var closePad = document.getElementById("close-pad");
+  var display = document.getElementById("dial-display");
+  var dial = "";
+  if (openPad) openPad.addEventListener("click", function () { pad.classList.add("open"); openPad.classList.add("hide"); });
+  if (closePad) closePad.addEventListener("click", function () { pad.classList.remove("open"); openPad.classList.remove("hide"); toast("Keypad closed"); });
+  var keys = [["1",""],["2","ABC"],["3","DEF"],["4","GHI"],["5","JKL"],["6","MNO"],["7","PQRS"],["8","TUV"],["9","WXYZ"],["*",""],["0","+"],["#",""]];
+  var grid = document.getElementById("dial-grid");
+  keys.forEach(function (k) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "dial-key";
+    b.innerHTML = k[0] + (k[1] ? "<small>" + k[1] + "</small>" : "");
+    b.addEventListener("click", function () { dial += k[0]; display.textContent = dial; });
+    grid.appendChild(b);
+  });
+  document.getElementById("dial-back").addEventListener("click", function () { dial = dial.slice(0, -1); display.textContent = dial; });
+
+  showScreen("home");
 })();
 </script>
 </body>
