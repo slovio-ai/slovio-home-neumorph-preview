@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Slovio Mobile — Neumorphism UI Preview (Home · Inbox · Calls)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-<meta name="version" content="2026-12-18-v3-white" />
+<meta name="version" content="2026-12-18-v4-home" />
 <style>
   :root {
     --cyan: #ffffff;
@@ -395,6 +395,8 @@
   .kpi span { display: block; font-size: 11px; color: var(--muted); margin-bottom: 6px; }
   .kpi strong { font-size: 20px; font-weight: 700; }
   .kpi em { display: block; margin-top: 4px; font-style: normal; font-size: 11px; color: var(--ok-fg); }
+  .kpi em.down { color: var(--warn-fg); }
+  .kpi em.flat { color: var(--muted); }
   .ready { padding: 14px 16px; }
   .ready-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
   .ready-head h3 { margin: 0; font-size: 15px; font-weight: 600; }
@@ -784,6 +786,117 @@
   }
   .panel { display: none; }
   .panel.on { display: block; }
+  .home-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 2px;
+  }
+  .home-meta .ago {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .runway {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: var(--warn-fg);
+    font-weight: 600;
+  }
+  .wallet-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .wallet-orb {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, var(--raised-a), var(--raised-b));
+    box-shadow: 6px 6px 12px var(--sh), -4px -4px 10px var(--hi);
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .zisa-suggestions {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .suggest {
+    border: none;
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    background: linear-gradient(145deg, var(--raised-a), var(--raised-b));
+    box-shadow: 4px 4px 8px var(--sh), -2px -2px 6px var(--hi);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .broadcast-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-top: 1px solid var(--hairline);
+    font-size: 13px;
+  }
+  .broadcast-row:first-of-type { border-top: none; padding-top: 4px; }
+  .broadcast-row span { color: var(--muted); font-size: 12px; flex-shrink: 0; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .sec-head .section-label { margin: 0; }
+  .see-all {
+    border: none;
+    background: transparent;
+    color: var(--accent-fg);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 4px 0;
+  }
+  .alert-stack { display: none; flex-direction: column; gap: 10px; }
+  .alert-stack.open { display: flex; }
+  .alert-single.hide { display: none; }
+  .link-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--inset);
+    box-shadow: inset 4px 4px 8px var(--inset-sh), inset -2px -2px 6px var(--inset-hi);
+    border: none;
+    cursor: pointer;
+    width: 100%;
+  }
+  .sheet {
+    display: none;
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: var(--inset);
+    box-shadow: inset 4px 4px 10px var(--inset-sh), inset -2px -2px 6px var(--inset-hi);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .sheet.open { display: block; }
+  .sheet strong { color: var(--text); font-weight: 600; }
+  .kpis-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (prefers-reduced-motion: reduce) {
     body, .phone { transition: none; }
   }
@@ -792,7 +905,7 @@
 <body>
 <div class="wrap">
   <p class="page-note"><strong>Slovio mobile</strong> — Home · Inbox · Calls visual templates. Same content and order as the app; dark / light neumorphism look only. Interactive preview for design review.</p>
-  <div class="update-banner"><span><strong>Updated</strong> · Dec 18, 2026 · v3 · white accents</span><span>Home · Inbox · Calls</span></div>
+  <div class="update-banner"><span><strong>Updated</strong> · Dec 18, 2026 · v4 · proper Home</span><span>Home · Inbox · Calls</span></div>
 
   <div class="toolbar" role="group" aria-label="Screen">
     <span class="toolbar-label">Screen</span>
@@ -817,67 +930,163 @@
     <div class="screen on" id="screen-home">
       <div class="bar">
         <h1 class="title">Home</h1>
-        <button type="button" class="circle" data-toast="Open notifications" aria-label="Notifications">🔔<span class="dot"></span></button>
+        <button type="button" class="circle" data-toast="Open notifications" aria-label="Notifications, 2 unread">🔔<span class="dot"></span></button>
       </div>
       <div class="scroll">
         <p class="greet">Good morning, Satya</p>
+
         <section>
-          <p class="section-label">Needs you · 1</p>
-          <button type="button" class="raised alert" data-toast="Open Unassigned inbox">
-            <div class="icon">!</div>
-            <div><h3>3 chats waiting</h3><p>Unassigned in the inbox</p></div>
-            <span class="pill">Unassigned</span>
-          </button>
-        </section>
-        <section class="raised wallet">
-          <p class="eyebrow">Available</p>
-          <p class="balance">₹12,480.50</p>
-          <div class="wallet-stats">
-            <div class="stat"><span>On hold</span><strong>₹640.00</strong></div>
-            <div class="stat"><span>Spent · last 7 days</span><strong>₹3,210</strong></div>
+          <p class="section-label">Needs you · 2</p>
+          <div class="alert-single" id="home-alert-single">
+            <button type="button" class="raised alert" data-toast="Open Unassigned inbox">
+              <div class="icon">!</div>
+              <div>
+                <h3>3 chats waiting</h3>
+                <p>Open the Unassigned tab to claim or assign them</p>
+              </div>
+              <span class="pill">1 / 2</span>
+            </button>
+            <button type="button" class="link-row" id="home-show-all" style="margin-top:10px">Show all alerts</button>
           </div>
+          <div class="alert-stack" id="home-alert-stack">
+            <button type="button" class="raised alert" data-toast="Open Unassigned inbox">
+              <div class="icon">!</div>
+              <div>
+                <h3>3 chats waiting</h3>
+                <p>Open the Unassigned tab to claim or assign them</p>
+              </div>
+              <span class="pill">Unassigned</span>
+            </button>
+            <button type="button" class="raised alert" data-toast="Open verification">
+              <div class="icon">V</div>
+              <div>
+                <h3>Finish your verification</h3>
+                <p>Needed to keep sending messages</p>
+              </div>
+              <span class="pill">Action</span>
+            </button>
+            <button type="button" class="link-row" id="home-show-fewer">Show fewer</button>
+          </div>
+        </section>
+
+        <section>
+          <button type="button" class="raised wallet" data-toast="Open wallet" style="width:100%;border:none;color:inherit;font:inherit;text-align:left;cursor:pointer">
+            <div class="wallet-top">
+              <div>
+                <p class="eyebrow">Available</p>
+                <p class="balance">₹12,480.50</p>
+              </div>
+              <div class="wallet-orb" aria-hidden="true">₹</div>
+            </div>
+            <p class="runway">About 27 days of spend left at this rate</p>
+            <div class="wallet-stats">
+              <div class="stat"><span>On hold</span><strong>₹640.00</strong></div>
+              <div class="stat"><span id="home-spent-label">Spent · last 7 days</span><strong id="home-spent-value">₹3,210</strong></div>
+            </div>
+          </button>
           <button type="button" class="topup" data-toast="Add money">Add money</button>
         </section>
+
         <section>
-          <p class="section-label">Inbox</p>
-          <div class="rail">
-            <button type="button" class="fig inset" data-toast="Open inbox · Open"><span class="v">48</span><span class="l">Open</span></button>
-            <button type="button" class="fig inset" data-toast="Open inbox · Mine"><span class="v">12</span><span class="l">Mine</span></button>
-            <button type="button" class="fig inset warn" data-toast="Open inbox · Unassigned"><span class="v">3</span><span class="l">Unassigned</span></button>
-            <button type="button" class="fig inset" data-toast="Open inbox · Waiting"><span class="v">9</span><span class="l">Waiting</span></button>
+          <div class="sec-head">
+            <p class="section-label">Inbox</p>
+            <button type="button" class="see-all" data-toast="Open inbox">See all</button>
+          </div>
+          <div class="list-well" style="padding:12px">
+            <div class="rail">
+              <button type="button" class="fig inset" data-toast="Open inbox · Open"><span class="v">48</span><span class="l">Open</span></button>
+              <button type="button" class="fig inset" data-toast="Open inbox · Mine"><span class="v">12</span><span class="l">Mine</span></button>
+              <button type="button" class="fig inset warn" data-toast="Open inbox · Unassigned"><span class="v">3</span><span class="l">Unassigned</span></button>
+              <button type="button" class="fig inset" data-toast="Open inbox · Waiting"><span class="v">9</span><span class="l">Waiting</span></button>
+            </div>
           </div>
         </section>
-        <button type="button" class="ask inset" data-toast="Ask Zisa"><span>Ask Zisa…</span><div class="go">→</div></button>
-        <section class="actions">
-          <button type="button" class="action on" data-toast="New chat"><span class="orb">💬</span><small>New chat</small></button>
-          <button type="button" class="action" data-toast="Add lead"><span class="orb">＋</span><small>Add lead</small></button>
-          <button type="button" class="action" data-toast="Broadcast"><span class="orb">📢</span><small>Broadcast</small></button>
-          <button type="button" class="action" data-toast="Tasks"><span class="orb">✓</span><small>Tasks</small></button>
+
+        <section>
+          <button type="button" class="ask inset" id="home-zisa" aria-label="Ask Zisa">
+            <span>Ask Zisa…</span>
+            <div class="go">→</div>
+          </button>
+          <div class="sheet" id="home-zisa-sheet">
+            <strong>Ask Zisa</strong>
+            <div class="zisa-suggestions" style="margin-top:10px">
+              <button type="button" class="suggest" data-toast="Ask Zisa · What's due today?">What's due today?</button>
+              <button type="button" class="suggest" data-toast="Ask Zisa · Who is waiting?">Who is waiting for a reply?</button>
+              <button type="button" class="suggest" data-toast="Ask Zisa · Last broadcast">How did my last broadcast do?</button>
+            </div>
+          </div>
         </section>
-        <button type="button" class="raised team" data-toast="Open team overview">
-          <div class="circle" style="pointer-events:none;width:40px;height:40px">👥</div>
-          <div class="meta"><h3>4 of 5 staff available</h3><p>Healthy · no chats at or past SLA</p></div>
-          <span class="chev">›</span>
-        </button>
+
+        <section>
+          <p class="section-label">Quick actions</p>
+          <div class="actions" style="grid-template-columns: repeat(5, minmax(0, 1fr))">
+            <button type="button" class="action on" data-toast="New chat"><span class="orb">💬</span><small>New chat</small></button>
+            <button type="button" class="action" data-toast="Add lead"><span class="orb">＋</span><small>Add lead</small></button>
+            <button type="button" class="action" data-toast="Broadcast"><span class="orb">📢</span><small>Broadcast</small></button>
+            <button type="button" class="action" data-toast="Tasks"><span class="orb">✓</span><small>Tasks</small></button>
+            <button type="button" class="action" data-toast="Wallet"><span class="orb">₹</span><small>Wallet</small></button>
+          </div>
+        </section>
+
+        <section>
+          <p class="section-label">Team</p>
+          <button type="button" class="raised team" data-toast="Open team overview">
+            <div class="circle" style="pointer-events:none;width:40px;height:40px">👥</div>
+            <div class="meta">
+              <h3>4 of 5 staff available</h3>
+              <p>Healthy · no chats at or past SLA</p>
+            </div>
+            <span class="chev">›</span>
+          </button>
+        </section>
+
         <section>
           <div class="chips">
             <button type="button" class="chip on" data-home-ch="WhatsApp">WhatsApp</button>
             <button type="button" class="chip" data-home-ch="SMS">SMS</button>
-            <button type="button" class="chip" id="home-period">Last 7 days</button>
+            <button type="button" class="chip" data-home-ch="RCS">RCS</button>
+            <button type="button" class="chip period" id="home-period" aria-haspopup="listbox" aria-expanded="false">Last 7 days</button>
           </div>
-          <p class="section-label" style="margin-top:12px" id="home-kpi-label">WhatsApp · last 7 days</p>
-          <div class="kpis">
-            <div class="kpi inset"><span>Sent</span><strong id="hk-sent">18.2k</strong><em>↑ 8% vs before</em></div>
-            <div class="kpi inset"><span>Delivered</span><strong id="hk-del">96%</strong><em>↑ 1%</em></div>
-            <div class="kpi inset"><span>Read</span><strong id="hk-read">62%</strong><em>→ flat</em></div>
-            <div class="kpi inset"><span>Billed</span><strong id="hk-bill">₹4,180</strong><em>↓ 3%</em></div>
+          <div class="sheet" id="home-period-sheet" role="listbox" aria-label="Period">
+            <button type="button" class="chip on" data-home-period="week" data-label="Last 7 days" style="margin:4px 4px 4px 0">Last 7 days</button>
+            <button type="button" class="chip" data-home-period="30d" data-label="Last 30 days" style="margin:4px">Last 30 days</button>
+            <button type="button" class="chip" data-home-period="month" data-label="This month" style="margin:4px">This month</button>
+          </div>
+          <div class="home-meta" style="margin-top:12px">
+            <p class="section-label" style="margin:0" id="home-kpi-label">WhatsApp · last 7 days</p>
+            <span class="ago">Updated 4 min ago</span>
+          </div>
+          <div class="list-well" style="padding:12px;margin-top:8px">
+            <div class="kpis kpis-3">
+              <div class="kpi inset"><span>Messages sent</span><strong id="hk-sent">18.2k</strong><em id="hk-sent-t">↑ 8% vs before</em></div>
+              <div class="kpi inset"><span>Delivered</span><strong id="hk-del">96%</strong><em id="hk-del-t">↑ 1%</em></div>
+              <div class="kpi inset"><span>Read</span><strong id="hk-read">62%</strong><em id="hk-read-t" class="flat">→ flat</em></div>
+              <div class="kpi inset"><span>Failed</span><strong id="hk-fail">214</strong><em id="hk-fail-t" class="down">↓ 12%</em></div>
+              <div class="kpi inset"><span>Billed</span><strong id="hk-bill">₹4,180</strong><em id="hk-bill-t" class="down">↓ 3%</em></div>
+              <div class="kpi inset"><span>Pending</span><strong id="hk-pend">36</strong><em id="hk-pend-t" class="flat">No receipt yet</em></div>
+            </div>
           </div>
         </section>
+
         <section class="raised ready">
-          <div class="ready-head"><h3>Send readiness</h3><span class="ok-tag">Ready to send</span></div>
+          <div class="ready-head">
+            <h3>Send readiness</h3>
+            <span class="ok-tag">Ready to send</span>
+          </div>
           <div class="check"><span>Wallet</span><span>OK</span></div>
           <div class="check"><span>Templates</span><span>OK</span></div>
           <div class="check"><span>Quality</span><span>Green</span></div>
+          <div class="check"><span>Quota</span><span>8.4k left</span></div>
+        </section>
+
+        <section class="raised ready">
+          <div class="ready-head">
+            <h3>Top broadcasts</h3>
+            <span class="ago">WhatsApp · by read rate</span>
+          </div>
+          <div class="broadcast-row"><strong>March offers</strong><span>Read 71%</span></div>
+          <div class="broadcast-row"><strong>Payment reminder</strong><span>Read 64%</span></div>
+          <div class="broadcast-row"><strong>New arrivals</strong><span>Read 58%</span></div>
         </section>
       </div>
     </div>
@@ -1106,7 +1315,7 @@
     </nav>
   </div>
 
-  <p class="footer-note">Visual templates only — Slovio Home, Inbox, and Calls content kept the same. Soft raised / inset surfaces, charcoal (dark) or soft gray (light), white for active and primary. No app code changed. <span id="build-stamp">Build v3</span></p>
+  <p class="footer-note">Visual templates only — Slovio Home, Inbox, and Calls content kept the same. Soft raised / inset surfaces, charcoal (dark) or soft gray (light), white for active and primary. No app code changed. <span id="build-stamp">Build v4 · proper Home</span></p>
 </div>
 
 <script>
@@ -1190,25 +1399,105 @@
     });
   });
 
+  var homeState = { channel: "WhatsApp", period: "week", periodLabel: "Last 7 days" };
+  var homeKpi = {
+    WhatsApp: {
+      week: { sent: "18.2k", del: "96%", read: "62%", fail: "214", bill: "₹4,180", pend: "36", spent: "₹3,210", spentLabel: "Spent · last 7 days", ts: ["↑ 8% vs before", "↑ 1%", "→ flat", "↓ 12%", "↓ 3%", "No receipt yet"] },
+      "30d": { sent: "64.1k", del: "95%", read: "58%", fail: "890", bill: "₹15,420", pend: "112", spent: "₹11,840", spentLabel: "Spent · last 30 days", ts: ["↑ 12% vs before", "→ flat", "↓ 2%", "↓ 5%", "↑ 5%", "No receipt yet"] },
+      month: { sent: "41.0k", del: "97%", read: "61%", fail: "510", bill: "₹9,860", pend: "64", spent: "₹7,120", spentLabel: "Spent · this month", ts: ["↑ 4% vs before", "↑ 2%", "↑ 1%", "↓ 8%", "↓ 1%", "No receipt yet"] }
+    },
+    SMS: {
+      week: { sent: "6.4k", del: "99%", read: "—", fail: "42", bill: "₹1,920", pend: "8", spent: "₹1,920", spentLabel: "Spent · last 7 days", ts: ["↑ 3% vs before", "→ flat", "n/a", "↓ 4%", "↑ 6%", "No receipt yet"] },
+      "30d": { sent: "22.0k", del: "98%", read: "—", fail: "180", bill: "₹6,400", pend: "24", spent: "₹6,400", spentLabel: "Spent · last 30 days", ts: ["↑ 9% vs before", "↓ 1%", "n/a", "↑ 2%", "↑ 8%", "No receipt yet"] },
+      month: { sent: "14.2k", del: "99%", read: "—", fail: "95", bill: "₹4,100", pend: "11", spent: "₹4,100", spentLabel: "Spent · this month", ts: ["↑ 2% vs before", "→ flat", "n/a", "↓ 1%", "↑ 3%", "No receipt yet"] }
+    },
+    RCS: {
+      week: { sent: "2.1k", del: "94%", read: "71%", fail: "68", bill: "₹860", pend: "14", spent: "₹860", spentLabel: "Spent · last 7 days", ts: ["↑ 15% vs before", "↑ 2%", "↑ 5%", "↓ 3%", "↑ 11%", "No receipt yet"] },
+      "30d": { sent: "7.8k", del: "93%", read: "68%", fail: "240", bill: "₹3,040", pend: "40", spent: "₹3,040", spentLabel: "Spent · last 30 days", ts: ["↑ 18% vs before", "→ flat", "↑ 3%", "↑ 1%", "↑ 14%", "No receipt yet"] },
+      month: { sent: "5.0k", del: "95%", read: "70%", fail: "150", bill: "₹1,980", pend: "22", spent: "₹1,980", spentLabel: "Spent · this month", ts: ["↑ 7% vs before", "↑ 1%", "↑ 2%", "↓ 2%", "↑ 9%", "No receipt yet"] }
+    }
+  };
+  function homePhrase() {
+    if (homeState.period === "week") return "last 7 days";
+    if (homeState.period === "30d") return "last 30 days";
+    return "this month";
+  }
+  function setTrend(el, text) {
+    if (!el) return;
+    el.textContent = text;
+    el.classList.remove("down", "flat");
+    if (text.indexOf("↓") === 0) el.classList.add("down");
+    else if (text.indexOf("→") === 0 || text === "n/a" || text.indexOf("No receipt") === 0) el.classList.add("flat");
+  }
+  function refreshHomeKpis() {
+    var row = homeKpi[homeState.channel][homeState.period];
+    document.getElementById("home-kpi-label").textContent = homeState.channel + " · " + homePhrase();
+    document.getElementById("hk-sent").textContent = row.sent;
+    document.getElementById("hk-del").textContent = row.del;
+    document.getElementById("hk-read").textContent = row.read;
+    document.getElementById("hk-fail").textContent = row.fail;
+    document.getElementById("hk-bill").textContent = row.bill;
+    document.getElementById("hk-pend").textContent = row.pend;
+    setTrend(document.getElementById("hk-sent-t"), row.ts[0]);
+    setTrend(document.getElementById("hk-del-t"), row.ts[1]);
+    setTrend(document.getElementById("hk-read-t"), row.ts[2]);
+    setTrend(document.getElementById("hk-fail-t"), row.ts[3]);
+    setTrend(document.getElementById("hk-bill-t"), row.ts[4]);
+    setTrend(document.getElementById("hk-pend-t"), row.ts[5]);
+    document.getElementById("home-spent-value").textContent = row.spent;
+    document.getElementById("home-spent-label").textContent = row.spentLabel;
+    document.getElementById("home-period").textContent = homeState.periodLabel;
+  }
   document.querySelectorAll("[data-home-ch]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       document.querySelectorAll("[data-home-ch]").forEach(function (b) { b.classList.toggle("on", b === btn); });
-      var ch = btn.getAttribute("data-home-ch");
-      document.getElementById("home-kpi-label").textContent = ch + " · last 7 days";
-      if (ch === "SMS") {
-        document.getElementById("hk-sent").textContent = "6.4k";
-        document.getElementById("hk-del").textContent = "99%";
-        document.getElementById("hk-read").textContent = "—";
-        document.getElementById("hk-bill").textContent = "₹1,920";
-      } else {
-        document.getElementById("hk-sent").textContent = "18.2k";
-        document.getElementById("hk-del").textContent = "96%";
-        document.getElementById("hk-read").textContent = "62%";
-        document.getElementById("hk-bill").textContent = "₹4,180";
-      }
-      toast(ch + " selected");
+      homeState.channel = btn.getAttribute("data-home-ch");
+      refreshHomeKpis();
+      toast(homeState.channel + " selected");
     });
   });
+  var homePeriodBtn = document.getElementById("home-period");
+  var homePeriodSheet = document.getElementById("home-period-sheet");
+  if (homePeriodBtn && homePeriodSheet) {
+    homePeriodBtn.addEventListener("click", function () {
+      var open = homePeriodSheet.classList.toggle("open");
+      homePeriodBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    homePeriodSheet.querySelectorAll("[data-home-period]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        homeState.period = btn.getAttribute("data-home-period");
+        homeState.periodLabel = btn.getAttribute("data-label");
+        homePeriodSheet.querySelectorAll("[data-home-period]").forEach(function (b) { b.classList.toggle("on", b === btn); });
+        homePeriodSheet.classList.remove("open");
+        homePeriodBtn.setAttribute("aria-expanded", "false");
+        refreshHomeKpis();
+        toast(homeState.periodLabel);
+      });
+    });
+  }
+  var homeAlertSingle = document.getElementById("home-alert-single");
+  var homeAlertStack = document.getElementById("home-alert-stack");
+  var homeShowAll = document.getElementById("home-show-all");
+  var homeShowFewer = document.getElementById("home-show-fewer");
+  if (homeShowAll) homeShowAll.addEventListener("click", function () {
+    homeAlertSingle.classList.add("hide");
+    homeAlertStack.classList.add("open");
+    toast("Showing all alerts");
+  });
+  if (homeShowFewer) homeShowFewer.addEventListener("click", function () {
+    homeAlertStack.classList.remove("open");
+    homeAlertSingle.classList.remove("hide");
+    toast("Showing ticker view");
+  });
+  var homeZisa = document.getElementById("home-zisa");
+  var homeZisaSheet = document.getElementById("home-zisa-sheet");
+  if (homeZisa && homeZisaSheet) {
+    homeZisa.addEventListener("click", function () {
+      var open = homeZisaSheet.classList.toggle("open");
+      toast(open ? "Ask Zisa opened" : "Ask Zisa closed");
+    });
+  }
+  refreshHomeKpis();
 
   document.querySelectorAll("[data-inbox-view]").forEach(function (btn) {
     btn.addEventListener("click", function () {
